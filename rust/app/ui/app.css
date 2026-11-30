@@ -28,7 +28,7 @@ body { display: flex; gap: var(--gap); padding: var(--gap); font: 10pt var(--ui)
 .brand { display: flex; align-items: center; padding: 8px 18px 4px; font: 15pt var(--uib); }
 .brand .dot { color: var(--acc); font-size: 14pt; margin-right: 0.3em; }   /* flex drops the space before the name */
 .side-muted { color: var(--muted); font-size: 9pt; padding: 0 20px; }
-#coreLine, #rcoreLine { white-space: pre-line; }
+#coreLine, #rcoreLine, .note.lines { white-space: pre-line; }
 #rcoreLine.away { color: var(--warn); }
 .group { display: flex; align-items: center; background: var(--group); margin: 16px 8px 4px; border-left: 4px solid var(--acc); border-radius: var(--r-ctl); }
 .group .gi { color: var(--acc); font: 12pt var(--icons), var(--uib); width: 2.2em; display: flex; align-items: center; justify-content: center; padding: 7px 0; }

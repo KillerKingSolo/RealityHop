@@ -54,9 +54,16 @@ impl WatchHooks for Hooks {
         self.app.get_webview_window("main").is_some()
     }
 
-    // Every 6 hours: a newer release is installed (auto-update on, window closed) or announced. True when this process
-    // must end: the new version starts once it has
+    // Every 6 hours: the router's sing-box (offered in the window, or announced once), then a newer release is
+    // installed (auto-update on, window closed) or announced. True when this process must end: the new version starts
+    // once it has
     fn app_update(&self) -> bool {
+        if let Some(ver) = crate::updates::auto_router_core(&self.app, self.window_open()) {
+            self.notify(&tr(
+                "sing-box {ver} is available for the router; open Reality Hop to install it.",
+                &[("ver", ver)],
+            ));
+        }
         let ctx = self.app.state::<Ctx>();
         if cfg!(debug_assertions) || !app_install::installed_here(&self.exe) {
             return false; // a development build or a copy outside the install folder never updates itself

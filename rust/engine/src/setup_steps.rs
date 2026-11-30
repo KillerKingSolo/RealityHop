@@ -140,7 +140,7 @@ pub fn api_lockdown(paths: &Paths) {
         return;
     }
     let dir = paths.core.parent().unwrap_or(&paths.data);
-    let args = [paths.core.as_os_str(), "check".as_ref(), "-c".as_ref(), tmp.as_os_str()];
+    let args = [paths.core.as_os_str(), "check".as_ref(), "--disable-color".as_ref(), "-c".as_ref(), tmp.as_os_str()];
     let ok = crate::process::run(&args, None, Duration::from_secs(30), Some(dir)).is_ok_and(|o| o.code == Some(0));
     if ok && std::fs::rename(&tmp, &paths.pc_cfg).is_ok() {
         say(&format!("{} (from the next tunnel restart)", fix.join("; ")));

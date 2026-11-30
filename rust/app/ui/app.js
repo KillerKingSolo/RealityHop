@@ -40,6 +40,7 @@ const TIPS = {
   'Open backend folder': 'Opens the install folder with the PC, Router and logs folders.',
   'Open logs folder': 'Opens the folder with window.log, watch.log and core.log.',
   'Settings': 'Check interval, thresholds, router features, updates, the sing-box channel, uninstall.',
+  'Check for updates': 'Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.',
   'Check now': 'Tests every node through the running PC tunnel. If another PC changed the router, its nodes are taken first.',
   'Restart tunnel': 'Restarts the PC tunnel on the nodes in your slots. About 2 seconds.',
   'Cancel': 'Stops the action that is running.',

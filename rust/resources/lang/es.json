@@ -57,7 +57,6 @@
  "Test PC tunnel": "Probar túnel del PC",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "Prueba los nodos de tus ranuras a través del túnel del PC en marcha, como hace Comprobar ahora. Reinicia primero tras un cambio.",
  "Check for updates": "Buscar actualizaciones",
- "Asks GitHub for a newer Reality Hop release now.": "Pregunta ahora a GitHub si hay una versión más nueva de Reality Hop.",
  "Uninstall": "Desinstalar",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "Quita Reality Hop de este PC. También puedes apagar el túnel del router.",
  "Change router": "Cambiar router",
@@ -562,5 +561,13 @@
  "Use this node": "Usar este nodo",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who} usará {server} hasta que ese nodo falle; luego volverá a elegir automáticamente.",
  "PC and router: pick nodes automatically again": "PC y router: elegir nodos automáticamente otra vez",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Arrastra a otra fila: PC, Router o el & para ambos. Ese nodo se usa hasta que falle; luego la elección vuelve a ser automática."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Arrastra a otra fila: PC, Router o el & para ambos. Ese nodo se usa hasta que falle; luego la elección vuelve a ser automática.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver} es la versión más nueva de su canal.",
+ "{who}: installing sing-box {ver}...": "{who}: instalando sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}: no se pudo comprobar sing-box: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: sing-box {ver} está disponible.",
+ "{who}: sing-box is not installed.": "{who}: sing-box no está instalado.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop no tiene una versión para este router.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Pregunta a GitHub si hay una versión más nueva de Reality Hop y de sing-box para este PC y el router. El sing-box nuevo de este PC se instala enseguida; el del router pregunta antes.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} está disponible para el router; abre Reality Hop para instalarlo."
 }

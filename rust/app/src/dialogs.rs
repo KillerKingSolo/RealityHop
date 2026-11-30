@@ -173,16 +173,23 @@ pub fn settings_save(
     Ok(json!({"ask_router": ask_router, "messages": msgs, "relayout": d.lang != before.lang}))
 }
 
-// Ask GitHub for a newer Reality Hop: its version, or None (check_updates)
+// Ask GitHub for a newer Reality Hop, and for a newer sing-box for this PC and the router: {app: the new version or
+// null, app_err, lines: one per sing-box, rcore: the router build dialog has a build} (check_updates)
 #[tauri::command]
-pub async fn check_updates(app: AppHandle) -> Result<Option<String>, String> {
+pub async fn check_updates(app: AppHandle) -> Result<Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let ctx = tauri::Manager::state::<Ctx>(&app);
-        let up = engine::app_install::check_update(&ctx.paths)?;
-        let ver = up.as_ref().map(|u| u.latest.ver.clone());
-        ctx.win.lock().unwrap_or_else(|e| e.into_inner()).update = up;
+        let (ver, err) = match engine::app_install::check_update(&ctx.paths) {
+            Ok(up) => {
+                let ver = up.as_ref().map(|u| u.latest.ver.clone());
+                ctx.win.lock().unwrap_or_else(|e| e.into_inner()).update = up;
+                (ver, None)
+            }
+            Err(e) => (None, Some(e)),
+        };
         jobs::changed(&app);
-        Ok(ver)
+        let (lines, rcore) = crate::updates::check_singbox(&app);
+        Ok(json!({"app": ver, "app_err": err, "lines": lines, "rcore": rcore}))
     })
     .await
     .map_err(|e| e.to_string())?

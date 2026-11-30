@@ -57,7 +57,6 @@
  "Test PC tunnel": "测试电脑隧道",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "通过正在运行的电脑隧道测试槽位中的节点，与“立即检查”相同。更改后请先重启。",
  "Check for updates": "检查更新",
- "Asks GitHub for a newer Reality Hop release now.": "立即向 GitHub 查询是否有更新的 Reality Hop 版本。",
  "Uninstall": "卸载",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "从这台电脑移除 Reality Hop。你也可以关闭路由器隧道。",
  "Change router": "更换路由器",
@@ -562,5 +561,13 @@
  "Use this node": "使用此节点",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who} 将使用 {server}，直到该节点失效，然后重新自动选择。",
  "PC and router: pick nodes automatically again": "电脑和路由器：重新自动选择节点",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "拖到另一行：电脑、路由器，或拖 & 表示两者。该节点会一直使用到失效，之后恢复自动选择。"
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "拖到另一行：电脑、路由器，或拖 & 表示两者。该节点会一直使用到失效，之后恢复自动选择。",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}：sing-box {ver} 已是其通道的最新版本。",
+ "{who}: installing sing-box {ver}...": "{who}：正在安装 sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}：无法检查 sing-box：{e}",
+ "{who}: sing-box {ver} is available.": "{who}：sing-box {ver} 可用。",
+ "{who}: sing-box is not installed.": "{who}：未安装 sing-box。",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}：sing-box {ver}。Reality Hop 没有适用于此路由器的版本。",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "向 GitHub 查询是否有更新的 Reality Hop，以及此电脑和路由器是否有更新的 sing-box。此电脑的新 sing-box 会立即安装；路由器的会先询问。",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "路由器可用 sing-box {ver}；打开 Reality Hop 进行安装。"
 }

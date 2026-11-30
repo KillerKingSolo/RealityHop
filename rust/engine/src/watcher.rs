@@ -584,7 +584,8 @@ pub trait WatchHooks {
     fn show(&self, state: &str, tip: &str, segs: &[String]);
     // True while the window is open: it does the checks then
     fn window_open(&self) -> bool;
-    // The app update check, every 6 hours; true when an update was installed and this process must end
+    // The app update check and the router's sing-box, every 6 hours; true when an update was installed and this
+    // process must end
     fn app_update(&self) -> bool {
         false
     }
@@ -937,16 +938,18 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
             )
         });
         let r = (|| -> Result<bool, String> {
-            if crate::pc_tunnel::core_update_due(paths) && t - started_at > 600.0 {
-                // sing-box: daily, 10 min after logon at the earliest
-                let _ =
-                    settings::set_this_pc(paths, json!({"core_checked": t}).as_object().cloned().unwrap_or_default());
-                if let Err(e) = crate::pc_tunnel::core_update(paths, false) {
-                    say(&format!("rh-core update check failed: {e}"));
-                }
-            }
             if t - last_app >= APP_EVERY {
                 last_app = t;
+                // this PC's sing-box with each Reality Hop update check; the router's and the app's through the hooks
+                if crate::pc_tunnel::core_update_due(paths) {
+                    let _ = settings::set_this_pc(
+                        paths,
+                        json!({"core_checked": t}).as_object().cloned().unwrap_or_default(),
+                    );
+                    if let Err(e) = crate::pc_tunnel::core_update(paths, false) {
+                        say(&format!("rh-core update check failed: {e}"));
+                    }
+                }
                 if hooks.app_update() {
                     return Ok(true);
                 }

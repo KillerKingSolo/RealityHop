@@ -82,20 +82,18 @@ pub fn router_core_state(paths: &Paths, ssh: &mut impl Ssh) -> Result<router::Co
     Ok(st)
 }
 
-// True when the daily look for a new router build is due: router features on and the tunnel pushed once
-// (engine.router_core_due)
+// True when the router's sing-box is checked with each Reality Hop update check: router features on and the tunnel
+// pushed once (engine.router_core_due)
 pub fn router_core_due(paths: &Paths) -> bool {
-    let t = settings::this_pc(paths);
-    let checked = t.get("rc_checked").and_then(Value::as_f64).unwrap_or(0.0);
-    !settings::pc_only(paths) && t.get("router_md5").is_some_and(settings::py_truthy) && now() - checked > 24.0 * 3600.0
+    !settings::pc_only(paths) && settings::this_pc(paths).get("router_md5").is_some_and(settings::py_truthy)
 }
 
 /// A router build to offer: what the router runs, the build's manifest and its asset.
 pub type Offer = (router::CoreState, Value, Value);
 
 // The build to offer the router when it does not run it yet. Not for a router other than arm64, and not again within
-// 3 days for a build the person put off (Later) (engine.router_core_offer)
-pub fn router_core_offer(paths: &Paths, ssh: &mut impl Ssh) -> Result<Option<Offer>, String> {
+// 4 hours for a build the person put off (Later), unless they asked (Check for updates) (engine.router_core_offer)
+pub fn router_core_offer(paths: &Paths, ssh: &mut impl Ssh, asked: bool) -> Result<Option<Offer>, String> {
     mark(paths, "rc_checked", json!(now()));
     let st = router_core_state(paths, ssh)?;
     if st.ver.is_none() || st.arch.is_none() {
@@ -108,7 +106,7 @@ pub fn router_core_offer(paths: &Paths, ssh: &mut impl Ssh) -> Result<Option<Off
     }
     let later = settings::this_pc(paths).get("rc_later").cloned().unwrap_or_default();
     let at = later.get("at").and_then(Value::as_f64).unwrap_or(0.0);
-    if later.get("sha").and_then(Value::as_str) == Some(sha) && now() - at < 3.0 * 86400.0 {
+    if !asked && later.get("sha").and_then(Value::as_str) == Some(sha) && now() - at < 4.0 * 3600.0 {
         return Ok(None);
     }
     Ok(Some((st, m, a)))

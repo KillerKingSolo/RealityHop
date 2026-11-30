@@ -57,7 +57,6 @@
  "Test PC tunnel": "اختبار نفق الحاسوب",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "يختبر العقد في خاناتك عبر نفق الحاسوب العامل، كما يفعل «افحص الآن». أعد التشغيل أولًا بعد أي تغيير.",
  "Check for updates": "التحقق من التحديثات",
- "Asks GitHub for a newer Reality Hop release now.": "يسأل GitHub الآن عن إصدار أحدث من Reality Hop.",
  "Uninstall": "إلغاء التثبيت",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "يزيل Reality Hop من هذا الحاسوب. يمكنك أيضًا إيقاف نفق الراوتر.",
  "Change router": "تغيير الراوتر",
@@ -562,5 +561,13 @@
  "Use this node": "استخدام هذه العقدة",
  "{who} will use {server} until that node fails, then pick automatically again.": "سيستخدم {who} العقدة {server} حتى تتعطل، ثم يعود إلى الاختيار التلقائي.",
  "PC and router: pick nodes automatically again": "الحاسوب والراوتر: اختيار العقد تلقائيًا من جديد",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "اسحب إلى صف آخر: الحاسوب أو الراوتر أو & لكليهما. تُستخدم تلك العقدة حتى تتعطل، ثم يعود الاختيار تلقائيًا."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "اسحب إلى صف آخر: الحاسوب أو الراوتر أو & لكليهما. تُستخدم تلك العقدة حتى تتعطل، ثم يعود الاختيار تلقائيًا.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver} هو الأحدث في قناته.",
+ "{who}: installing sing-box {ver}...": "{who}: جارٍ تثبيت sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}: تعذّر فحص sing-box: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: يتوفر sing-box {ver}.",
+ "{who}: sing-box is not installed.": "{who}: sing-box غير مثبّت.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. لا يوجد لدى Reality Hop إصدار لهذا الراوتر.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "يسأل GitHub عن إصدار أحدث من Reality Hop وعن sing-box أحدث لهذا الحاسوب والراوتر. يُثبَّت sing-box الأحدث لهذا الحاسوب فورًا؛ أما الراوتر فيسأل أولًا.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "يتوفر sing-box {ver} للراوتر؛ افتح Reality Hop لتثبيته."
 }

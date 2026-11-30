@@ -57,7 +57,6 @@
  "Test PC tunnel": "آزمایش تونل رایانه",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "گره‌های جایگاه‌های شما را از طریق تونل رایانه در حال اجرا آزمایش می‌کند، مثل «بررسی اکنون». پس از تغییر، اول دوباره راه‌اندازی کنید.",
  "Check for updates": "بررسی به‌روزرسانی",
- "Asks GitHub for a newer Reality Hop release now.": "اکنون از گیت‌هاب می‌پرسد آیا نسخه جدیدتری از Reality Hop هست.",
  "Uninstall": "حذف برنامه",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "Reality Hop را از این رایانه حذف می‌کند. می‌توانید تونل روتر را هم خاموش کنید.",
  "Change router": "تغییر روتر",
@@ -562,5 +561,13 @@
  "Use this node": "استفاده از این گره",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who} تا زمانی که این گره از کار بیفتد از {server} استفاده می‌کند، سپس دوباره خودکار انتخاب می‌کند.",
  "PC and router: pick nodes automatically again": "رایانه و روتر: انتخاب خودکار گره‌ها دوباره",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "روی ردیف دیگری بکشید: رایانه، روتر، یا & برای هر دو. آن گره تا زمانی که از کار بیفتد استفاده می‌شود، سپس انتخاب دوباره خودکار است."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "روی ردیف دیگری بکشید: رایانه، روتر، یا & برای هر دو. آن گره تا زمانی که از کار بیفتد استفاده می‌شود، سپس انتخاب دوباره خودکار است.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver} جدیدترین نسخهٔ کانال خود است.",
+ "{who}: installing sing-box {ver}...": "{who}: در حال نصب sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}: بررسی sing-box ممکن نشد: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: sing-box {ver} در دسترس است.",
+ "{who}: sing-box is not installed.": "{who}: sing-box نصب نیست.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop نسخه‌ای برای این روتر ندارد.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "از GitHub می‌پرسد که آیا نسخهٔ جدیدتری از Reality Hop و sing-box برای این رایانه و روتر هست. sing-box جدید این رایانه فوراً نصب می‌شود؛ برای روتر اول می‌پرسد.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} برای روتر در دسترس است؛ برای نصب، Reality Hop را باز کنید."
 }

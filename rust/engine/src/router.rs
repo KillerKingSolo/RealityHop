@@ -2,6 +2,7 @@
 //! transport is passed in, so the parity tests replay recorded router answers.
 
 use crate::node::Node;
+use crate::powershell::shq;
 use crate::python_compat::{splitlines, strip};
 use crate::python_json::dumps;
 use crate::singbox_config::{outbound19, router_cfg_new};
@@ -210,10 +211,13 @@ pub fn handshake(ssh: &mut impl Ssh, nodes: &mut [Value]) -> Result<(), Error> {
 pub fn router_ping(ssh: &mut impl Ssh, nodes: &mut [Value]) -> Result<Vec<usize>, Error> {
     let mut body = String::new();
     for (k, n) in nodes.iter().enumerate() {
-        body += &format!(
-            "( echo \"{k} $(curl -sk -o /dev/null --connect-timeout 2 -m 3 -w '%{{time_connect}}' https://{}/)\" ) &\nW=\"$W $!\"\n",
-            node_of(n).server
-        );
+        // only a plain public IPv4 reaches the router's shell: a damaged or edited config cannot run commands there
+        let server = node_of(n).server;
+        if validate::public_ip(&server) {
+            body += &format!(
+                "( echo \"{k} $(curl -sk -o /dev/null --connect-timeout 2 -m 3 -w '%{{time_connect}}' https://{server}/)\" ) &\nW=\"$W $!\"\n"
+            );
+        }
         if k % 32 == 31 {
             body += "wait $W\nW=\n";
         }
@@ -249,10 +253,13 @@ pub struct PhoneCheck {
 // Fresh test of every in-use node through the router's live tunnel; sets phone_ms / phone_why on each node
 pub fn check_phone(ssh: &mut impl Ssh, nodes: &mut [Value], secret: &str) -> Result<PhoneCheck, Error> {
     let tags: Vec<String> = nodes.iter().map(|n| n["tag"].as_str().unwrap_or_default().to_string()).collect();
+    // tags and the secret as single shell words: values from a damaged or edited config cannot run commands there
+    let words: Vec<String> = tags.iter().map(|t| shq(t)).collect();
+    let h = shq(&format!("Authorization: Bearer {secret}"));
     let delay = format!("curl -s -m 12 -H \"$H\" \"{API}/proxies/$t/delay?url={TEST_URL}&timeout=8000\"");
     let script = format!(
-        "H=\"Authorization: Bearer {secret}\"\necho \"svc $(pgrep -f \"/etc/sing-box/config[.]json\" | head -1)\"\nfor t in {}; do ( r=$({delay}); case \"$r\" in *delay*) ;; *) r=$({delay});; esac; echo \"$t $r\" ) & done; wait\necho \"now $(curl -s -m 5 -H \"$H\" {API}/proxies/auto)\"\necho \"cfg $(md5sum /etc/sing-box/config.json 2>/dev/null | cut -c1-32)\"\n",
-        tags.join(" ")
+        "H={h}\necho \"svc $(pgrep -f \"/etc/sing-box/config[.]json\" | head -1)\"\nfor t in {}; do ( r=$({delay}); case \"$r\" in *delay*) ;; *) r=$({delay});; esac; echo \"$t $r\" ) & done; wait\necho \"now $(curl -s -m 5 -H \"$H\" {API}/proxies/auto)\"\necho \"cfg $(md5sum /etc/sing-box/config.json 2>/dev/null | cut -c1-32)\"\n",
+        words.join(" ")
     );
     let out = ssh.run("sh -s", Some(&script), SSH_TIMEOUT)?;
     let mut res: Map<String, Value> = Map::new();
@@ -277,7 +284,7 @@ pub fn check_phone(ssh: &mut impl Ssh, nodes: &mut [Value], secret: &str) -> Res
 // The node the router tunnel uses now (its tag), or None (engine.router_now)
 // A pin (the selector "pick" on a node) comes first; the group "auto" decides otherwise
 pub fn router_now(ssh: &mut impl Ssh, secret: &str) -> Option<Value> {
-    let h = format!("-H \"Authorization: Bearer {secret}\"");
+    let h = format!("-H {}", shq(&format!("Authorization: Bearer {secret}")));
     let script = format!("curl -s -m 5 {h} {API}/proxies/pick; echo; curl -s -m 5 {h} {API}/proxies/auto\n");
     let out = ssh.run("sh -s", Some(&script), 20).ok()?;
     let answers: Vec<Value> = out.lines().filter_map(|l| serde_json::from_str(l.trim()).ok()).collect();
@@ -296,10 +303,10 @@ pub fn router_now(ssh: &mut impl Ssh, secret: &str) -> Option<Value> {
 // Point the router tunnel's selector at a node tag, or at "auto" to end a pin. False when the router config has no
 // selector yet (push first) or the API refuses
 pub fn router_pick(ssh: &mut impl Ssh, secret: &str, tag: &str) -> bool {
-    let body = json!({ "name": tag }).to_string();
-    let script = format!(
-        "curl -s -o /dev/null -w '%{{http_code}}' -m 5 -X PUT -H \"Authorization: Bearer {secret}\" -d '{body}' {API}/proxies/pick\n"
-    );
+    // the secret and the body as single shell words: a ' in a tag or secret cannot end the quote early
+    let body = shq(&json!({ "name": tag }).to_string());
+    let h = shq(&format!("Authorization: Bearer {secret}"));
+    let script = format!("curl -s -o /dev/null -w '%{{http_code}}' -m 5 -X PUT -H {h} -d {body} {API}/proxies/pick\n");
     ssh.run("sh -s", Some(&script), 20).is_ok_and(|o| o.trim() == "204")
 }
 

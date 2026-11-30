@@ -57,7 +57,6 @@
  "Test PC tunnel": "Перевірити тунель ПК",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "Перевіряє вузли у ваших слотах через працюючий тунель ПК, як «Перевірити зараз». Після змін спершу перезапустіть.",
  "Check for updates": "Перевірити оновлення",
- "Asks GitHub for a newer Reality Hop release now.": "Питає GitHub, чи є новіша версія Reality Hop.",
  "Uninstall": "Видалити",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "Видаляє Reality Hop з цього ПК. Можна також вимкнути тунель роутера.",
  "Change router": "Змінити роутер",
@@ -562,5 +561,13 @@
  "Use this node": "Використовувати цей вузол",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who} використовуватиме {server}, доки цей вузол не відмовить, потім вибір знову автоматичний.",
  "PC and router: pick nodes automatically again": "ПК і роутер: знову вибирати вузли автоматично",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Перетягніть на інший рядок: ПК, Роутер або & для обох. Цей вузол використовується, доки не відмовить, потім вибір знову автоматичний."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Перетягніть на інший рядок: ПК, Роутер або & для обох. Цей вузол використовується, доки не відмовить, потім вибір знову автоматичний.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver} — найновіша версія у своєму каналі.",
+ "{who}: installing sing-box {ver}...": "{who}: встановлюється sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}: не вдалося перевірити sing-box: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: доступний sing-box {ver}.",
+ "{who}: sing-box is not installed.": "{who}: sing-box не встановлено.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Для цього роутера Reality Hop не має збірки.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Питає GitHub про нову версію Reality Hop і новий sing-box для цього ПК та роутера. Новий sing-box для цього ПК встановлюється одразу; для роутера спершу питає.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Для роутера доступний sing-box {ver}; відкрийте Reality Hop, щоб встановити його."
 }

@@ -330,7 +330,7 @@ pub fn core_restart(paths: &Paths) -> bool {
 
 // ": config check says ..." when this sing-box rejects pc-config.json, else "; see logs/core.log"
 fn config_problem(paths: &Paths, core: &Path) -> String {
-    let cmd = [core.as_os_str(), "check".as_ref(), "-c".as_ref(), paths.pc_cfg.as_os_str()];
+    let cmd = [core.as_os_str(), "check".as_ref(), "--disable-color".as_ref(), "-c".as_ref(), paths.pc_cfg.as_os_str()];
     match run(&cmd, 30, Some(core_dir(paths))) {
         Ok(r) if r.code == Some(0) => "; see logs/core.log".into(),
         Ok(r) => {
@@ -449,9 +449,14 @@ pub fn core_versions(paths: &Paths) -> Result<(Option<String>, Option<String>), 
     Ok(channel_versions(&releases(paths)?, asset))
 }
 
+// One sing-box update at a time: the watcher and the window both check when the window opens, and two installs would
+// stop and overwrite rh-core together
+static UPDATING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 // Keep sing-box current on the chosen channel. SHA-256 checked against GitHub's digest, then the new build must
 // accept the PC config before it replaces the old one. The new version, or None when it is current (engine.core_update)
 pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String> {
+    let _one = UPDATING.lock().unwrap_or_else(|e| e.into_inner()); // the second waits, then finds it current
     let rel = core_release(paths)?;
     let channel = Settings::read(paths).map_err(|e| e.to_string())?.singbox;
     let ver = rel["tag_name"].as_str().unwrap_or_default().trim_start_matches('v').to_string();
@@ -479,7 +484,8 @@ pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String>
     let new = unpack(d.path(), &name, &b, &ver)?;
     let has_nodes = crate::singbox_config::nodes_of(&paths.pc_cfg).is_ok_and(|n| !n.is_empty());
     if has_nodes {
-        let cmd = [new.as_os_str(), "check".as_ref(), "-c".as_ref(), paths.pc_cfg.as_os_str()];
+        let cmd =
+            [new.as_os_str(), "check".as_ref(), "--disable-color".as_ref(), "-c".as_ref(), paths.pc_cfg.as_os_str()];
         let r = run(&cmd, 30, Some(core_dir(paths)))?;
         if r.code != Some(0) {
             let why: String = crate::python_compat::strip(&r.stderr).chars().take(200).collect();
@@ -530,13 +536,10 @@ pub fn unpack(d: &Path, name: &str, b: &[u8], ver: &str) -> Result<PathBuf, Stri
     Ok(new)
 }
 
-// True when the daily sing-box check is due, or the channel was changed since the last one (engine.core_update_due)
+// True when this PC's sing-box is checked with each Reality Hop update check: the PC tunnel is in use and Reality Hop
+// is not stopped (engine.core_update_due)
 pub fn core_update_due(paths: &Paths) -> bool {
-    let t = settings::this_pc(paths);
-    let channel = Settings::read(paths).map(|s| s.singbox).unwrap_or_default();
-    let checked = t.get("core_checked").and_then(Value::as_f64).unwrap_or(0.0);
-    core_mode(paths)
-        && (t.get("core_channel").and_then(Value::as_str) != Some(channel.as_str()) || now() - checked > 86400.0)
+    core_mode(paths) && !settings::stopped(paths) && !settings::router_only(paths)
 }
 
 // Start the PC tunnel only if it is really not running: no rh-core process and port 2080 closed on three tries 5 s

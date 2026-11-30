@@ -164,21 +164,24 @@ async function openSettings() {
     ['Tunnel engine: github.com/SagerNet/sing-box', 'https://github.com/SagerNet/sing-box']]) {
     const a = el('a', '', await T(text)); a.onclick = () => invoke('open_url', { url }); links.append(a);
   }
-  const updNote = el('div', 'note'), row = el('div', 'btnrow');
+  const updNote = el('div', 'note lines'), row = el('div', 'btnrow');
   const button = async (english, fn) => { const b = el('button', 'outline', await T(english)); b.onclick = fn; tipFor(b, english); row.append(b); };
   let gen = 0;
   await button('Check for updates', async () => {
     const mine = ++gen;
-    updNote.className = 'note'; updNote.textContent = await T('Checking') + '...';
+    updNote.className = 'note lines'; updNote.textContent = await T('Checking') + '...';
     try {
-      const nv = await invoke('check_updates');
+      const r = await invoke('check_updates');
       if (mine !== gen || !updNote.isConnected) return;   // Settings closed while it checked
-      // an update: close Settings and show the update window
-      if (nv) { panel(null); return openUpdate(); }
-      updNote.textContent = await T('Reality Hop {ver} is the newest version.', { ver: snap.release }) + '  ' + new Date().toLocaleTimeString();
+      // a new Reality Hop or router build: close Settings and show its window (the router's waits for the update window)
+      if (r.app || r.rcore) { panel(null); if (r.app) openUpdate(); if (r.rcore) openRouterCore(); return; }
+      const first = r.app_err ? await T('Could not reach GitHub: {e}', { e: r.app_err })
+        : await T('Reality Hop {ver} is the newest version.', { ver: snap.release });
+      updNote.className = r.app_err ? 'note lines c-bad' : 'note lines';
+      updNote.textContent = [first, ...r.lines].join('\n') + '  ' + new Date().toLocaleTimeString();
     } catch (e) {
       if (mine !== gen) return;
-      updNote.className = 'note c-bad'; updNote.textContent = await T('Could not reach GitHub: {e}', { e: String(e) });
+      updNote.className = 'note lines c-bad'; updNote.textContent = await T('Could not reach GitHub: {e}', { e: String(e) });
     }
   });
   await button('Run setup again', () => { panel(null); rerunSetup(); });

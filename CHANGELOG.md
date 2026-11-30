@@ -4,6 +4,19 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.1.7 (2026-11-30)
+
+**Why update:** sing-box on this PC and the router is checked with every update check, router commands are safer, and the release build no longer uses a yanked crate.
+
+- Changed: Check for updates also checks sing-box for this PC and the router, and shows a line for each. A newer sing-box for this PC installs at once; the router asks first.
+- Changed: the background check looks for a new sing-box every 6 hours, not once a day. With the window closed, a new router build is announced once.
+- Changed: Later on the router update offer hides it for 4 hours, not 3 days.
+- Fixed: two sing-box updates could run at once and overwrite each other. One runs at a time.
+- Security: router commands pass the API secret, node tags and addresses as quoted values. Only a plain public IPv4 address reaches the router's shell.
+- Security: sha2 0.11.2 was yanked from crates.io. Reality Hop now uses 0.11.3.
+- Changed: the setup page's star card matches the one in the update window.
+- Changed: Tauri 2.13.0, action-gh-release 3.0.5, and updated crates.
+
 ## 2.1.6 (2026-11-27)
 
 **Why update:** the router update offer no longer gets lost behind Settings, Settings names upgrades right, and update checks no longer fail after a few restarts.

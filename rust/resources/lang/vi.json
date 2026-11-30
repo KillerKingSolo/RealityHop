@@ -57,7 +57,6 @@
  "Test PC tunnel": "Kiểm tra đường hầm PC",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "Kiểm tra các nút trong ô qua đường hầm PC đang chạy, giống Kiểm tra ngay. Sau khi thay đổi, hãy khởi động lại trước.",
  "Check for updates": "Kiểm tra cập nhật",
- "Asks GitHub for a newer Reality Hop release now.": "Hỏi GitHub ngay xem có phiên bản Reality Hop mới hơn không.",
  "Uninstall": "Gỡ cài đặt",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "Gỡ Reality Hop khỏi PC này. Bạn cũng có thể tắt đường hầm router.",
  "Change router": "Đổi router",
@@ -562,5 +561,13 @@
  "Use this node": "Dùng nút này",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who} sẽ dùng {server} cho đến khi nút đó hỏng, rồi lại tự động chọn.",
  "PC and router: pick nodes automatically again": "PC và router: lại tự động chọn nút",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Kéo sang hàng khác: PC, Router, hoặc & cho cả hai. Nút đó được dùng cho đến khi hỏng, rồi việc chọn lại tự động."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Kéo sang hàng khác: PC, Router, hoặc & cho cả hai. Nút đó được dùng cho đến khi hỏng, rồi việc chọn lại tự động.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver} là bản mới nhất của kênh.",
+ "{who}: installing sing-box {ver}...": "{who}: đang cài sing-box {ver}...",
+ "{who}: could not check sing-box: {e}": "{who}: không kiểm tra được sing-box: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: có sing-box {ver}.",
+ "{who}: sing-box is not installed.": "{who}: chưa cài sing-box.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop không có bản dựng cho router này.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Hỏi GitHub xem có Reality Hop mới hơn và sing-box mới hơn cho PC này và router không. sing-box mới cho PC này được cài ngay; router sẽ hỏi trước.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Đã có sing-box {ver} cho router; mở Reality Hop để cài đặt."
 }

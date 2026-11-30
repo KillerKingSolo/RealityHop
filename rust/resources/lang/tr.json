@@ -57,7 +57,6 @@
  "Test PC tunnel": "PC tünelini test et",
  "Tests the nodes in your slots through the running PC tunnel, as Check now does. Restart first after a change.": "Yuvalarınızdaki düğümleri çalışan PC tüneli üzerinden test eder, Şimdi kontrol et gibi. Değişiklikten sonra önce yeniden başlatın.",
  "Check for updates": "Güncellemeleri denetle",
- "Asks GitHub for a newer Reality Hop release now.": "GitHub'a şimdi daha yeni bir Reality Hop sürümü olup olmadığını sorar.",
  "Uninstall": "Kaldır",
  "Removes Reality Hop from this PC. You can also switch the router tunnel off.": "Reality Hop'u bu PC'den kaldırır. Router tünelini de kapatabilirsiniz.",
  "Change router": "Router'ı değiştir",
@@ -562,5 +561,13 @@
  "Use this node": "Bu düğümü kullan",
  "{who} will use {server} until that node fails, then pick automatically again.": "{who}, o düğüm bozulana kadar {server} kullanacak, sonra yeniden otomatik seçecek.",
  "PC and router: pick nodes automatically again": "Bilgisayar ve yönlendirici: düğümleri yeniden otomatik seç",
- "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Başka bir satıra sürükle: Bilgisayar, Yönlendirici veya ikisi için &. O düğüm bozulana kadar kullanılır, sonra seçim yeniden otomatik olur."
+ "Drag onto another row: PC, Router, or the & for both. That node is used until it fails, then the pick is automatic again.": "Başka bir satıra sürükle: Bilgisayar, Yönlendirici veya ikisi için &. O düğüm bozulana kadar kullanılır, sonra seçim yeniden otomatik olur.",
+ "{who}: sing-box {ver} is the newest on its channel.": "{who}: sing-box {ver}, kanalındaki en yeni sürüm.",
+ "{who}: installing sing-box {ver}...": "{who}: sing-box {ver} kuruluyor...",
+ "{who}: could not check sing-box: {e}": "{who}: sing-box denetlenemedi: {e}",
+ "{who}: sing-box {ver} is available.": "{who}: sing-box {ver} mevcut.",
+ "{who}: sing-box is not installed.": "{who}: sing-box kurulu değil.",
+ "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop'un bu router için bir sürümü yok.",
+ "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "GitHub'a Reality Hop'un ve bu PC ile router için sing-box'ın daha yeni bir sürümü olup olmadığını sorar. Bu PC için yeni sing-box hemen kurulur; router için önce sorulur.",
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Router için sing-box {ver} mevcut; kurmak için Reality Hop'u açın."
 }
