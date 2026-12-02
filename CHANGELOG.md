@@ -4,6 +4,13 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.1.8 (2026-12-01)
+
+**Why update:** the window no longer says working nodes need a restart while a new node set waits for PIA to disconnect.
+
+- Fixed: while PIA is connected, a new node set waits for the next PC tunnel restart so PIA does not drop. The window then showed the nodes as waiting and asked for a restart, though the running nodes worked. It now shows and tests the nodes the PC tunnel runs, and says the new set waits.
+- Updated: windows-sys 0.101.0 and the other crates in Cargo.lock.
+
 ## 2.1.7 (2026-11-30)
 
 **Why update:** sing-box on this PC and the router is checked with every update check, router commands are safer, and the release build no longer uses a yanked crate.
