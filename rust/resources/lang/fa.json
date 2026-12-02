@@ -404,6 +404,8 @@
  "Router tunnel test": "آزمایش تونل روتر",
  "PC tunnel test": "آزمایش تونل رایانه",
  "Config newer than what runs": "پیکربندی جدیدتر از آنچه اجرا می‌شود",
+ "A new node set waits for the next PC tunnel restart, so PIA stays connected.": "مجموعه جدید گره‌ها منتظر راه‌اندازی دوباره بعدی تونل رایانه است تا PIA متصل بماند.",
+ "What runs now; a new set waits for a restart": "آنچه اکنون اجرا می‌شود؛ مجموعه جدید منتظر راه‌اندازی دوباره است",
  "Auto-repair:": "تعمیر خودکار:",
  "Reality Hop {ver} is the newest version.": "Reality Hop {ver} جدیدترین نسخه است.",
  "Running from source: update with git pull.": "اجرا از کد منبع: با git pull به‌روز کنید.",

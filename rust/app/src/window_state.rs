@@ -34,6 +34,8 @@ pub struct Win {
     pub router_away: Option<String>,
     pub rcore_text: String,
     pub pc_pending: bool,
+    /// The PC list shows the set the tunnel runs; a newer set in pc-config.json waits for a restart (PIA connected).
+    pub pc_held: bool,
     pub router_stale: bool,
     pub pending: Option<bool>,
     pub streak: HashMap<(String, String), u32>,
@@ -270,19 +272,22 @@ impl Win {
         }
         let servers = |k: &str| self.list(k).iter().map(|n| f(n, "server")).collect::<Vec<_>>();
         if mode.router
+            && !self.pc_held
             && !self.list("pc").is_empty()
             && !self.list("phone").is_empty()
             && servers("pc") != servers("phone")
         {
             msgs.push(tr("The PC and router lists differ; a replace makes them the same.", &[]));
         }
-        let pending = self.pending == Some(true);
+        let pending = self.pending == Some(true) && !self.pc_held;
         if pending && self.router_stale {
             msgs.push(format!("{} {}", tr("Both configs are newer than what is running.", &[]), mode.push_hint()));
         } else if pending {
             msgs.push(tr("The PC tunnel runs an older node set than pc-config.json: press Restart tunnel.", &[]));
         } else if self.router_stale {
             msgs.push(tr("The router runs an older config than router-config.json: press Push to router.", &[]));
+        } else if self.pc_held {
+            msgs.push(tr("A new node set waits for the next PC tunnel restart, so PIA stays connected.", &[]));
         } else if self.pc_pending {
             msgs.push(tr("New nodes are waiting for a PC tunnel restart.", &[]));
         }
@@ -370,11 +375,27 @@ impl Worker<'_> {
             if which != key && which != "both" {
                 continue;
             }
-            let cfg = if key == "pc" { &self.paths.pc_cfg } else { &self.paths.router_cfg };
+            // a set that waits while PIA is connected: show and test the nodes the tunnel runs, which still work
+            let held = if key == "pc" && !mode.ronly { nm::held_cfg(self.paths) } else { None };
+            let cfg = match &held {
+                Some(run) => run,
+                None if key == "pc" => &self.paths.pc_cfg,
+                None => &self.paths.router_cfg,
+            };
             let prev = self.w().list(key).to_vec();
             let mut nodes = fresh_list(self.paths, cfg, &prev);
-            let en = if key == "pc" { "PC tunnel" } else { "Router devices" };
-            say(&format!("{en}: {} nodes in {rel}; testing 443 from this PC...", nodes.len()));
+            if key == "pc" {
+                self.w().pc_held = held.is_some();
+            }
+            if held.is_some() {
+                say(&format!(
+                    "PC tunnel: {} nodes it runs now (the new set in {rel} waits for a restart); testing 443 from this PC...",
+                    nodes.len()
+                ));
+            } else {
+                let en = if key == "pc" { "PC tunnel" } else { "Router devices" };
+                say(&format!("{en}: {} nodes in {rel}; testing 443 from this PC...", nodes.len()));
+            }
             engine::node_tests::tcp_probe(&mut nodes);
             self.w().lists.insert(key.into(), nodes);
         }
@@ -867,10 +888,13 @@ pub fn snapshot(paths: &Paths, w: &Win) -> Value {
                 })
             })
             .collect();
-        let stale = if key == "pc" { w.pending == Some(true) } else { w.router_stale };
+        let stale = if key == "pc" { w.pending == Some(true) && !w.pc_held } else { w.router_stale };
         let mut note = Vec::new();
         if key == "phone" && w.router_away.is_some() {
             note.push(tr("Router not connected", &[]));
+        }
+        if key == "pc" && w.pc_held {
+            note.push(tr("What runs now; a new set waits for a restart", &[]));
         }
         if stale {
             note.push(tr("Config newer than what runs", &[]));

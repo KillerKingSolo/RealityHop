@@ -404,6 +404,8 @@
  "Router tunnel test": "اختبار نفق الراوتر",
  "PC tunnel test": "اختبار نفق الحاسوب",
  "Config newer than what runs": "الإعداد أحدث مما يعمل",
+ "A new node set waits for the next PC tunnel restart, so PIA stays connected.": "مجموعة عقد جديدة تنتظر إعادة التشغيل التالية لنفق الحاسوب، ليبقى PIA متصلاً.",
+ "What runs now; a new set waits for a restart": "ما يعمل الآن؛ مجموعة جديدة تنتظر إعادة التشغيل",
  "Auto-repair:": "الإصلاح التلقائي:",
  "Reality Hop {ver} is the newest version.": "Reality Hop {ver} هو أحدث إصدار.",
  "Running from source: update with git pull.": "يعمل من الشيفرة المصدرية: حدّث بـ git pull.",

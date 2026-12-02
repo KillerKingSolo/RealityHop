@@ -120,6 +120,41 @@ fn an_older_node_set_is_not_tested() {
 }
 
 #[test]
+fn a_waiting_set_shows_the_nodes_the_tunnel_runs() {
+    use engine::data_files::jsave;
+    use engine::node_manager::held_cfg_with;
+    let p = temp_data("held");
+    std::fs::create_dir_all(&p.pc_dir).unwrap();
+    let node = |s: &str| engine::node::Node {
+        server: s.into(),
+        uuid: "u".into(),
+        pbk: "k".into(),
+        sid: "s".into(),
+        sni: "example.com".into(),
+        fp: "chrome".into(),
+    };
+    let cfg = |servers: &[&str]| {
+        let obs: Vec<Value> = servers
+            .iter()
+            .enumerate()
+            .map(|(i, s)| engine::singbox_config::outbound19(&node(s), &format!("vless-{i}")))
+            .collect();
+        json!({ "outbounds": obs })
+    };
+    let api = fake_api("s3cret");
+    // the tunnel runs pc-config.json: nothing waits, and the copy of what runs is made
+    jsave(&p.pc_cfg, &cfg(&SERVERS), None).unwrap();
+    assert_eq!(held_cfg_with(&api, &p), None);
+    assert!(p.pc_run.exists());
+    // a newer set waits (PIA connected): the window shows the copy, the set the tunnel runs
+    jsave(&p.pc_cfg, &cfg(&["203.0.113.9"]), None).unwrap();
+    assert_eq!(held_cfg_with(&api, &p), Some(p.pc_run.clone()));
+    // the copy is not what runs either: the window cannot tell and keeps the old behavior
+    jsave(&p.pc_run, &cfg(&["203.0.113.8"]), None).unwrap();
+    assert_eq!(held_cfg_with(&api, &p), None);
+}
+
+#[test]
 fn api_down_marks_every_node() {
     let p = temp_data("down");
     let mut ns = nodes(&SERVERS);

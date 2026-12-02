@@ -404,6 +404,8 @@
  "Router tunnel test": "Router tüneli testi",
  "PC tunnel test": "PC tüneli testi",
  "Config newer than what runs": "Yapılandırma çalışandan daha yeni",
+ "A new node set waits for the next PC tunnel restart, so PIA stays connected.": "Yeni düğüm seti, PIA bağlı kalsın diye PC tünelinin bir sonraki yeniden başlatılmasını bekliyor.",
+ "What runs now; a new set waits for a restart": "Şu an çalışan; yeni set yeniden başlatmayı bekliyor",
  "Auto-repair:": "Otomatik onarım:",
  "Reality Hop {ver} is the newest version.": "Reality Hop {ver} en yeni sürüm.",
  "Running from source: update with git pull.": "Kaynaktan çalışıyor: git pull ile güncelleyin.",

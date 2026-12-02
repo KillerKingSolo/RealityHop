@@ -404,6 +404,8 @@
  "Router tunnel test": "路由器隧道测试",
  "PC tunnel test": "电脑隧道测试",
  "Config newer than what runs": "配置比正在运行的新",
+ "A new node set waits for the next PC tunnel restart, so PIA stays connected.": "新的节点组等待下次电脑隧道重启，以便 PIA 保持连接。",
+ "What runs now; a new set waits for a restart": "当前运行的节点；新的节点组等待重启",
  "Auto-repair:": "自动修复：",
  "Reality Hop {ver} is the newest version.": "Reality Hop {ver} 已是最新版本。",
  "Running from source: update with git pull.": "正从源码运行：用 git pull 更新。",

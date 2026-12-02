@@ -12,6 +12,8 @@ pub struct Paths {
     pub pc_dir: PathBuf,
     pub router_dir: PathBuf,
     pub pc_cfg: PathBuf,
+    /// A copy of pc-config.json as rh-core was last started on it: the node set the PC tunnel runs.
+    pub pc_run: PathBuf,
     pub router_cfg: PathBuf,
     /// Problem reports with everything personal taken out.
     pub reports: PathBuf,
@@ -48,6 +50,7 @@ impl Paths {
         let (pc_dir, router_dir, logs) = (d("PC"), d("Router"), d("logs"));
         Paths {
             pc_cfg: pc_dir.join("pc-config.json"),
+            pc_run: pc_dir.join("pc-running.json"),
             router_cfg: router_dir.join("router-config.json"),
             core: pc_dir.join(format!("rh-core{EXE}")),
             core_log: logs.join("core.log"),

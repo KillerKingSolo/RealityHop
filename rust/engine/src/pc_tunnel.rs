@@ -160,9 +160,18 @@ fn core_stop_admin(paths: &Paths) -> bool {
     false
 }
 
+// Keep a copy of pc-config.json as rh-core starts on it, so the window can show the set the tunnel runs while a newer
+// set waits for a restart (note_running)
+fn note_running(paths: &Paths) {
+    if let Err(e) = std::fs::copy(&paths.pc_cfg, &paths.pc_run) {
+        dbg(|| format!("start: could not keep a copy of the running config: {e}"));
+    }
+}
+
 // Start rh-core directly, hidden and on its own: it keeps running after Reality Hop exits (engine.core_direct)
 pub fn core_direct(paths: &Paths) -> std::io::Result<()> {
     std::fs::create_dir_all(&paths.logs)?;
+    note_running(paths);
     let mut c = std::process::Command::new(&paths.core);
     c.args(["run".as_ref(), "-c".as_ref(), paths.pc_cfg.as_os_str()]).current_dir(core_dir(paths));
     c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
@@ -193,6 +202,7 @@ pub fn core_fast_start(paths: &Paths) -> bool {
         return false;
     }
     if cfg!(windows) && boot_task_here(paths) {
+        note_running(paths);
         let tool = crate::process::system_tool("schtasks");
         let args = [tool.as_os_str(), "/run".as_ref(), "/tn".as_ref(), BOOT_TASK.as_ref()];
         if run(&args, 20, None).is_ok_and(|o| o.code == Some(0)) {
@@ -207,6 +217,7 @@ pub fn core_fast_start(paths: &Paths) -> bool {
 // (engine.core_start)
 pub fn core_start(paths: &Paths) -> &'static str {
     if cfg!(windows) && boot_task_here(paths) {
+        note_running(paths);
         let schtasks = crate::process::system_tool("schtasks");
         let r = run(&[schtasks.as_os_str(), "/run".as_ref(), "/tn".as_ref(), BOOT_TASK.as_ref()], 20, None);
         if r.is_ok_and(|r| r.code == Some(0)) {

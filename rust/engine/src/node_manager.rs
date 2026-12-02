@@ -256,6 +256,30 @@ pub fn pending_deploy(paths: &Paths) -> Option<bool> {
     Some(!v.get("proxies")?.as_object()?.contains_key(&mark))
 }
 
+// The copy of the config the PC tunnel was started on, when the tunnel still runs that set and pc-config.json has a
+// newer one (a set that waits while PIA is connected). None when the tunnel runs pc-config.json or it cannot tell
+// (engine.held_cfg). When the tunnel runs pc-config.json, the copy is brought up to date (a start at boot makes none)
+pub fn held_cfg(paths: &Paths) -> Option<std::path::PathBuf> {
+    held_cfg_with(&crate::clash_api::ControlApi::pc(paths).ok()?, paths)
+}
+
+// held_cfg against a given API
+pub fn held_cfg_with(api: &crate::clash_api::ControlApi, paths: &Paths) -> Option<std::path::PathBuf> {
+    use crate::singbox_config::{nodes_of, set_mark};
+    let mark = |p: &Path| nodes_of(p).ok().map(|n| set_mark(n.iter().map(|(_, n)| n.server.as_str())));
+    let new = mark(&paths.pc_cfg)?;
+    let run = mark(&paths.pc_run);
+    let v: Value = serde_json::from_str(&api.get("/proxies", Duration::from_secs(3)).ok()?).ok()?;
+    let px = v.get("proxies")?.as_object()?;
+    if px.contains_key(&new) {
+        if run.as_ref() != Some(&new) {
+            let _ = std::fs::copy(&paths.pc_cfg, &paths.pc_run);
+        }
+        return None;
+    }
+    px.contains_key(&run?).then(|| paths.pc_run.clone())
+}
+
 // Write the node set everywhere, push it to the router, restart the PC tunnel on it. True when the router took it
 // (engine.deploy)
 pub fn deploy(paths: &Paths, ssh: &mut impl Ssh, best: &[Value], tested: Option<&[Value]>) -> Result<bool, String> {

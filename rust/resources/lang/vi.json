@@ -404,6 +404,8 @@
  "Router tunnel test": "Kiểm tra đường hầm router",
  "PC tunnel test": "kiểm tra đường hầm PC",
  "Config newer than what runs": "Cấu hình mới hơn cấu hình đang chạy",
+ "A new node set waits for the next PC tunnel restart, so PIA stays connected.": "Bộ nút mới chờ lần khởi động lại đường hầm PC tiếp theo để PIA vẫn kết nối.",
+ "What runs now; a new set waits for a restart": "Đang chạy bây giờ; bộ mới chờ khởi động lại",
  "Auto-repair:": "Tự sửa:",
  "Reality Hop {ver} is the newest version.": "Reality Hop {ver} là phiên bản mới nhất.",
  "Running from source: update with git pull.": "Đang chạy từ mã nguồn: cập nhật bằng git pull.",
