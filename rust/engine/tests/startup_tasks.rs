@@ -2,7 +2,19 @@
 //! calls (on a test key of their own, removed afterward).
 
 use engine::startup_tasks::lnk_migrate;
-use engine::windows_tasks::{startup_lnk_ps, task_priority, task_state};
+use engine::windows_tasks::{startup_lnk_ps, task_priority, task_runs, task_state};
+
+#[test]
+fn an_existing_logon_task_for_the_same_command_counts() {
+    let cmd = [r"C:\Program Files\R&H\RealityHop.exe", "--watch", "--data", r"C:\My Data", "--logon"];
+    let xml = "<Triggers><LogonTrigger><UserId>PC\\Me</UserId></LogonTrigger></Triggers>\r\n<Settings><Enabled>true</Enabled></Settings>\r\n<Exec><Command>C:\\Program Files\\R&amp;H\\RealityHop.exe</Command><Arguments>--watch --data &quot;C:\\My Data&quot; --logon</Arguments></Exec>";
+    assert!(task_runs(Some(0), xml, &cmd, "PC", "me"));
+    assert!(!task_runs(Some(1), xml, &cmd, "PC", "me"), "no task");
+    assert!(!task_runs(Some(0), xml, &cmd, "PC", "other"), "another user's task");
+    assert!(!task_runs(Some(0), &xml.replace("true</Enabled>", "false</Enabled>"), &cmd, "PC", "me"), "switched off");
+    assert!(!task_runs(Some(0), &xml.replace(" --logon<", "<"), &cmd, "PC", "me"), "other arguments");
+    assert!(!task_runs(Some(0), &xml.replace("R&amp;H", "Old"), &cmd, "PC", "me"), "another program");
+}
 
 #[test]
 fn schtasks_xml_gives_the_state_and_priority() {

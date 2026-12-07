@@ -4,6 +4,14 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.1.9 (2026-12-06)
+
+**Why update:** turning the background watcher off now really stops it starting at logon, and turning it on no longer says Task Scheduler refused it.
+
+- Fixed: a logon task made by an admin step could not be overwritten, so turning the watcher on fell back to the Startup folder and said Task Scheduler refused it. A task that already runs the watcher for you now counts as in place.
+- Fixed: turning the watcher off left such a logon task in place, so the watcher still started at logon. It is now always removed, with one UAC prompt when only an admin can remove it.
+- Updated: serde_json 1.0.157, fancy-regex 0.21.0, ureq 3.6.0, cargo-deny 0.22.3 and the other crates in Cargo.lock.
+
 ## 2.1.8 (2026-12-01)
 
 **Why update:** the window no longer says working nodes need a restart while a new node set waits for PIA to disconnect.

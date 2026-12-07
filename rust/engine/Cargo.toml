@@ -17,8 +17,8 @@ serde_json.workspace = true
 md-5 = "=0.11.0"
 sha2 = "=0.11.3"
 regex = "=1.13.2"
-fancy-regex = "=0.20.2"
-ureq = { version = "=3.5.2", default-features = false, features = ["rustls"] }
+fancy-regex = "=0.21.0"
+ureq = { version = "=3.6.0", default-features = false, features = ["rustls"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "=0.101.0", features = [

@@ -30,13 +30,39 @@ fn mark(paths: &Paths, k: &str, v: serde_json::Value) {
     let _ = settings::set_this_pc(paths, m);
 }
 
-// schtasks /query /xml of the boot task: (exit code, XML)
-fn boot_task_xml() -> (Option<i32>, String) {
+// schtasks /query /xml of a task: (exit code, XML)
+fn task_xml(name: &str) -> (Option<i32>, String) {
     let tool = system_tool("schtasks");
-    let args = [tool.as_os_str(), "/query".as_ref(), "/tn".as_ref(), BOOT_TASK.as_ref(), "/xml".as_ref()];
+    let args = [tool.as_os_str(), "/query".as_ref(), "/tn".as_ref(), name.as_ref(), "/xml".as_ref()];
     match run(&args, None, Duration::from_secs(15), None) {
         Ok(o) => (o.code, o.stdout),
         Err(_) => (None, String::new()),
+    }
+}
+
+fn boot_task_xml() -> (Option<i32>, String) {
+    task_xml(BOOT_TASK)
+}
+
+// True when the logon task exists
+fn logon_task_exists() -> bool {
+    task_xml(LOGON_TASK).0 == Some(0)
+}
+
+// Remove the logon task; one UAC prompt when an elevated step made it and this user cannot delete it
+fn logon_task_remove() {
+    if !logon_task_exists() {
+        return;
+    }
+    let tool = system_tool("schtasks");
+    let args = [tool.as_os_str(), "/delete".as_ref(), "/tn".as_ref(), LOGON_TASK.as_ref(), "/f".as_ref()];
+    let _ = run(&args, None, Duration::from_secs(20), None);
+    if logon_task_exists() {
+        say("removing the logon start of the watcher; answer the UAC prompt...");
+        elevated(&format!("Unregister-ScheduledTask -TaskName {} -Confirm:$false", crate::powershell::psq(LOGON_TASK)));
+        if logon_task_exists() {
+            say("the watcher still starts at logon (UAC declined)");
+        }
     }
 }
 
@@ -178,7 +204,12 @@ pub fn startup(paths: &Paths, on: bool, cmd: &[String], watcher: impl FnOnce(boo
     lnk_migrate(&lnk);
     if on {
         let _ = std::fs::create_dir_all(&paths.data);
-        let task = logon_task(paths, &logon);
+        let task = logon_task(paths, &logon) || {
+            let (code, xml) = task_xml(LOGON_TASK);
+            let (domain, name) = user();
+            let cmd: Vec<&str> = logon.iter().map(String::as_str).collect();
+            windows_tasks::task_runs(code, &xml, &cmd, &domain, &name)
+        };
         mark(paths, "logon_task", json!(task));
         if task {
             let _ = std::fs::remove_file(&lnk); // one start at logon, not two
@@ -198,11 +229,8 @@ pub fn startup(paths: &Paths, on: bool, cmd: &[String], watcher: impl FnOnce(boo
         say(&format!("background watcher: on, starts at every logon{why}"));
     } else {
         let _ = std::fs::remove_file(&lnk);
-        if settings::this_pc(paths).get("logon_task").is_some_and(settings::py_truthy) {
-            let tool = system_tool("schtasks");
-            let args = [tool.as_os_str(), "/delete".as_ref(), "/tn".as_ref(), LOGON_TASK.as_ref(), "/f".as_ref()];
-            let _ = run(&args, None, Duration::from_secs(20), None);
-        }
+        // Whatever this-pc.json says: a task it lost track of would still start the watcher
+        logon_task_remove();
         mark(paths, "logon_task", json!(false));
         watcher(false);
         say("background watcher: off");

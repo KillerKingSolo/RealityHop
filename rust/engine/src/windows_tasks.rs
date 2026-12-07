@@ -161,6 +161,32 @@ pub fn task_state(code: Option<i32>, xml: &str) -> Option<&'static str> {
     }
 }
 
+// The text of every <tag>...</tag> in schtasks' XML, unescaped
+fn xml_texts(xml: &str, tag: &str) -> Vec<String> {
+    let (open, close) = (format!("<{tag}>"), format!("</{tag}>"));
+    let mut out = Vec::new();
+    let mut rest = xml;
+    while let Some(i) = rest.find(&open) {
+        rest = &rest[i + open.len()..];
+        let Some(j) = rest.find(&close) else { break };
+        let t = rest[..j].replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'");
+        out.push(t.replace("&amp;", "&"));
+        rest = &rest[j + close.len()..];
+    }
+    out
+}
+
+// True when schtasks /query /xml shows an enabled task for this user that already runs cmd. A task an elevated step
+// made cannot be overwritten without admin rights, but it starts the watcher just the same
+pub fn task_runs(code: Option<i32>, xml: &str, cmd: &[&str], domain: &str, user: &str) -> bool {
+    let who = user_id(domain, user);
+    let first = |tag: &str| xml_texts(xml, tag).into_iter().next().unwrap_or_default();
+    task_state(code, xml) == Some("Ready")
+        && first("Command").trim_matches('"').eq_ignore_ascii_case(cmd[0])
+        && first("Arguments") == task_args(cmd)
+        && xml_texts(xml, "UserId").iter().any(|u| u.eq_ignore_ascii_case(&who))
+}
+
 // The boot task's priority from schtasks /query /xml: 7 (below normal) when the task sets none, None when there is no
 // task (engine.boot_task_priority)
 pub fn task_priority(code: Option<i32>, xml: &str) -> Option<i64> {
