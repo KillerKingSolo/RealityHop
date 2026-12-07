@@ -198,3 +198,55 @@ fn a_long_tooltip_is_cut_to_what_windows_shows() {
     assert_eq!(tip.chars().count(), engine::watcher::TIP_MAX);
     assert!(tip.ends_with('…'));
 }
+
+// 2026-12-07 20:30:01 UTC, written as core.log writes it on a PC at -0800
+const T: f64 = 1_796_675_401.0;
+const LOG: &str = "\
+-0800 2026-12-07 12:29:50 INFO outbound/vless[vless-1]: outbound connection to www.gstatic.com:443
+-0800 2026-12-07 12:30:01 ERROR [2326326243 7m11s] connection: connection download closed: read tcp 192.168.1.20:62790->198.51.100.7:443: wsarecv: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+-0800 2026-12-07 12:30:05 ERROR [2791064959 2.11s] connection: open connection to 203.0.113.50:443 using outbound/vless[vless-2]: dial tcp 198.51.100.8:443: connectex: No connection could be made because the target machine actively refused it.
+-0800 2026-12-07 12:30:06 ERROR [1 1s] connection: open connection to 203.0.113.9:443 using outbound/vless[vless-1]: tls: handshake failure
+-0800 2026-12-07 13:30:01 ERROR [9 1m] connection: connection download closed: read tcp 192.168.1.20:5->198.51.100.9:443: wsarecv: did not properly respond
+";
+
+#[test]
+fn core_log_failures_name_the_node_that_failed() {
+    use engine::watcher::core_faults;
+    assert_eq!(core_faults(LOG, T - 20.0, T + 20.0), ["198.51.100.7", "198.51.100.8"], "a stall and a refusal");
+    assert_eq!(core_faults(LOG, T - 20.0, T + 1.0), ["198.51.100.7"], "the refusal is 4 s too late");
+    assert!(core_faults(LOG, T + 100.0, T + 200.0).is_empty(), "nothing in that window");
+    assert!(core_faults("garbage\n-0800 bad ERROR did not properly respond", 0.0, f64::MAX).is_empty());
+}
+
+#[test]
+fn a_node_that_fails_at_two_pia_drops_in_a_day_is_the_staller() {
+    let d = data("stall");
+    let paths = Paths::new(&d);
+    let node = |tag: &str, ip: &str| {
+        serde_json::json!({"type": "vless", "tag": tag, "server": ip, "uuid": "u", "tls": {"server_name": "s",
+            "utls": {"fingerprint": "chrome"}, "reality": {"public_key": "k", "short_id": "1"}}})
+    };
+    let cfg = serde_json::json!({"outbounds": [node("vless-1", "198.51.100.7"), node("vless-3", "198.51.100.9")]});
+    std::fs::create_dir_all(paths.pc_cfg.parent().unwrap()).unwrap();
+    std::fs::write(&paths.pc_cfg, cfg.to_string()).unwrap();
+    std::fs::create_dir_all(&paths.logs).unwrap();
+    std::fs::write(&paths.core_log, LOG).unwrap();
+    let w = Watch::new();
+    w.on_pia(&paths, "Connected");
+    // drops are noted at the real time; the test drives staller with its own clock instead
+    w.mark_drop(T);
+    assert!(w.stall_check_due());
+    assert_eq!(w.staller(&paths, T + 5.0), None, "core.log is read only 20 s after the drop");
+    assert!(w.stall_check_due());
+    assert_eq!(w.staller(&paths, T + 25.0), None, "one drop: 198.51.100.8 is not a node in use, .7 has one");
+    assert!(!w.stall_check_due());
+    w.mark_drop(T + 3600.0);
+    assert_eq!(w.staller(&paths, T + 3625.0), None, "the drop an hour later is next to .9's failure only");
+    w.mark_drop(T + 10.0);
+    assert_eq!(w.staller(&paths, T + 3630.0).as_deref(), Some("198.51.100.7"), "two drops next to .7's failures");
+    w.forgive("198.51.100.7");
+    assert_eq!(w.staller(&paths, T + 3630.0), None, "forgiven once replaced");
+    w.mark_drop(T);
+    assert_eq!(w.staller(&paths, T + 86_500.0), None, "a day later the first one is too old to pair with");
+    let _ = std::fs::remove_dir_all(&d);
+}

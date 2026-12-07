@@ -36,6 +36,11 @@ pub const BURST: f64 = 30.0;
 /// Speed checks, node swaps for PIA drops and filling empty slots wait until PIA has not dropped for this long, so a
 /// drop storm (a network change, Wi-Fi waking) does not judge nodes on a line that is down every few seconds.
 pub const CALM: f64 = 300.0;
+/// PIA drops within a day, each next to the node's own failure in core.log, that get that node replaced. A node that
+/// stops answering mid-connection takes PIA's connection with it, then passes the next tests again.
+pub const STALLS: usize = 2;
+/// How near a PIA drop (seconds, either side) a node's failure in core.log counts for it.
+pub const STALL_NEAR: f64 = 20.0;
 
 // The last PIA drop, as f64 bits (0: none since start); the watcher loop and its checks read it
 static LAST_BLIP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -353,17 +358,16 @@ pub fn speed_check_go(rate_kbps: Option<f64>, waited: f64) -> bool {
 // A node that carried the tunnel at BREAKS PIA drops within an hour: it passes the short tests but breaks long
 // connections. It stays out of the spares for 12 hours and is replaced at once (a real failure, not a speed swap).
 // A sentence when something changed
-pub fn break_fix(paths: &Paths, ssh: &mut impl Ssh, server: &str) -> Result<Option<String>, String> {
+pub fn break_fix(paths: &Paths, ssh: &mut impl Ssh, server: &str, why: &str) -> Result<Option<String>, String> {
     crate::clash_api::pia_break_note(paths, server, now());
     let cur = inuse(paths)?;
     let Some(slot) = cur.iter().position(|n| field(n, "server") == server) else {
         say("the node that broke PIA's connection is no longer in use");
         return Ok(None);
     };
-    say(&format!("{} broke PIA's connection {BREAKS} times in an hour; replacing it", field(&cur[slot], "tag")));
+    say(&format!("{} {why}; replacing it", field(&cur[slot], "tag")));
     let swaps = replace(paths, ssh, &[slot], None, false, false, false)?;
-    Ok((!swaps.is_empty())
-        .then(|| format!("{} (it broke PIA's connection {BREAKS} times in an hour).", replaced(&swaps))))
+    Ok((!swaps.is_empty()).then(|| format!("{} (it {why}).", replaced(&swaps))))
 }
 
 // In-use nodes under the floor on two download tests in a row are swapped for spares that reach it; every 6 hours from
@@ -599,6 +603,10 @@ struct Pia {
     drops: Vec<f64>,
     // (when, node in use) for each drop
     blame: Vec<(f64, String)>,
+    // PIA's own drops whose core.log lines are not read yet
+    checks: Vec<f64>,
+    // (when, node) for each drop next to that node's own failure in core.log
+    stalls: Vec<(f64, String)>,
 }
 
 /// The node tag that carries PIA's connection since it last connected, and a count of PIA's state changes, so a
@@ -705,6 +713,9 @@ impl Watch {
         {
             self.blame(&node, t);
         }
+        if own && first {
+            self.mark_drop(t); // core.log is read STALL_NEAR s later, with the failures after the drop
+        }
         dbg(|| format!("PIA {} -> {state}", if prev.is_empty() { "?" } else { &prev }));
         // the tunnel's group tests its nodes only every minute: test them all now, so PIA's next try goes through a
         // working one. Once per burst: switching nodes at every blip of a storm changes the address PIA sees
@@ -752,9 +763,55 @@ impl Watch {
         b.iter().map(|(_, n)| n).find(|n| count(n) >= BREAKS && count(n) * 2 > b.len()).cloned()
     }
 
+    // A node whose own failure shows in core.log next to STALLS of PIA's drops within the last day, at time now.
+    // Reads core.log for the drops at least STALL_NEAR s old; only nodes of pc-config.json count
+    pub fn staller(&self, paths: &Paths, now: f64) -> Option<String> {
+        let due: Vec<f64> = {
+            let mut g = self.lock();
+            let (due, wait) = g.pia.checks.iter().partition(|t| now - **t >= STALL_NEAR);
+            g.pia.checks = wait;
+            due
+        };
+        if !due.is_empty() {
+            let text = crate::data_files::read_text(&paths.core_log).unwrap_or_default();
+            let nodes = crate::singbox_config::nodes_of(&paths.pc_cfg).unwrap_or_default();
+            for t in due {
+                for (tag, n) in
+                    nodes.iter().filter(|(_, n)| core_faults(&text, t - STALL_NEAR, t + STALL_NEAR).contains(&n.server))
+                {
+                    let k = {
+                        let mut g = self.lock();
+                        g.pia.stalls.push((t, n.server.clone()));
+                        g.pia.stalls.iter().filter(|(w, s)| now - w < DAY && *s == n.server).count()
+                    };
+                    say(&format!(
+                        "PIA drop: {tag} ({}) failed in the tunnel at the same time ({k} of {STALLS} in a day before it is replaced)",
+                        n.server
+                    ));
+                }
+            }
+        }
+        let mut g = self.lock();
+        g.pia.stalls.retain(|(t, _)| now - t < DAY);
+        let s = &g.pia.stalls;
+        s.iter().map(|(_, n)| n).find(|n| s.iter().filter(|(_, m)| m == *n).count() >= STALLS).cloned()
+    }
+
+    // Note one of PIA's own drops at time t, for staller
+    pub fn mark_drop(&self, t: f64) {
+        self.lock().pia.checks.push(t);
+    }
+
+    // True while a drop waits for its core.log lines
+    pub fn stall_check_due(&self) -> bool {
+        !self.lock().pia.checks.is_empty()
+    }
+
     // Forget the drops blamed on node (it was replaced)
     pub fn forgive(&self, node: &str) {
-        self.lock().pia.blame.retain(|(_, n)| n != node);
+        let mut g = self.lock();
+        g.pia.blame.retain(|(_, n)| n != node);
+        g.pia.stalls.retain(|(_, n)| n != node);
     }
 
     // PIA drops in the last hour
@@ -981,9 +1038,16 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 last_full = t;
                 let out = watch_cycle(paths, &mut ssh, &mut st)?;
                 fixed(out, &mut st, &mut ssh);
-            } else if let Some(bad) = watch.breaker(t).filter(|_| pia_calm_for(t) >= CALM) {
+            } else if let Some((bad, why)) = watch
+                .breaker(t)
+                .map(|b| (b, format!("broke PIA's connection {BREAKS} times in an hour")))
+                .or_else(|| {
+                    watch.staller(paths, t).map(|b| (b, format!("stopped answering at {STALLS} PIA drops in a day")))
+                })
+                .filter(|_| pia_calm_for(t) >= CALM)
+            {
                 watch.forgive(&bad);
-                let out = break_fix(paths, &mut ssh, &bad)?;
+                let out = break_fix(paths, &mut ssh, &bad, &why)?;
                 if let Some(o) = &out {
                     say(o);
                     event(paths, "replace", o);
@@ -1041,6 +1105,8 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
         // sleep until the next check is due, a tray request, or a PIA change (checked again a minute after a drop)
         let due = if watch.lock().pia.bad_since.is_some() {
             60.0
+        } else if watch.stall_check_due() {
+            STALL_NEAR + 5.0
         } else {
             let n = now();
             TICK.min(last_full + every - n).min(last_app + APP_EVERY - n).max(30.0)
@@ -1213,4 +1279,54 @@ fn steer(p: &Paths, own: bool, carrier: Option<String>) {
         crate::clash_api::pick(p, "auto");
         say(&format!("the 10-minute hold on {alt} ended; the PC tunnel picks its node automatically again"));
     }
+}
+
+// Days from 1970-01-01 to a date
+fn days(y: i64, m: i64, d: i64) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let doy = (153 * ((m + 9) % 12) + 2) / 5 + d - 1;
+    era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
+}
+
+// A core.log line's time, "-0800 2026-12-07 12:30:01 ...", as a Unix time
+fn log_time(line: &str) -> Option<f64> {
+    let mut it = line.split_whitespace();
+    let (z, date, time) = (it.next()?, it.next()?, it.next()?);
+    let n = |s: &str| s.parse::<i64>().ok();
+    let sign = match z.as_bytes().first()? {
+        b'+' => 1,
+        b'-' => -1,
+        _ => return None,
+    };
+    let off = sign * (n(z.get(1..3)?)? * 3600 + n(z.get(3..5)?)? * 60);
+    let d: Vec<i64> = date.split('-').map(n).collect::<Option<_>>()?;
+    let c: Vec<i64> = time.split(':').map(n).collect::<Option<_>>()?;
+    let ([y, mo, dd], [h, mi, se]) = (d[..].try_into().ok()?, c[..].try_into().ok()?);
+    Some((days(y, mo, dd) * 86_400 + h * 3600 + mi * 60 + se - off) as f64)
+}
+
+/// The addresses that failed in core.log between from and to: a connection that stopped getting answers, or one that
+/// was refused or timed out. Through a node these name the node; the caller keeps only node addresses.
+pub fn core_faults(text: &str, from: f64, to: f64) -> Vec<String> {
+    const SIGNS: [&str; 4] =
+        ["did not properly respond", "actively refused", "connection refused", "operation timed out"];
+    let mut out: Vec<String> = Vec::new();
+    for line in text.lines() {
+        if !line.contains(" ERROR ") || !SIGNS.iter().any(|s| line.contains(s)) {
+            continue;
+        }
+        if !log_time(line).is_some_and(|t| (from..=to).contains(&t)) {
+            continue;
+        }
+        let at = line.find("->").map(|i| i + 2).or_else(|| line.find("dial tcp ").map(|i| i + 9));
+        let Some(addr) = at.and_then(|i| line[i..].split_whitespace().next()) else { continue };
+        let addr = addr.trim_end_matches(':');
+        let host = addr.rsplit_once(':').map_or(addr, |(h, _)| h).trim_matches(['[', ']']);
+        if !host.is_empty() && !out.iter().any(|h| h == host) {
+            out.push(host.to_string());
+        }
+    }
+    out
 }
