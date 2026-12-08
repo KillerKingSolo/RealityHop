@@ -1,15 +1,15 @@
 {
-  "go": "1.27.4",
+  "go": "1.27.5",
   "stable": {
     "singbox": "1.14.8",
     "sha256": {
-      "arm64": "d53c4b1886fe72ab085528444be2b80dac506615f3e70f4172901b0338ed01cc"
+      "arm64": "7f180a7e0568c41e84a75284df05f77f7ecd797f56a0a67f0683a8b20a519076"
     }
   },
   "preview": {
     "singbox": "1.15.0-alpha.17",
     "sha256": {
-      "arm64": "1a83470d85687a119628fbb248e3b8184cc1d9b537aba864dc8d9903292d9ad0"
+      "arm64": "29e6d6dcdede0e7507558900cf0c0714d8a63434f2666893bafb526e9a939ebd"
     }
   }
 }
