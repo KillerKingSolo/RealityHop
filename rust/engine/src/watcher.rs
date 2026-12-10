@@ -45,6 +45,19 @@ pub const STALL_NEAR: f64 = 20.0;
 // The last PIA drop, as f64 bits (0: none since start); the watcher loop and its checks read it
 static LAST_BLIP: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
+// When this watcher started (0: not started in this process)
+static STARTED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn started() -> f64 {
+    f64::from_bits(STARTED.load(std::sync::atomic::Ordering::SeqCst))
+}
+
+/// How long the watcher waits between node checks while PIA stays down: every 5 minutes at first, then less often,
+/// up to every 30 minutes. A long outage (no internet) needs no rescue every 5 minutes. bad_for: seconds PIA is down
+pub fn fix_gap(bad_for: f64) -> f64 {
+    (bad_for / 2.0).clamp(300.0, 1800.0)
+}
+
 // Seconds since PIA last dropped, at time now; infinite when it has not dropped since the watcher started
 pub fn pia_calm_for(now: f64) -> f64 {
     let t = f64::from_bits(LAST_BLIP.load(std::sync::atomic::Ordering::SeqCst));
@@ -263,6 +276,8 @@ pub fn watch_cycle(paths: &Paths, ssh: &mut impl Ssh, st: &mut WatchState) -> Re
         }
         if calm < CALM {
             say(&format!("speed check postponed: PIA dropped {calm:.0} s ago; speeds now would not be real"));
+        } else if now() - started() < CALM {
+            say("speed check postponed: the watcher just started and PIA may still be connecting");
         } else if speed_check_go(rate, now() - st.speed_wait) {
             (st.speed_t, st.speed_wait) = (now(), 0.0);
             out = slow_fix(paths, ssh, &cur)?;
@@ -379,6 +394,10 @@ pub fn slow_fix(paths: &Paths, ssh: &mut impl Ssh, cur: &[Value]) -> Result<Opti
         |n: &Value| n["ok"] == true && n.get("mbps").and_then(Value::as_f64).is_some_and(|m| m < floor() as f64);
     let mut t = cur.to_vec();
     node_test(paths, ssh, &mut t, true)?;
+    if !t.iter().any(|n| n.get("mbps").and_then(Value::as_f64).is_some_and(|m| m > 0.0)) {
+        say("speed check: no node downloaded anything (the line may be down); it runs again at the next check");
+        return Ok(None);
+    }
     let mut slow: Vec<usize> = (0..t.len()).filter(|&i| under(&t[i])).collect();
     if !slow.is_empty() {
         let tags: Vec<String> = slow.iter().map(|&i| field(&cur[i], "tag")).collect();
@@ -776,19 +795,23 @@ impl Watch {
             let text = crate::data_files::read_text(&paths.core_log).unwrap_or_default();
             let nodes = crate::singbox_config::nodes_of(&paths.pc_cfg).unwrap_or_default();
             for t in due {
-                for (tag, n) in
-                    nodes.iter().filter(|(_, n)| core_faults(&text, t - STALL_NEAR, t + STALL_NEAR).contains(&n.server))
-                {
-                    let k = {
-                        let mut g = self.lock();
-                        g.pia.stalls.push((t, n.server.clone()));
-                        g.pia.stalls.iter().filter(|(w, s)| now - w < DAY && *s == n.server).count()
-                    };
-                    say(&format!(
-                        "PIA drop: {tag} ({}) failed in the tunnel at the same time ({k} of {STALLS} in a day before it is replaced)",
-                        n.server
-                    ));
-                }
+                let faults = core_faults(&text, t - STALL_NEAR, t + STALL_NEAR);
+                let hit: Vec<_> = nodes.iter().filter(|(_, n)| faults.contains(&n.server)).collect();
+                // several nodes failing at once is the line (an outage, PIA reconnecting), not one bad node
+                let [(tag, n)] = hit[..] else { continue };
+                let k = {
+                    let mut g = self.lock();
+                    let had = g.pia.stalls.iter().filter(|(w, s)| now - w < DAY && *s == n.server).count();
+                    if had >= STALLS {
+                        continue; // already due for replacement
+                    }
+                    g.pia.stalls.push((t, n.server.clone()));
+                    had + 1
+                };
+                say(&format!(
+                    "PIA drop: {tag} ({}) failed in the tunnel at the same time ({k} of {STALLS} in a day before it is replaced)",
+                    n.server
+                ));
             }
         }
         let mut g = self.lock();
@@ -862,6 +885,9 @@ pub const TIP_MAX: usize = 127;
 pub fn tray_load(paths: &Paths) -> WatchState {
     let t = crate::data_files::jload(&paths.tray_last);
     let mut st = WatchState::default();
+    // a restart does not run the speed check and the vault refresh again before they are due
+    let when = |k: &str| t.get(k).and_then(Value::as_f64).filter(|w| *w <= now()).unwrap_or(0.0);
+    (st.speed_t, st.vault_t) = (when("speed_t"), when("vault_t"));
     let last: Vec<String> = t
         .get("last")
         .and_then(Value::as_array)
@@ -899,7 +925,11 @@ pub fn tray_adopt(paths: &Paths, st: &mut WatchState, before: &WatchState) {
 // Show the state in the tray and keep it in tray.json
 fn show(paths: &Paths, watch: &Watch, hooks: &impl WatchHooks, st: &WatchState) {
     if let Some((a, b, c)) = &st.last {
-        let _ = crate::data_files::jsave(&paths.tray_last, &json!({"last": [a, b, c], "segs": st.segs}), None);
+        let _ = crate::data_files::jsave(
+            &paths.tray_last,
+            &json!({"last": [a, b, c], "segs": st.segs, "speed_t": st.speed_t, "vault_t": st.vault_t}),
+            None,
+        );
     }
     let (state, tip) = tray_tip(st, watch.pia_drops(), core_mode(paths));
     hooks.show(&state, &tip, &st.segs);
@@ -940,6 +970,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
         crate::activity_log::set_say(move |m| log.write(m)); // the app sends it to its own log and window
     }
     let started_at = now();
+    STARTED.store(started_at.to_bits(), std::sync::atomic::Ordering::SeqCst);
     say(if router_only(paths) {
         "router-only mode: no tunnel on this PC"
     } else if started {
@@ -1044,7 +1075,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 .or_else(|| {
                     watch.staller(paths, t).map(|b| (b, format!("stopped answering at {STALLS} PIA drops in a day")))
                 })
-                .filter(|_| pia_calm_for(t) >= CALM)
+                .filter(|_| pia_calm_for(t) >= CALM && bad_since.is_none())
             {
                 watch.forgive(&bad);
                 let out = break_fix(paths, &mut ssh, &bad, &why)?;
@@ -1053,7 +1084,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                     event(paths, "replace", o);
                 }
                 fixed(out, &mut st, &mut ssh);
-            } else if bad_since.is_some_and(|b| t - b >= 60.0) && t - last_fix > 300.0 && t >= hold {
+            } else if bad_since.is_some_and(|b| t - b >= 60.0 && t - last_fix > fix_gap(t - b)) && t >= hold {
                 let state = watch.lock().pia.state.clone();
                 say(&format!("PIA still \"{state}\" after a minute; checking the nodes now"));
                 (last_fix, last_full) = (t, t);

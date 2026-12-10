@@ -347,7 +347,9 @@ pub fn speed_test_with(
             format!("{} {m}", server(&nodes[i]))
         })
         .collect();
-    say(&format!("speed: {} Mbps (need {})", each.join(", "), fl()));
+    if !each.is_empty() {
+        say(&format!("speed: {} Mbps (need {})", each.join(", "), fl()));
+    }
     Ok(())
 }
 

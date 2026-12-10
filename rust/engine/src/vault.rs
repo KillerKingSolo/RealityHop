@@ -72,10 +72,16 @@ pub fn seed(nodes_txt: &str, inuse: &[Node], today: &str) -> Map<String, Value> 
 }
 
 // Test results into the vault (engine.vault_record): a pass refreshes the entry, three failures in a row remove it;
-// the 200 most recently verified stay. now: "YYYY-MM-DD HH:MM:SS".
+// the 200 most recently verified stay. When several nodes were tested and none passed, the failures do not count:
+// that is this PC's line (no internet, PIA reconnecting), not the nodes. now: "YYYY-MM-DD HH:MM:SS".
 pub fn record(v: &mut Map<String, Value>, nodes: &[Value], now: &str) {
+    let judged = nodes.iter().filter(|n| n.get("ok").is_some()).count();
+    let line_down = judged > 1 && !nodes.iter().any(|n| n.get("ok").and_then(Value::as_bool) == Some(true));
     for n in nodes {
         let Some(ok) = n.get("ok") else { continue };
+        if line_down {
+            break;
+        }
         let server = n["server"].as_str().unwrap_or_default().to_string();
         if ok.as_bool().unwrap_or(false) {
             let e = v.entry(server).or_insert_with(|| json!({"passes": 0})).as_object_mut().unwrap();

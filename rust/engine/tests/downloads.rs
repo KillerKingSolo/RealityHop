@@ -116,7 +116,7 @@ fn node_lists_then_the_saved_copy() {
     let (good, bad) = (format!("{base}/feed"), format!("{base}/missing"));
     let none = downloads::feed_download_from(&p, &mut NoRouter, &[&bad]);
     assert_eq!(none, Err("no node list source works and there is no saved copy".into()));
-    assert!(said("node list source failed (127.0.0.1): HTTP Error 404"));
+    assert!(said("node list source failed (127.0.0.1, missing): HTTP Error 404"));
     assert!(said("router download failed: router unreachable over ssh"));
     // only usable lines are kept, and saved for later
     assert_eq!(downloads::feed_download_from(&p, &mut NoRouter, &[&good]), Ok(NODE.to_string()));

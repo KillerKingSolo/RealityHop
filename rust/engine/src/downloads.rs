@@ -200,10 +200,15 @@ fn gh_got(paths: &Paths, url: &str, timeout: u64, headers: &[(&str, &str)]) -> R
             if !tunnel_up() {
                 return Err(e);
             }
-            say(&format!("direct download failed ({e}); retrying through the tunnel"));
+            say(&format!("direct download failed ({}: {e}); retrying through the tunnel", file_of(url)));
             tunnel()
         }
     }
+}
+
+// The file name at the end of a URL, so two downloads from one host tell apart in the log
+fn file_of(url: &str) -> &str {
+    url.split(['?', '#']).next().unwrap_or(url).rsplit('/').find(|s| !s.is_empty()).unwrap_or(url)
 }
 
 // Bytes as text with invalid UTF-8 left out (Python's decode('utf-8', 'ignore'))
@@ -228,7 +233,7 @@ fn one_feed(paths: &Paths, u: &str) -> String {
             }
             Err(e) => {
                 let host = crate::python_compat::urlsplit(&src).ok().and_then(|s| s.hostname()).unwrap_or_default();
-                say(&format!("node list source failed ({host}): {e}"));
+                say(&format!("node list source failed ({host}, {}): {e}", file_of(&src)));
                 if matches!(e, GetError::NoName(_)) && t.elapsed() > Duration::from_secs(10) {
                     // each would wait the same 30 s; a DNS block answers at once, so the mirrors still get their turn
                     say(

@@ -250,3 +250,68 @@ fn a_node_that_fails_at_two_pia_drops_in_a_day_is_the_staller() {
     assert_eq!(w.staller(&paths, T + 86_500.0), None, "a day later the first one is too old to pair with");
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn an_outage_that_fails_every_node_blames_none() {
+    let d = data("outage");
+    let paths = Paths::new(&d);
+    let node = |tag: &str, ip: &str| {
+        serde_json::json!({"type": "vless", "tag": tag, "server": ip, "uuid": "u", "tls": {"server_name": "s",
+            "utls": {"fingerprint": "chrome"}, "reality": {"public_key": "k", "short_id": "1"}}})
+    };
+    // .7 stalls and .8 refuses at the same drop: both in use, so the line failed, not one node
+    let cfg = serde_json::json!({"outbounds": [node("vless-1", "198.51.100.7"), node("vless-2", "198.51.100.8")]});
+    std::fs::create_dir_all(paths.pc_cfg.parent().unwrap()).unwrap();
+    std::fs::write(&paths.pc_cfg, cfg.to_string()).unwrap();
+    std::fs::create_dir_all(&paths.logs).unwrap();
+    std::fs::write(&paths.core_log, LOG).unwrap();
+    let w = Watch::new();
+    for k in 0..4 {
+        w.mark_drop(T + k as f64);
+    }
+    assert_eq!(w.staller(&paths, T + 30.0), None);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn checks_while_pia_stays_down_space_out_to_half_an_hour() {
+    use engine::watcher::fix_gap;
+    assert_eq!(fix_gap(60.0), 300.0, "every 5 minutes at first");
+    assert_eq!(fix_gap(1200.0), 600.0);
+    assert_eq!(fix_gap(4.0 * 3600.0), 1800.0, "a long outage: every 30 minutes");
+}
+
+#[test]
+fn a_restart_keeps_when_the_speed_check_and_vault_refresh_last_ran() {
+    let d = data("tray-times");
+    let paths = Paths::new(&d);
+    std::fs::create_dir_all(paths.tray_last.parent().unwrap()).unwrap();
+    std::fs::write(&paths.tray_last, r#"{"last":["ok","6 of 6","12:00"],"segs":[],"speed_t":1000.0,"vault_t":2000.0}"#)
+        .unwrap();
+    let st = tray_load(&paths);
+    assert_eq!((st.speed_t, st.vault_t), (1000.0, 2000.0));
+    std::fs::write(&paths.tray_last, r#"{"last":["ok","6 of 6","12:00"],"segs":[],"vault_t":9e15}"#).unwrap();
+    assert_eq!(tray_load(&paths).vault_t, 0.0, "a time in the future (clock moved back) does not hold the refresh off");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn a_test_where_no_node_passes_does_not_shrink_the_vault() {
+    use engine::vault::record;
+    use serde_json::json;
+    let mut v = serde_json::Map::new();
+    let ok = |s: &str, ok: bool| json!({"server": s, "ok": ok});
+    record(&mut v, &[ok("a", true), ok("b", true), ok("c", true)], "2026-12-08 10:00:00");
+    for i in 0..5 {
+        record(&mut v, &[ok("a", false), ok("b", false), ok("c", false)], &format!("2026-12-08 13:0{i}:00"));
+    }
+    assert_eq!(v.len(), 3, "no internet: every node fails, none is removed");
+    for i in 0..3 {
+        record(&mut v, &[ok("a", true), ok("b", false)], &format!("2026-12-08 14:0{i}:00"));
+    }
+    assert!(v.contains_key("a") && !v.contains_key("b"), "b failed 3 times while a passed: removed");
+    for _ in 0..3 {
+        record(&mut v, &[ok("c", false)], "2026-12-08 15:00:00");
+    }
+    assert!(!v.contains_key("c"), "a single node tested on its own still counts");
+}
