@@ -156,7 +156,8 @@ pub fn tcp_probe(nodes: &mut [Value]) -> Vec<usize> {
     let snis: Vec<String> =
         nodes.iter().map(|n| n.get("sni").and_then(Value::as_str).unwrap_or("").to_string()).collect();
     let ping = |i: usize, ms: u64| hello_ms(&servers[i], &snis[i], Duration::from_millis(ms));
-    let mut ms = pool(128, servers.len(), |i| ping(i, 2000));
+    // 256 at once: a dead node holds its worker the full 2 s, so 400 candidates took 4 rounds at 128
+    let mut ms = pool(256, servers.len(), |i| ping(i, 2000));
     let up: Vec<usize> = (0..ms.len()).filter(|&i| ms[i].is_some()).collect();
     // the first answers, to show while the second round runs
     let first: Vec<Value> = up
@@ -168,7 +169,7 @@ pub fn tcp_probe(nodes: &mut [Value]) -> Vec<usize> {
         })
         .collect();
     progress(&first);
-    let more = pool(128, up.len(), |k| (0..2).filter_map(|_| ping(up[k], 1500)).min());
+    let more = pool(256, up.len(), |k| (0..2).filter_map(|_| ping(up[k], 1500)).min());
     for (k, &i) in up.iter().enumerate() {
         if let (Some(a), Some(b)) = (ms[i], more[k]) {
             ms[i] = Some(a.min(b));
@@ -476,7 +477,7 @@ impl Drop for Instance {
     }
 }
 
-// The handshake test on this PC: one sing-box instance, one port per node, 25 fetches at a time. speed: then the
+// The handshake test on this PC: one sing-box instance, one port per node, up to 64 fetches at a time. speed: then the
 // download test (engine.local_test)
 pub fn local_test(paths: &Paths, nodes: &mut [Value], speed: bool) -> Result<(), String> {
     if !paths.core.exists() {
@@ -548,10 +549,11 @@ fn local_test_on(paths: &Paths, nodes: &mut [Value], speed: bool, base: usize) -
             }
             std::thread::sleep(Duration::from_millis(100));
         }
-        // 25 at once: a dead node holds its slot for the full 10 s, so 10 at a time took most of a minute for 50
-        let got = pool(25, count, |i| {
+        // all at once (up to 64): a dead node holds its slot until the time limit, so 25 at a time took two rounds
+        // for 50. A working node answers in 0.3 to 2 s, so 8 s still leaves room for a slow line
+        let got = pool(64, count, |i| {
             let out = run(
-                &curl_via(base + i, &["-m", "10", "-w", " %{time_total}", EXIT_URL]),
+                &curl_via(base + i, &["-m", "8", "-w", " %{time_total}", EXIT_URL]),
                 None,
                 Duration::from_secs(20),
                 None,
