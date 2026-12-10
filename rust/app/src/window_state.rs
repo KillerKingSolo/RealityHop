@@ -641,6 +641,23 @@ impl Worker<'_> {
         Ok(())
     }
 
+    // Own servers changed in Settings: put them in use now, or take a removed one out, then fill empty slots
+    pub fn own_apply(&self, removed: Option<&str>) -> Result<(), String> {
+        let mut ssh = RouterSsh { paths: self.paths };
+        let mut cur = nm::inuse(self.paths)?;
+        if let Some(r) = removed {
+            cur.retain(|n| n.get("server").and_then(Value::as_str) != Some(r));
+        }
+        nm::deploy(self.paths, &mut ssh, &cur, None)?;
+        if nm::inuse(self.paths)?.len() < nm::SLOTS
+            && let Err(e) = nm::replace(self.paths, &mut ssh, &[], None, false, false, false)
+        {
+            say(&format!("the free slot stays empty for now: {e}"));
+        }
+        self.after_deploy(&tr("Your own servers are updated in both configs.", &[]));
+        Ok(())
+    }
+
     // Rescue from the vault (do_rescue)
     pub fn rescue(&self) -> Result<(), String> {
         let sentence = nm::rescue(self.paths, &mut RouterSsh { paths: self.paths }, nm::SLOTS)?;

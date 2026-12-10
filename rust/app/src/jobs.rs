@@ -295,6 +295,7 @@ fn run(app: &AppHandle, ctx: &Ctx, job: &Job) -> Result<(), String> {
         }
         "replace_all" => wk.replace_all(),
         "rescue" => wk.rescue(),
+        "own_apply" => wk.own_apply(arg("removed").as_str()),
         "auto_run" => wk.auto_run(),
         "power" => {
             wk.power(arg("stop") == true, &ctx.cmd, watcher);

@@ -221,3 +221,7 @@ body.setup #side { width: 230px; min-width: 230px; }
 .wz-lang-title { text-align: center; white-space: pre-line; font-size: 11pt; margin: 6px 0 14px; }
 .wz-langs { display: flex; flex-direction: column; gap: 6px; width: 320px; align-self: center; }
 #modeLine.beta { color: var(--warn); font-weight: 600; }
+.own textarea, .own input[type=text] { width: 100%; box-sizing: border-box; background: var(--btn); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 4px 6px; font: 9pt var(--mono, monospace); }
+.own textarea { margin-top: 8px; resize: vertical; }
+.own .form { grid-template-columns: auto 1fr; }
+.own .own-list .btnrow span { align-self: center; font-size: 9.5pt; }

@@ -299,3 +299,48 @@ pub fn open_router_panel(ctx: State<Ctx>) -> Result<(), String> {
         if cfg!(windows) { engine::process::system_tool("explorer").into_os_string() } else { "/usr/bin/open".into() };
     std::process::Command::new(tool).arg(format!("http://{host}")).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
+
+// The own servers for Settings: address and SNI only, never the user id or key (OwnServers)
+#[tauri::command]
+pub fn own_list(ctx: State<Ctx>) -> Value {
+    let list: Vec<Value> =
+        engine::own_nodes::load(&ctx.paths).iter().map(|n| json!({"server": n.server, "sni": n.sni})).collect();
+    json!({"nodes": list, "max": engine::own_nodes::MAX})
+}
+
+// Add own servers from vless:// links (one per line) or from the form's fields, then put them in use (OwnServers)
+#[tauri::command]
+pub fn own_add(
+    app: AppHandle,
+    ctx: State<Ctx>,
+    links: String,
+    fields: Option<Map<String, Value>>,
+) -> Result<Value, String> {
+    let p = &ctx.paths;
+    let added = match fields {
+        Some(f) => {
+            let g = |k: &str| f.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+            let n =
+                engine::own_nodes::from_fields(&g("server"), &g("uuid"), &g("pbk"), &g("sid"), &g("sni"), &g("fp"))?;
+            engine::own_nodes::add(p, vec![n])?
+        }
+        None => engine::own_nodes::add_links(p, &links)?,
+    };
+    if !added.is_empty() {
+        let list: Vec<&str> = added.iter().map(|n| n.server.as_str()).collect();
+        engine::activity_log::say(&format!("own servers added: {}; putting them in use...", list.join(", ")));
+        jobs::work(&app, Job { name: "own_apply".into(), args: Value::Null });
+    }
+    Ok(json!({"added": added.len()}))
+}
+
+// Remove an own server; its slot goes to a public node (OwnServers)
+#[tauri::command]
+pub fn own_remove(app: AppHandle, ctx: State<Ctx>, server: String) -> Result<Value, String> {
+    let gone = engine::own_nodes::remove(&ctx.paths, &server)?;
+    if gone {
+        engine::activity_log::say(&format!("own server removed: {server}; a public node takes its slot"));
+        jobs::work(&app, Job { name: "own_apply".into(), args: json!({"removed": server}) });
+    }
+    Ok(json!({"removed": gone}))
+}

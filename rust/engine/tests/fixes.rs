@@ -384,3 +384,69 @@ fn morpheusadams_list_comes_first_and_has_mirrors() {
     let m = node_feed::mirrors(node_feed::FEEDS[0]);
     assert_eq!(m[0], "https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/bundles/reality.txt");
 }
+
+#[test]
+fn own_server_links_and_fields_are_checked() {
+    use engine::own_nodes::{from_fields, parse_link};
+    let pbk = "AbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbc_-";
+    let uuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
+    let link = |q: &str| {
+        format!(
+            "vless://{uuid}@8.8.8.7:443?security=reality&flow=xtls-rprx-vision&pbk={pbk}&sid=0a1b&sni=www.example.com{q}#mine"
+        )
+    };
+    let n = parse_link(&link("&fp=firefox&type=tcp")).unwrap();
+    assert_eq!(
+        (n.server.as_str(), n.sni.as_str(), n.fp.as_str(), n.sid.as_str()),
+        ("8.8.8.7", "www.example.com", "firefox", "0a1b")
+    );
+    assert_eq!(parse_link(&link("")).unwrap().fp, "chrome", "no fingerprint: chrome");
+    assert!(parse_link(&link("").replace(":443", ":8443")).unwrap_err().contains("443"));
+    assert!(parse_link(&link("").replace("security=reality", "security=tls")).unwrap_err().contains("REALITY"));
+    assert!(parse_link(&link("").replace("8.8.8.7", "192.168.1.5")).unwrap_err().contains("public IPv4"));
+    assert!(parse_link(&link("&type=ws")).unwrap_err().contains("TCP"));
+    assert!(parse_link("https://x").is_err());
+    assert!(from_fields("8.8.8.7", uuid, pbk, "", "www.example.com", "").is_ok());
+    assert!(from_fields("8.8.8.7", "short", pbk, "", "www.example.com", "").unwrap_err().contains("UUID"));
+    assert!(from_fields("8.8.8.7", uuid, "short", "", "www.example.com", "").unwrap_err().contains("public key"));
+    assert!(from_fields("8.8.8.7", uuid, pbk, "abc", "www.example.com", "").unwrap_err().contains("short id"));
+    assert!(from_fields("8.8.8.7", uuid, pbk, "", "x y", "").unwrap_err().contains("SNI"));
+    assert!(from_fields("8.8.8.7", uuid, pbk, "", "www.example.com", "netscape").unwrap_err().contains("fingerprint"));
+}
+
+#[test]
+fn own_servers_are_saved_capped_and_always_first_in_the_set() {
+    use engine::own_nodes::{MAX, add, add_links, load, remove, with_own};
+    use serde_json::json;
+    let d = std::env::temp_dir().join(format!("rh-own-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    let p = engine::paths::Paths::new(&d);
+    let pbk = "AbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbc_-";
+    let line = |ip: &str| {
+        format!(
+            "vless://a1b2c3d4-e5f6-7890-abcd-ef1234567890@{ip}:443?security=reality&flow=xtls-rprx-vision&pbk={pbk}&sni=www.example.com"
+        )
+    };
+    let two = format!("{}\n\n{}\n", line("8.8.8.7"), line("8.8.8.8"));
+    assert_eq!(add_links(&p, &two).unwrap().len(), 2);
+    assert_eq!(add_links(&p, &line("8.8.8.7")).unwrap().len(), 0, "already saved");
+    let bad = format!("{}\nvless://nope", line("8.8.8.9"));
+    assert!(add_links(&p, &bad).unwrap_err().starts_with("line 2:"));
+    assert_eq!(load(&p).len(), 2, "a bad line adds none");
+    let more: Vec<_> =
+        (10..10 + MAX).map(|i| engine::own_nodes::parse_link(&line(&format!("8.8.8.{i}"))).unwrap()).collect();
+    assert!(add(&p, more).is_err(), "over the cap");
+    let own = load(&p);
+    let best: Vec<_> = (1..=6).map(|i| json!({"server": format!("9.9.9.{i}"), "ms": i})).collect();
+    let mut with_test = best.clone();
+    with_test[3] = json!({"server": "8.8.8.8", "ms": 99});
+    let set = with_own(&own, &with_test);
+    let ips: Vec<&str> = set.iter().map(|n| n["server"].as_str().unwrap()).collect();
+    assert_eq!(ips, ["8.8.8.7", "8.8.8.8", "9.9.9.1", "9.9.9.2", "9.9.9.3", "9.9.9.5"]);
+    assert_eq!(set[1]["ms"], 99, "an own server keeps its test result");
+    assert!(remove(&p, "8.8.8.7").unwrap());
+    assert!(!remove(&p, "8.8.8.7").unwrap());
+    assert_eq!(load(&p).len(), 1);
+    let _ = std::fs::remove_dir_all(&d);
+}

@@ -86,6 +86,7 @@ pub fn inuse(paths: &Paths) -> Result<Vec<Value>, String> {
 
 // Put the node set into both configs, each in its own schema; everything else in them stays (engine.write_configs)
 pub fn write_configs(paths: &Paths, best: &[Value]) -> Result<(), String> {
+    let best = &crate::own_nodes::with_own(&crate::own_nodes::load(paths), best); // own servers always go in
     let pc = read_json(&paths.pc_cfg).map_err(|e| e.to_string())?;
     let r = read_json(&paths.router_cfg).map_err(|e| e.to_string())?;
     let nodes: Vec<_> = best.iter().map(router::node_of).collect();
@@ -443,6 +444,23 @@ pub fn replace(
         return Err(format!("{s} Nothing replaced; check again and pick the node to fix."));
     }
     let mut cur = inuse(paths)?;
+    // own servers are never replaced: the watcher only says when one fails
+    let own = crate::own_nodes::servers(paths);
+    let slots: Vec<usize> = slots
+        .iter()
+        .copied()
+        .filter(|&i| {
+            let mine = cur.get(i).is_some_and(|n| own.contains(&field(n, "server")));
+            if mine {
+                say(&format!("vless-{}: {} is your own server; it stays", i + 1, field(&cur[i], "server")));
+            }
+            !mine
+        })
+        .collect();
+    let slots = &slots[..];
+    if slots.is_empty() && cur.len() >= SLOTS {
+        return Ok(Vec::new());
+    }
     let mut ex: HashSet<String> = servers(&cur).into_iter().collect();
     ex.extend(crate::clash_api::tunnel_fails(paths, now()).keys().cloned());
     let mut vault = vault;
@@ -589,6 +607,10 @@ pub fn swap_files(paths: &Paths, pairs: Vec<(usize, Value)>) -> Result<Vec<Swap>
     let mut cur = inuse(paths)?;
     let meta = crate::node_tables::known_where(&read_text(&paths.nodes_txt).unwrap_or_default());
     let mut out: Vec<(String, String, usize, Value)> = Vec::new();
+    let own = crate::own_nodes::servers(paths);
+    if let Some(n) = pairs.iter().filter_map(|(i, _)| cur.get(*i)).find(|n| own.contains(&field(n, "server"))) {
+        return Err(format!("{} is your own server; remove it in Settings to free its slot", field(n, "server")));
+    }
     for (i, node) in pairs {
         if i < cur.len() {
             out.push((format!("vless-{}", i + 1), field(&cur[i], "server"), i, node.clone()));

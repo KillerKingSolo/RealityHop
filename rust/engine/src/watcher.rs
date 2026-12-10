@@ -380,6 +380,10 @@ pub fn break_fix(paths: &Paths, ssh: &mut impl Ssh, server: &str, why: &str) -> 
         say("the node that broke PIA's connection is no longer in use");
         return Ok(None);
     };
+    if crate::own_nodes::servers(paths).contains(server) {
+        say(&format!("{} {why}; it is your own server, so it stays", field(&cur[slot], "tag")));
+        return Ok(None);
+    }
     say(&format!("{} {why}; replacing it", field(&cur[slot], "tag")));
     let swaps = replace(paths, ssh, &[slot], None, false, false, false)?;
     Ok((!swaps.is_empty()).then(|| format!("{} (it {why}).", replaced(&swaps))))

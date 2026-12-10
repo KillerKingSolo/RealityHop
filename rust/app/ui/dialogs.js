@@ -214,7 +214,62 @@ async function openSettings() {
   };
   foot.append(defaults, cancel, save);
   const margin = el('div', 'note', await T('The switching margin takes effect on the next tunnel restart or router push.'));
-  panel([el('div', 'title', await T('Settings')), c1, margin, langRow, c2, foot]);
+  panel([el('div', 'title', await T('Settings')), c1, margin, langRow, await ownCard(), c2, foot]);
+}
+
+// Your own servers: always in use and never replaced. Added from vless:// links or from fields (OwnServers)
+async function ownCard() {
+  const card = el('div', 'card own');
+  card.append(el('div', 'label', await T('YOUR OWN SERVERS')),
+    el('div', 'note', await T('Servers you run yourself (VLESS + REALITY, vision flow, port 443). They are always in use on this PC and the router, and the watcher never replaces them. Saving one restarts the tunnel.')));
+  const list = el('div', 'own-list'), msg = el('div', 'note');
+  const show = async () => {
+    const r = await invoke('own_list');
+    list.replaceChildren();
+    if (!r.nodes.length) list.append(el('div', 'note', await T('None yet.')));
+    for (const n of r.nodes) {
+      const row = el('div', 'btnrow');
+      const del = el('button', 'outline', await T('Remove'));
+      del.onclick = async () => {
+        if (!await yesNo('Remove', await T('Remove {s} from your own servers? A public node takes its slot.', { s: n.server }))) return;
+        await invoke('own_remove', { server: n.server });
+        show();
+      };
+      row.append(el('span', 'grow', n.server + '  ·  ' + n.sni), del);
+      list.append(row);
+    }
+  };
+  const links = el('textarea'); links.rows = 3; links.placeholder = 'vless://...'; links.spellcheck = false;
+  const keys = [['server', 'Address (public IPv4)'], ['uuid', 'User id (UUID)'], ['pbk', 'REALITY public key'],
+    ['sid', 'Short id (may be empty)'], ['sni', 'SNI (front site)'], ['fp', 'Fingerprint (empty: chrome)']];
+  const form = el('div', 'form'), inputs = {};
+  for (const [k, label] of keys) {
+    const i = el('input'); i.type = 'text'; i.spellcheck = false; inputs[k] = i;
+    form.append(el('label', '', await T(label)), i);
+  }
+  form.hidden = true;
+  const mode = el('button', 'outline', await T('Enter fields instead'));
+  mode.onclick = async () => {
+    form.hidden = !form.hidden; links.hidden = !form.hidden;
+    mode.textContent = await T(form.hidden ? 'Enter fields instead' : 'Paste links instead');
+  };
+  const add = el('button', 'accent', await T('Add'));
+  add.onclick = async () => {
+    msg.className = 'note';
+    try {
+      const fields = form.hidden ? null : Object.fromEntries(keys.map(([k]) => [k, inputs[k].value]));
+      const r = await invoke('own_add', { links: links.value, fields });
+      msg.textContent = r.added ? await T('Added {n}; putting them in use now.', { n: r.added }) : await T('Already saved.');
+      links.value = ''; for (const [k] of keys) inputs[k].value = '';
+      show();
+    } catch (e) {
+      msg.className = 'note c-bad'; msg.textContent = String(e);
+    }
+  };
+  const row = el('div', 'btnrow'); row.append(add, mode);
+  card.append(list, links, form, row, msg);
+  await show();
+  return card;
 }
 
 // Open the setup wizard again; the tunnel keeps running (rerun_setup)

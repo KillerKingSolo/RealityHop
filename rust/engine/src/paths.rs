@@ -41,6 +41,8 @@ pub struct Paths {
     pub last: PathBuf,
     pub tray_last: PathBuf,
     pub tray_gui: PathBuf,
+    /// The person's own servers (own_nodes): always in use, never replaced.
+    pub own_nodes: PathBuf,
 }
 
 impl Paths {
@@ -69,6 +71,7 @@ impl Paths {
             last: d("last.json"),
             tray_last: d("tray.json"),
             tray_gui: d("tray-window.json"),
+            own_nodes: d("own-nodes.json"),
             data: data.to_path_buf(),
             pc_dir,
             router_dir,

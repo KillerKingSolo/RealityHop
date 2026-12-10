@@ -17,6 +17,7 @@ pub mod node_location;
 pub mod node_manager;
 pub mod node_tables;
 pub mod node_tests;
+pub mod own_nodes;
 pub mod paths;
 pub mod pc_tunnel;
 pub mod pia;
