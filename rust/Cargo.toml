@@ -3,7 +3,7 @@ resolver = "3"
 members = ["engine", "cli", "app", "tools"]
 
 [workspace.package]
-version = "2.1.9"
+version = "2.2.0"
 edition = "2024"
 rust-version = "1.100"
 license = "CC-BY-NC-ND-4.0"
@@ -11,7 +11,7 @@ repository = "https://github.com/KillerKingSolo/RealityHop"
 publish = false
 
 [workspace.dependencies]
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["preserve_order"] }
 
 [profile.release]

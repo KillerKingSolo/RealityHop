@@ -4,6 +4,19 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.2.0 (2026-12-09)
+
+**Why update:** you can add your own VLESS + REALITY servers, the watcher handles PIA outages without throwing away good nodes, and node scans finish faster.
+
+- New: Settings has a "Your own servers" card. Paste `vless://` links or fill in the fields. Your servers go to the PC tunnel and the router, are always used first and are never replaced. Up to 5, so one slot stays for a public node as a backup. Only VLESS + REALITY with the vision flow on port 443 at a public IPv4 address is accepted.
+- New: a node that fails in the PC tunnel log at 2 PIA drops in one day is replaced.
+- Fixed: during an outage, a test round where no node passed no longer counts against the nodes, so the vault is not wiped. A node tested on its own still counts.
+- Fixed: while PIA stays down, rescue checks start every 5 minutes and back off to every 30 minutes, instead of every 5 minutes for hours.
+- Fixed: the speed check waits 5 minutes after the watcher starts. The times of the last speed check and vault refresh survive a restart, so a restart does not run them early.
+- Fixed: log lines name the list that failed to download, and say "no node downloaded anything" when every node measures 0 Mbps. The empty speed line is gone.
+- Changed: node scans run up to 64 handshake tests at once with an 8 s limit, and 256 port checks at once, so a scan takes less time.
+- Updated: serde 1.0.230 (1.0.229 was yanked) and the other crates in Cargo.lock.
+
 ## 2.1.9 (2026-12-06)
 
 **Why update:** turning the background watcher off now really stops it starting at logon, and turning it on no longer says Task Scheduler refused it.
