@@ -21,10 +21,10 @@
 ([sing-box](https://github.com/SagerNet/sing-box)). To the network it looks like ordinary HTTPS to a big website,
 such as cloudflare.com. It is made for networks that block VPNs:
 
-- School, Work, Hotel and Dorm Wi-Fi
-- Public Wi-Fi in Airports, Cafés, Trains and Libraries
+- School, Work, Hotel, and Dorm Wi-Fi
+- Public Wi-Fi in Airports, Cafés, Trains, and Libraries
 - Routers with "VPN blocking", and internet providers that throttle or block VPN traffic
-- Countries that filter the internet, such as China's Great Firewall, Russia, Iran, Turkmenistan and the UAE
+- Countries that filter the internet, such as China's Great Firewall, Russia, Iran, Turkmenistan, and the UAE
 
 It finds free
 public nodes from [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) and [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes), tests them itself, keeps the fastest working ones in use and replaces dead
