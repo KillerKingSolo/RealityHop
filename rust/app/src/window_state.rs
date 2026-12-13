@@ -349,6 +349,14 @@ fn fresh_list(paths: &Paths, cfg: &std::path::Path, prev: &[Value]) -> Vec<Value
     nodes
 }
 
+// Forget the PC tunnel's results: no answer from its API says nothing about the nodes, so they are not dead
+fn untested(nodes: &mut [Value]) {
+    for n in nodes {
+        n["pc_ms"] = Value::Null;
+        n["pc_why"] = Value::Null;
+    }
+}
+
 /// Runs the window's checks and actions; holds what the worker needs.
 pub struct Worker<'a> {
     pub paths: &'a Paths,
@@ -401,13 +409,17 @@ impl Worker<'_> {
         }
         if (which == "pc" || which == "both") && !mode.ronly {
             say("PC: asking the PC tunnel...");
+            if engine::pc_tunnel::core_running(self.paths) {
+                // a restart of the tunnel drops PIA, and while PIA reconnects even 127.0.0.1 can stall for seconds: a
+                // running tunnel would look down and its nodes dead
+                engine::watcher::pia_wait_steady(45, 5);
+                engine::clash_api::wait_api(self.paths, Duration::from_secs(20));
+            }
             let mut pcs = pc_status(self.paths);
             let listening = pcs["listening"] == true;
             let ext = std::thread::spawn(move || if listening { engine::clash_api::pc_exit() } else { None });
             let mut list = self.w().list("pc").to_vec();
             if pcs["api"] == true {
-                // tests through the tunnel fail while PIA reconnects (a restart of the tunnel drops PIA too)
-                engine::watcher::pia_wait_steady(45, 5);
                 match engine::clash_api::check_pc(self.paths, &mut list, false, now()) {
                     Ok(Some(r)) if r.stale => {
                         self.w().pc_pending = true;
@@ -420,13 +432,15 @@ impl Worker<'_> {
                             list.iter().map(|n| (f(n, "server"), n.get("pc_ms").and_then(Value::as_i64))).collect();
                         engine::history::record(&self.paths.history, &pings, None, now());
                     }
-                    _ => {}
+                    _ => {
+                        say(
+                            "PC: the PC tunnel's control API did not answer, so the nodes were not tested; press Check now",
+                        );
+                        untested(&mut list);
+                    }
                 }
             } else {
-                for n in list.iter_mut() {
-                    n["pc_ms"] = Value::Null;
-                    n["pc_why"] = Value::Null;
-                }
+                untested(&mut list);
             }
             pcs["exit"] = ext.join().ok().flatten().map_or(Value::Null, Value::from);
             let mut w = self.w();
@@ -1101,4 +1115,21 @@ pub fn save_last(paths: &Paths, w: &Win) {
     m.insert("at".into(), json!(clock()));
     m.insert("took".into(), json!(w.took));
     let _ = engine::data_files::jsave(&paths.last, &Value::Object(m), None);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn untested_nodes_are_not_shown_dead() {
+        let mut list = vec![json!({"server": "203.0.113.1", "tag": "vless-1", "tcp_ms": 40, "pc_why": "api down"})];
+        let mut w = Win::default();
+        w.lists.insert("pc".into(), list.clone());
+        assert_eq!(w.facts("pc", &list[0]).0, "bad");
+        untested(&mut list);
+        w.lists.insert("pc".into(), list.clone());
+        assert_eq!(w.facts("pc", &list[0]).0, "warn");
+        assert_eq!(w.facts("phone", &json!({"server": "203.0.113.1", "tcp_ms": 40})).0, "warn");
+    }
 }

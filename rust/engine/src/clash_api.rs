@@ -156,6 +156,20 @@ pub fn check_pc(paths: &Paths, nodes: &mut [Value], exit_ip: bool, now: f64) -> 
     }
 }
 
+// The API's /proxies answer, asked up to 3 times: one request can stall just after PIA reconnects. An HTTP error (a
+// wrong secret) is final
+fn proxies_text(api: &ControlApi) -> Option<String> {
+    for wait in [0, 2, 2] {
+        std::thread::sleep(Duration::from_secs(wait));
+        match api.get("/proxies", Duration::from_secs(5)) {
+            Ok(t) => return Some(t),
+            Err(ApiError::Http(..)) => return None,
+            Err(ApiError::Io(_)) => {}
+        }
+    }
+    None
+}
+
 // check_pc against a given API
 pub fn check_pc_with(
     api: &ControlApi,
@@ -164,9 +178,7 @@ pub fn check_pc_with(
     exit_ip: bool,
     now: f64,
 ) -> Result<Option<PcCheck>, NotAnObject> {
-    let px = api
-        .get("/proxies", Duration::from_secs(5))
-        .ok()
+    let px = proxies_text(api)
         .and_then(|t| serde_json::from_str::<Value>(&t).ok())
         .and_then(|v| v.get("proxies").and_then(Value::as_object).cloned());
     let Some(px) = px else {

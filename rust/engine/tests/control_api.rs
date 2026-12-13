@@ -166,6 +166,32 @@ fn api_down_marks_every_node() {
 }
 
 #[test]
+fn one_lost_api_answer_is_asked_again() {
+    // a proxy in front of the fake API that drops the first connection, as after a PIA reconnect
+    let (p, back) = (temp_data("stall"), fake_api("s3cret"));
+    let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    let api = ControlApi { addr: l.local_addr().unwrap(), secret: "s3cret".into() };
+    std::thread::spawn(move || {
+        for (i, s) in l.incoming().flatten().enumerate() {
+            if i == 0 {
+                continue;
+            }
+            let (mut s, mut b) = (s, std::net::TcpStream::connect(back.addr).unwrap());
+            let (mut s2, mut b2) = (s.try_clone().unwrap(), b.try_clone().unwrap());
+            std::thread::spawn(move || std::io::copy(&mut s2, &mut b2));
+            std::thread::spawn(move || {
+                let _ = std::io::copy(&mut b, &mut s);
+                let _ = s.shutdown(std::net::Shutdown::Both);
+            });
+        }
+    });
+    let mut ns = nodes(&SERVERS);
+    let r = clash_api::check_pc_with(&api, &p, &mut ns, false, NOW).unwrap();
+    assert!(r.is_some_and(|r| !r.stale));
+    assert_eq!(ns[0]["pc_ms"], 42);
+}
+
+#[test]
 fn all_dead_writes_no_tunnel_fails() {
     let p = temp_data("dead");
     let ns: Vec<Value> = SERVERS.iter().map(|s| json!({"server": s, "pc_ms": null})).collect();
