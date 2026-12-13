@@ -26,7 +26,7 @@ HTTPS gibi görünür. VPN'leri engelleyen ağlar için yapılmıştır:
 - Okul, İş, Otel ve Yurt Wi-Fi'ı
 - Havalimanı, Kafe, Tren ve Kütüphanelerdeki Herkese Açık Wi-Fi
 - "VPN engelleme" özelliği olan router'lar ve VPN trafiğini yavaşlatan ya da engelleyen internet sağlayıcıları
-- İnterneti filtreleyen Ülkeler: Çin'in Büyük Güvenlik Duvarı, Rusya, İran, Türkmenistan ve BAE gibi
+- Çin (Büyük Güvenlik Duvarı), Rusya, İran, Türkmenistan ve BAE gibi interneti filtreleyen ülkeler
 
 [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) ve [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) üzerinden ücretsiz herkese açık düğümleri bulur, kendisi test
 eder, çalışan en hızlıları kullanır ve çalışmayanları kendiliğinden değiştirir.
@@ -67,7 +67,7 @@ boyunca içeride kalır.
 - **İsteğe bağlı GL.iNet router desteği,** bir **Cihazlar** penceresiyle: tüneli hangi cihazların kullanacağını ve
   adreslerinin nasıl sabit tutulacağını seçin (telefonda değişen MAC yok, GL.iNet panelinin Clients listesinde ona
   Reserved IP).
-- **GL.iNet router:** Bir telefonu, konsolu ya da TV'yi de, üzerlerine hiçbir şey kurmadan tünelden geçirin.
+- **GL.iNet router:** bir telefonu, konsolu ya da TV'yi de, üzerlerine hiçbir şey kurmadan tünelden geçirin.
   Kapatırsanız router bölümü kaybolur.
 - **Yalnızca router.** PC'de tünel yok: router seçtiğiniz cihazları ya da ana ağındaki tüm cihazları tünelden
   geçirir, böylece tüm trafiğiniz tünelden gider.

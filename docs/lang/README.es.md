@@ -174,7 +174,7 @@ En un archivo de configuración de OpenVPN, usa `proto tcp`, el puerto `443` del
 | **Ajustes** | Intervalo de comprobación, umbral de lentitud, margen de cambio, funciones del router sí/no, sing-box estable o de prueba (PC y router), mostrar archivos internos, actualizaciones, ejecutar la configuración de nuevo, desinstalar. |
 
 **Desinstalar:** Panel de control → Programas → Desinstalar un programa → Reality Hop. Configuración de Windows →
-Aplicaciones → Aplicaciones instaladas → Reality Hop y Ajustes → Desinstalar dentro de Reality Hop hacen lo mismo.
+Aplicaciones → Aplicaciones instaladas → Reality Hop, y Ajustes → Desinstalar dentro de Reality Hop, hacen lo mismo.
 
 ## De dónde vienen los nodos
 

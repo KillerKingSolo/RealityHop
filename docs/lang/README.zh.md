@@ -44,7 +44,7 @@
 ## 截图
 
 <table>
-<tr><td colspan="2"><img src="../images/zh/main-window.png" alt="主窗口" width="100%"><br><b>主窗口：</b>每个节点都通过运行中的隧道测试，最近 24 小时，路由器隧道。</td></tr>
+<tr><td colspan="2"><img src="../images/zh/main-window.png" alt="主窗口" width="100%"><br><b>主窗口：</b>经运行中的隧道测试的每个节点、最近 24 小时的情况、路由器隧道。</td></tr>
 <tr><td width="50%" valign="top"><img src="../images/zh/candidates.png" alt="候选节点" width="100%"><br><b>候选节点：</b>公共列表中的节点，在你的电脑上 ping 并测试；可放入任意槽位。</td><td width="50%" valign="top"><img src="../images/zh/devices.png" alt="路由器设备" width="100%"><br><b>路由器设备：</b>选择哪些设备使用路由器隧道，以及如何固定它们的地址。</td></tr>
 <tr><td width="50%" valign="top"><img src="../images/zh/node-details.png" alt="节点详情" width="100%"><br><b>节点详情：</b>节点在哪里、测试结果如何、24 小时内的 ping。</td><td width="50%" valign="top"><img src="../images/zh/report.png" alt="报告问题" width="100%"><br><b>报告问题：</b>已隐去所有个人信息的日志，可直接用于 GitHub issue。</td></tr>
 <tr><td colspan="2" align="center"><img src="../images/zh/settings.png" alt="设置" width="50%"><br><b>设置：</b>检查、路由器功能、更新、sing-box 渠道、快捷方式。</td></tr>
@@ -59,7 +59,7 @@
 - **开始菜单和 Windows 搜索。** 按 Windows 键并输入 Reality Hop。桌面图标可选。
 - **可选的 GL.iNet 路由器支持，** 带 **设备** 窗口：选择哪些设备使用隧道，以及如何固定它们的地址（手机上不使用随机 MAC，在 GL.iNet 面板的 Clients 列表中为它保留 IP）。
 - **GL.iNet 路由器：** 让手机、游戏机或电视也走隧道，无需在它们上面安装任何东西。关闭后，路由器部分就会消失。
-- **仅路由器。** 电脑上不运行隧道：路由器为你选择的设备，或其主网络上的所有设备建立隧道，让你的全部流量都经过隧道。
+- **仅路由器。** 电脑上不运行隧道：路由器为你选择的设备（或其主网络上的所有设备）建立隧道，让你的全部流量都经过隧道。
 - **显示正在使用的 sing-box 版本**（稳定版或测试版），位于窗口中名称下方。
 - **出行时的停止 / 启动。** 一个按钮关闭一切，包括开机启动，直到你按下启动。
 - **9 种语言。** 英语、西班牙语、简体中文、俄语、乌克兰语、波斯语、阿拉伯语、土耳其语和越南语。首次启动时选择；可在设置中更改。活动日志和问题报告保持英文。
@@ -88,7 +88,7 @@
 3. 从“应用程序”打开 Reality Hop。第一次时 macOS 会阻止它，因为该应用没有经过 Apple 公证（公证需要付费的 Apple 开发者账户）。允许一次即可：
    1. macOS 提示无法验证 Reality Hop。点击 **Done**（完成），不要点 **Move to Trash**（移到废纸篓）。
    2. 打开 **System Settings → Privacy & Security**（系统设置 → 隐私与安全性），向下滚动到 **Security**（安全性）。
-   3. 在“Reality Hop”was blocked 旁边点击 **Open Anyway**（仍要打开），再次点击 **Open Anyway**，并输入你的 Mac 密码。
+   3. 在“Reality Hop” was blocked 旁边点击 **Open Anyway**（仍要打开），再次点击 **Open Anyway**，并输入你的 Mac 密码。
 
    只需做一次。更新后会直接打开，不再询问。在 macOS 15 及更新版本上，右键 → **打开** 已不再有效。源代码全部在这里，你可以 [自行构建](../building.md)。[更多帮助](../troubleshooting.md#mac-reality-hop-cannot-be-opened)（英文）。
 4. 按照同样的设置向导操作。不需要管理员密码：所有内容都在 `~/Library/Application Support/RealityHop`，只有你的用户可以读取，后台守护程序显示在菜单栏中。
@@ -98,7 +98,7 @@
 
 ## 设置 VPN 应用
 
-Reality Hop 监听 **SOCKS5 `127.0.0.1` 端口 `2080`**，没有用户名和密码。
+Reality Hop 监听 **SOCKS5 `127.0.0.1`，端口 `2080`**，没有用户名和密码。
 
 你的 VPN 必须使用 **OpenVPN over TCP，端口 443**。SOCKS5 代理只承载 TCP，而 443 是普通的 HTTPS 端口。
 
@@ -109,7 +109,7 @@ Settings → Protocols：Protocol **OpenVPN**，Transport **TCP**，Remote Port 
 
 ![PIA Split Tunnel 中 rh-core.exe 设为 Bypass VPN](../images/pia-split-tunnel.png)
 
-**其他 VPN 应用：** 任何带有 SOCKS5 代理设置的应用都可以同样使用，搭配 OpenVPN over TCP 端口 443。在 OpenVPN 配置文件中，使用 `proto tcp`、服务器端口 `443`，并添加 `socks-proxy 127.0.0.1 2080`。参见 [docs/vpn-setup.md](../vpn-setup.md)（英文）。
+**其他 VPN 应用：** 任何带有 SOCKS5 代理设置的应用都可以同样使用，搭配 OpenVPN over TCP（端口 443）。在 OpenVPN 配置文件中，使用 `proto tcp`、服务器端口 `443`，并添加 `socks-proxy 127.0.0.1 2080`。参见 [docs/vpn-setup.md](../vpn-setup.md)（英文）。
 
 ## 控制
 

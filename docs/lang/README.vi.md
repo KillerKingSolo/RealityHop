@@ -25,7 +25,7 @@ chẳng hạn cloudflare.com. Nó được làm cho các mạng chặn VPN:
 
 - Wi-Fi ở Trường học, Nơi làm việc, Khách sạn và Ký túc xá
 - Wi-Fi Công cộng ở Sân bay, Quán cà phê, Tàu hỏa và Thư viện
-- Router có tính năng "chặn VPN", và nhà mạng làm chậm hoặc chặn lưu lượng VPN
+- Router có tính năng "chặn VPN" và nhà mạng làm chậm hoặc chặn lưu lượng VPN
 - Các quốc gia lọc internet, như Vạn lý tường lửa của Trung Quốc, Nga, Iran, Turkmenistan và UAE
 
 Nó lấy các nút công cộng miễn phí từ [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) và [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes), tự kiểm tra chúng, dùng các
@@ -59,14 +59,14 @@ suốt đường đi.
 - **Tự tìm và kiểm tra nút cho bạn.** Nó tải danh sách nút công cộng, thực hiện một bắt tay REALITY thật và một lần
   tải HTTPS qua từng ứng viên, rồi giữ 6 nút hoạt động nhanh nhất.
 - **Tự sửa chữa.** Một trình theo dõi nền có biểu tượng ở khay hệ thống kiểm tra các nút mỗi giờ. Nó thay một nút
-  hỏng, và cứu từ kho các nút tốt đã biết khi tất cả đều hỏng. Với PIA, nó phản ứng ngay khi VPN bị ngắt.
+  hỏng và cứu từ kho các nút tốt đã biết khi tất cả đều hỏng. Với PIA, nó phản ứng ngay khi VPN bị ngắt.
 - **Biểu tượng khay cho thấy trạng thái.** Ở giữa là trạng thái chung. Vòng ngoài có một đoạn cho mỗi nút: xanh lá
   hoạt động, vàng chậm, đỏ hỏng.
 - **Menu Start và tìm kiếm Windows.** Nhấn phím Windows và gõ Reality Hop. Biểu tượng trên màn hình là tùy chọn.
 - **Hỗ trợ router GL.iNet tùy chọn,** với cửa sổ **Thiết bị**: chọn thiết bị nào dùng đường hầm, và cách giữ cố định
   địa chỉ của chúng (không đổi MAC trên điện thoại, Reserved IP cho nó trong danh sách Clients của bảng điều khiển
   GL.iNet).
-- **Router GL.iNet:** Cho cả điện thoại, máy chơi game hoặc TV đi qua đường hầm, không cần cài gì trên chúng. Tắt nó
+- **Router GL.iNet:** cho cả điện thoại, máy chơi game hoặc TV đi qua đường hầm, không cần cài gì trên chúng. Tắt nó
   đi thì phần router biến mất.
 - **Chỉ router.** Không có đường hầm trên PC: router đưa các thiết bị bạn chọn, hoặc mọi thiết bị trên mạng chính,
   qua đường hầm, để toàn bộ lưu lượng của bạn đi qua đường hầm.
