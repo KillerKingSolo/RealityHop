@@ -4,6 +4,15 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.2.1 (2026-12-13)
+
+**Why update:** the window no longer shows every node as dead, or the PC tunnel as down, when PIA has just reconnected.
+
+- Fixed: around a PIA reconnect, connections to the PC tunnel's control API can stall for a few seconds. One lost answer marked all 6 nodes "Dead · api down" until the next check. The API is now asked up to 3 times, and nodes that could not be tested show as "not tunnel-tested", not dead.
+- Fixed: after a tunnel restart the window could check too early and show "Down" and "Waiting for PC restart". It now waits until PIA is steady and the tunnel answers.
+- Changed: punctuation and wording fixes in the README, in all 9 languages.
+- Updated: tauri 2.13.1, tauri-build 2.8.1, action-gh-release 3.0.6, and the other crates in Cargo.lock.
+
 ## 2.2.0 (2026-12-09)
 
 **Why update:** you can add your own VLESS + REALITY servers, the watcher handles PIA outages without throwing away good nodes, and node scans finish faster.
