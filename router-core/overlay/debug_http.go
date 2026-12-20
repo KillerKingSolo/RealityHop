@@ -4,11 +4,12 @@ package box
 import (
 	"net/http"
 
+	"github.com/sagernet/sing-box/log"
 	"github.com/sagernet/sing-box/option"
 	E "github.com/sagernet/sing/common/exceptions"
 )
 
-func startDebugHTTPServer(options option.DebugOptions) (*http.Server, error) {
+func startDebugHTTPServer(_ log.Logger, options option.DebugOptions) (*http.Server, error) {
 	if options.Listen == "" {
 		return nil, nil
 	}
