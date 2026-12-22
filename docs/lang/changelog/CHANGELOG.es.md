@@ -10,7 +10,7 @@
 
 Cada versión explica qué cambió y por qué te importa. Las copias instaladas se actualizan solas (Ajustes → Instalar actualizaciones de Reality Hop automáticamente). Para actualizar a mano, descarga `RealityHop.exe` (Windows) o el `.dmg` de tu Mac desde la versión publicada.
 
-## 2.3.0 (2026-12-22)
+## 2.2.2 (2026-12-22)
 
 **Por qué actualizar:** las actualizaciones solo se instalan cuando la firma de GitHub demuestra que las creó este repositorio, puedes usar varios routers y el registro de cambios está en los 9 idiomas.
 

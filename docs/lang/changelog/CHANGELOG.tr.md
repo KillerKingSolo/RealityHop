@@ -10,7 +10,7 @@
 
 Her sürüm neyin değiştiğini ve bunun sizin için neden önemli olduğunu açıklar. Kurulu kopyalar kendini günceller (Ayarlar → Reality Hop güncellemelerini otomatik kur). Elle güncellemek için sürüm sayfasından `RealityHop.exe` (Windows) veya Mac'iniz için `.dmg` dosyasını indirin.
 
-## 2.3.0 (2026-12-22)
+## 2.2.2 (2026-12-22)
 
 **Neden güncellemeli:** güncellemeler yalnızca GitHub imzası onları bu deponun derlediğini kanıtladığında kurulur, birden çok router kullanabilirsiniz ve değişiklik günlüğü 9 dilin hepsinde var.
 

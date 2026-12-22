@@ -89,7 +89,7 @@ The `attest` job signs the three files with a [GitHub build attestation](https:/
 proof, signed through [Sigstore](https://www.sigstore.dev), of the repository, workflow and tag that built them. There is
 no key to keep. The app's own check runs on it before the release goes out.
 
-From 2.3.0 on, Reality Hop installs an update only when the attestation is there and says that `release.yml` of this
+From 2.2.2 on, Reality Hop installs an update only when the attestation is there and says that `release.yml` of this
 repository built that file at that version's tag. The router builds of sing-box are checked the same way:
 `router-core.yml`, on main. Copies up to 2.2.1 do not know the check: they update once more with the SHA-256 alone.
 

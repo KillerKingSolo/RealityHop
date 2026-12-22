@@ -10,7 +10,7 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
-## 2.3.0 (2026-12-22)
+## 2.2.2 (2026-12-22)
 
 **Why update:** updates install only when GitHub's signature proves this repository built them, you can use several routers, and the changelog is in all 9 languages.
 

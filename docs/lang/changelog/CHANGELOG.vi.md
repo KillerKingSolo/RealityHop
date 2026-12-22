@@ -10,7 +10,7 @@
 
 Mỗi bản phát hành giải thích điều gì đã thay đổi và vì sao nó quan trọng với bạn. Các bản đã cài tự cập nhật (Cài đặt → Tự động cài bản cập nhật Reality Hop). Để cập nhật thủ công, hãy tải `RealityHop.exe` (Windows) hoặc tệp `.dmg` cho máy Mac của bạn từ trang phát hành.
 
-## 2.3.0 (2026-12-22)
+## 2.2.2 (2026-12-22)
 
 **Vì sao nên cập nhật:** bản cập nhật chỉ được cài khi chữ ký của GitHub chứng minh kho mã này đã dựng ra nó, bạn có thể dùng nhiều router, và nhật ký thay đổi có đủ 9 ngôn ngữ.
 
