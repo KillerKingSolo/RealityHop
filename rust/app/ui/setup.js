@@ -354,7 +354,8 @@ function logLine(at, line) {
 
 window.addEventListener('DOMContentLoaded', async () => {
   const hash = location.hash.slice(1);
-  info = await invoke('wz_info', { routerOnly: hash === 'ronly' });
+  info = await invoke('wz_info', { routerOnly: hash === 'ronly' || hash === 'add' });
+  if (hash === 'add') info.start = 'ssh';   // one more router: its connection first
   if (hash === 'router') info.start = 'router';
   document.title = await T('Reality Hop setup');
   $('brandName').textContent = await T(' Reality Hop');

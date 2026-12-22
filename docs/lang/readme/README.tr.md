@@ -4,14 +4,14 @@
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/KillerKingSolo/RealityHop/total?style=flat&label=Downloads&color=brightgreen"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/KillerKingSolo/RealityHop?style=flat&label=Version&color=blue"></a>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
+  <a href="../../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
   <br>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0067C0?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8+PC9zdmc+"></a>
   <a href="#kurulum"><img alt="macOS 15 Sequoia, 26 Tahoe and 27 Golden Gate" src="https://img.shields.io/badge/macOS-15%20Sequoia%20%7C%2026%20Tahoe%20%7C%2027%20Golden%20Gate-8E8E93?style=flat&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
+  <a href="../../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
   <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> ·
   <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a> ·
   <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a>
@@ -31,13 +31,13 @@ HTTPS gibi görünür. VPN'leri engelleyen ağlar için yapılmıştır:
 [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) ve [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) üzerinden ücretsiz herkese açık düğümleri bulur, kendisi test
 eder, çalışan en hızlıları kullanır ve çalışmayanları kendiliğinden değiştirir.
 
-**Yenilikler:** [CHANGELOG.md](../../CHANGELOG.md) (en yeni sürüm önce) · **İndir:** [son sürüm](https://github.com/KillerKingSolo/RealityHop/releases/latest)
+**Yenilikler:** [CHANGELOG.md](../changelog/CHANGELOG.tr.md) (en yeni sürüm önce) · **İndir:** [son sürüm](https://github.com/KillerKingSolo/RealityHop/releases/latest)
 
-![Kurulum sihirbazı](../images/tr/setup-welcome.png)
+![Kurulum sihirbazı](../../images/tr/setup-welcome.png)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/flow-dark.png">
-  <img alt="PC'niz: VPN uygulaması Reality Hop'a SOCKS5 ile 2080 numaralı porttan bağlanır. OpenVPN tüneli (TCP 443) ağınızdan bir VLESS + REALITY tünelinin içinde geçer; okul, iş, otel ve yurt Wi-Fi'ındaki DPI yalnızca cloudflare.com'a giden HTTPS'i görür. cloudflare.com gibi görünen REALITY düğümü VPN tünelini VPN sunucusuna ve internete aktarır. İsteğe bağlı olarak kendi VPN uygulamasını çalıştıran bir telefon, GL.iNet router üzerinden kendi VLESS + REALITY tünelinde aynı düğüme gider." src="../images/flow-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/flow-dark.png">
+  <img alt="PC'niz: VPN uygulaması Reality Hop'a SOCKS5 ile 2080 numaralı porttan bağlanır. OpenVPN tüneli (TCP 443) ağınızdan bir VLESS + REALITY tünelinin içinde geçer; okul, iş, otel ve yurt Wi-Fi'ındaki DPI yalnızca cloudflare.com'a giden HTTPS'i görür. cloudflare.com gibi görünen REALITY düğümü VPN tünelini VPN sunucusuna ve internete aktarır. İsteğe bağlı olarak kendi VPN uygulamasını çalıştıran bir telefon, GL.iNet router üzerinden kendi VLESS + REALITY tünelinde aynı düğüme gider." src="../../images/flow-light.png">
 </picture>
 
 Aradaki ağ yalnızca büyük bir siteye giden sıradan şifreli bir bağlantı görür. VPN'inizin kendi şifrelemesi tüm yol
@@ -46,10 +46,10 @@ boyunca içeride kalır.
 ## Ekran görüntüleri
 
 <table>
-<tr><td colspan="2"><img src="../images/tr/main-window.png" alt="Ana pencere" width="100%"><br><b>Ana pencere:</b> her düğüm çalışan tünel üzerinden test edilir, son 24 saat, router tüneli.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/tr/candidates.png" alt="Adaylar" width="100%"><br><b>Adaylar:</b> herkese açık listedeki düğümler, PC'nizde ping'lenir ve test edilir; herhangi birini bir yuvaya koyun.</td><td width="50%" valign="top"><img src="../images/tr/devices.png" alt="Router cihazları" width="100%"><br><b>Router cihazları:</b> router tünelini hangi cihazların kullanacağını ve adreslerinin nasıl sabit tutulacağını seçin.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/tr/node-details.png" alt="Düğüm ayrıntıları" width="100%"><br><b>Düğüm ayrıntıları:</b> düğümün nerede olduğu, testlerde nasıl olduğu, 24 saatlik ping'i.</td><td width="50%" valign="top"><img src="../images/tr/report.png" alt="Sorun bildir" width="100%"><br><b>Sorun bildir:</b> kişisel her şeyi gizlenmiş, GitHub issue için hazır günlükler.</td></tr>
-<tr><td colspan="2" align="center"><img src="../images/tr/settings.png" alt="Ayarlar" width="50%"><br><b>Ayarlar:</b> kontroller, router özellikleri, güncellemeler, sing-box kanalı, kısayollar.</td></tr>
+<tr><td colspan="2"><img src="../../images/tr/main-window.png" alt="Ana pencere" width="100%"><br><b>Ana pencere:</b> her düğüm çalışan tünel üzerinden test edilir, son 24 saat, router tüneli.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/tr/candidates.png" alt="Adaylar" width="100%"><br><b>Adaylar:</b> herkese açık listedeki düğümler, PC'nizde ping'lenir ve test edilir; herhangi birini bir yuvaya koyun.</td><td width="50%" valign="top"><img src="../../images/tr/devices.png" alt="Router cihazları" width="100%"><br><b>Router cihazları:</b> router tünelini hangi cihazların kullanacağını ve adreslerinin nasıl sabit tutulacağını seçin.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/tr/node-details.png" alt="Düğüm ayrıntıları" width="100%"><br><b>Düğüm ayrıntıları:</b> düğümün nerede olduğu, testlerde nasıl olduğu, 24 saatlik ping'i.</td><td width="50%" valign="top"><img src="../../images/tr/report.png" alt="Sorun bildir" width="100%"><br><b>Sorun bildir:</b> kişisel her şeyi gizlenmiş, GitHub issue için hazır günlükler.</td></tr>
+<tr><td colspan="2" align="center"><img src="../../images/tr/settings.png" alt="Ayarlar" width="50%"><br><b>Ayarlar:</b> kontroller, router özellikleri, güncellemeler, sing-box kanalı, kısayollar.</td></tr>
 </table>
 
 ## Özellikler
@@ -74,9 +74,12 @@ boyunca içeride kalır.
 - **Kullanılan sing-box sürümünü gösterir** (kararlı ya da test sürümü), pencerede adın altında.
 - **Seyahat için Durdur / Başlat.** Tek bir düğme, açılışta başlatma dahil her şeyi siz Başlat'a basana kadar
   kapatır.
+- **Birden çok router.** Her router'ın kendi SSH anahtarı var. Reality Hop bulunduğunuz ağdaki router'ı tanır ve onun
+  ayarlarını kullanır. Router eklemek için: Ayarlar → Router'larınız.
 - **9 dil.** İngilizce, İspanyolca, Basitleştirilmiş Çince, Rusça, Ukraynaca, Farsça, Arapça, Türkçe ve Vietnamca. İlk
   açılışta birini seçin; Ayarlar'dan değiştirin. Etkinlik günlüğü ve sorun raporları İngilizce kalır.
-- **Otomatik güncellemeler.** Reality Hop bu deponun Releases bölümünden kendini günceller (SHA-256 kontrollü).
+- **Otomatik güncellemeler.** Reality Hop bu deponun Releases bölümünden kendini günceller (GitHub
+  derleme imzası ve SHA-256 denetlenir).
 - **sing-box kendini güncel tutar**, her gün, seçtiğiniz kanalda: **Kararlı** (varsayılan) ya da **Test sürümleri
   (beta, alfa)**. Bir Reality Hop sürümünü beklemez.
 - **Arka planda neyin çalıştığını görün.** `PC`, `Router` ve `logs` klasörleri için düğmeler almak üzere *Arka uç
@@ -94,14 +97,14 @@ boyunca içeride kalır.
 1. **`RealityHop.exe`** dosyasını [son sürümden](https://github.com/KillerKingSolo/RealityHop/releases/latest) indirin.
 2. Çalıştırın. exe kod imzalı olmadığı için Windows SmartScreen uyarabilir: **More info → Run anyway** (Ek bilgi →
    Yine de çalıştır) düğmesine tıklayın. Bazı antivirüs programları imzasız uygulamaları yanlışlıkla işaretler;
-   kaynak kodun tamamı burada ve [kendiniz derleyebilirsiniz](../building.md) (İngilizce).
+   kaynak kodun tamamı burada ve [kendiniz derleyebilirsiniz](../../building.md) (İngilizce).
 3. Kurulum sihirbazını izleyin:
    - **Kur**, Reality Hop'u `C:\Program Files\RealityHop` klasörüne kopyalar (bir UAC isteği), sing-box'ı indirir,
      ilk düğümleri bulur ve tüneli başlatır. Yaklaşık bir dakika sürer.
    - **Router?** bir GL.iNet router da kurmak isteyip istemediğinizi sorar. Evet derseniz sihirbaz sizi adım adım
-     yönlendirir ([ayrıntılar](../router-setup.md), İngilizce). Hayır derseniz Reality Hop yalnızca PC bölümünü
+     yönlendirir ([ayrıntılar](../../router-setup.md), İngilizce). Hayır derseniz Reality Hop yalnızca PC bölümünü
      gösterir.
-   - **VPN uygulaması**, VPN'inizi tünele nasıl yönlendireceğinizi gösterir ([ayrıntılar](../vpn-setup.md),
+   - **VPN uygulaması**, VPN'inizi tünele nasıl yönlendireceğinizi gösterir ([ayrıntılar](../../vpn-setup.md),
      İngilizce).
    - **Bitir**, oturum açılışında arka planda başlatmayı, açılışta başlatmayı ve otomatik güncellemeleri ayarlar.
 
@@ -124,13 +127,13 @@ parçasıdır) ve SOCKS5 proxy kullanabilen bir VPN uygulaması.
       Anyway** düğmesine tıklayın ve Mac parolanızı girin.
 
    Bunu yalnızca bir kez yaparsınız. Güncellemeler tekrar sormadan açılır. Sağ tık → **Aç** artık macOS 15 ve
-   sonrasında çalışmıyor. Kaynak kodun tamamı burada ve [kendiniz derleyebilirsiniz](../building.md).
-   [Daha fazla yardım](../troubleshooting.md#mac-reality-hop-cannot-be-opened) (İngilizce).
+   sonrasında çalışmıyor. Kaynak kodun tamamı burada ve [kendiniz derleyebilirsiniz](../../building.md).
+   [Daha fazla yardım](../../troubleshooting.md#mac-reality-hop-cannot-be-opened) (İngilizce).
 4. Aynı kurulum sihirbazını izleyin. Yönetici parolası gerekmez: her şey `~/Library/Application Support/RealityHop`
    içinde kalır ve yalnızca kullanıcınız tarafından okunabilir; arka plan izleyicisi menü çubuğunda görünür.
 5. Mac'te PIA: Split Tunnel'da ayarlanacak bir şey yok. Reality Hop kendini ekler (Bypass VPN) ve düğüm adreslerini
    orada tutar, böylece PIA'nın kill switch'i açık kalabilir. Aynı anda tek bir DNS uygulaması çalıştırın
-   ([ayrıntılar](../vpn-setup.md)).
+   ([ayrıntılar](../../vpn-setup.md)).
 
 Gereksinimler: macOS 15 ya da sonrası, Apple silicon ya da Intel ve SOCKS5 proxy kullanabilen bir VPN uygulaması.
 Mac için PIA'yı Mac App Store'dan değil, [kendi sitesinden](https://www.privateinternetaccess.com/download/mac-vpn)
@@ -151,13 +154,13 @@ ve test kopyası `rh-test.exe`'yi kendiliğinden **Bypass VPN** olarak ekler. Ya
 kurulum sihirbazı elle yapılacak adımı gösterir: Settings → Split Tunnel içinde
 `C:\Program Files\RealityHop\PC\rh-core.exe` dosyasını ekleyin ve **Bypass VPN** olarak ayarlayın.
 
-![SOCKS5 proxy ile PIA Multi-Hop](../images/pia-multihop-socks5.png)
+![SOCKS5 proxy ile PIA Multi-Hop](../../images/pia-multihop-socks5.png)
 
-![rh-core.exe'nin Bypass VPN olarak ayarlandığı PIA Split Tunnel](../images/pia-split-tunnel.png)
+![rh-core.exe'nin Bypass VPN olarak ayarlandığı PIA Split Tunnel](../../images/pia-split-tunnel.png)
 
 **Diğer VPN uygulamaları:** SOCKS5 proxy ayarı olan her uygulama aynı şekilde, TCP port 443 üzerinden OpenVPN ile
 çalışır. Bir OpenVPN yapılandırma dosyasında `proto tcp`, sunucunun `443` portunu kullanın ve
-`socks-proxy 127.0.0.1 2080` satırını ekleyin. Bkz. [docs/vpn-setup.md](../vpn-setup.md) (İngilizce).
+`socks-proxy 127.0.0.1 2080` satırını ekleyin. Bkz. [docs/vpn-setup.md](../../vpn-setup.md) (İngilizce).
 
 ## Kontroller
 
@@ -192,7 +195,7 @@ uygulamalar → Reality Hop ve Reality Hop'un kendi Ayarlar → Kaldır seçene�
   bir kanal vermedikçe PC'nin kanalını izler. Reality Hop router'ı güncellemeden önce sorar, eski sürümü router'ın
   RAM'inde tutar ve yenisi başlamazsa geri koyar. Router'ın Plug-ins sayfası GL.iNet'in 1.9.7 paketini göstermeye
   devam eder; kenar çubuğu gerçekten çalışan sürümü gösterir. Nasıl derlendiği ve kontrol edildiği:
-  [`router-core/`](../../router-core/README.md) (İngilizce).
+  [`router-core/`](../../../router-core/README.md) (İngilizce).
 - **Protokol:** [XTLS](https://github.com/XTLS)'ten REALITY ve XTLS-Vision ile VLESS.
 
 ## Gizlilik ve güvenlik
@@ -215,7 +218,7 @@ uygulamalar → Reality Hop ve Reality Hop'un kendi Ayarlar → Kaldır seçene�
 - Bulunduğunuz ağda ve ülkede VPN kullanmanıza izin verildiğinden emin olun. Bazı ülkeler VPN'leri kısıtlar ya da
   yasaklar; Reality Hop bulunduğunuz yerdeki yasaları değiştirmez.
 
-Güvenlik sorunları için [SECURITY.md](../../SECURITY.md) dosyasına bakın. Diğer her şey için pencerede **Sorun bildir**
+Güvenlik sorunları için [SECURITY.md](../../../SECURITY.md) dosyasına bakın. Diğer her şey için pencerede **Sorun bildir**
 seçeneğini kullanın ve anonim raporu bir issue'ya ekleyin. `pc-config.json`, `router-config.json` ya da `vault.json`
 dosyalarını asla eklemeyin.
 
@@ -237,11 +240,11 @@ eklemem için beni motive eder.
 
 Kılavuzlar İngilizcedir:
 
-- [Nasıl çalışır](../how-it-works.md)
-- [GL.iNet router kurulumu](../router-setup.md)
-- [VPN uygulaması kurulumu](../vpn-setup.md)
-- [Sorun giderme](../troubleshooting.md)
-- [Kaynaktan derleme ve sürüm yayınlama](../building.md)
+- [Nasıl çalışır](../../how-it-works.md)
+- [GL.iNet router kurulumu](../../router-setup.md)
+- [VPN uygulaması kurulumu](../../vpn-setup.md)
+- [Sorun giderme](../../troubleshooting.md)
+- [Kaynaktan derleme ve sürüm yayınlama](../../building.md)
 
 ## Kaynaktan çalıştırma
 
@@ -253,14 +256,14 @@ cd rust
 cargo run -p realityhop-app
 ```
 
-Ayrıntılar, Mac derlemesi ve sürüm adımları: [docs/building.md](../building.md).
+Ayrıntılar, Mac derlemesi ve sürüm adımları: [docs/building.md](../../building.md).
 
 ## Lisans
 
-[CC BY-NC-ND 4.0](../../LICENSE) (Creative Commons Atıf-GayriTicari-Türetilemez 4.0). Kısaca:
+[CC BY-NC-ND 4.0](../../../LICENSE) (Creative Commons Atıf-GayriTicari-Türetilemez 4.0). Kısaca:
 
 - **Değiştirmeden ve atıf yaparak paylaşın:** KillerKingSolo'nun Reality Hop'u, SagerNet'in sing-box'ı, morpheusadam'ın v2ray-config'i ve rtwo2'nin
-  FastNodes'u, bağlantılarıyla birlikte (bkz. [LICENSE](../../LICENSE)).
+  FastNodes'u, bağlantılarıyla birlikte (bkz. [LICENSE](../../../LICENSE)).
 - **Değiştirilmiş sürüm yok:** düzenlenmiş bir kopyayı paylaşamazsınız.
 - **Ticari kullanım yok:** satamaz ya da kâr için kullanamazsınız.
 

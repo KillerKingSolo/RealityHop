@@ -149,7 +149,8 @@ pub fn settings_save(
     {
         engine::app_install::shortcuts(p, &exe);
     }
-    let key = if d.router_key.is_empty() { p.router_key.clone() } else { std::path::PathBuf::from(&d.router_key) };
+    let key =
+        if d.router_key.is_empty() { engine::routers::key_file(p) } else { std::path::PathBuf::from(&d.router_key) };
     if d.router != 0 && before.router == 0 && !key.exists() {
         Settings::save(p, json!({"router": 0}).as_object().unwrap()).map_err(|e| e.to_string())?;
         ask_router = true; // the page asks whether to open the router steps of the setup
@@ -218,6 +219,65 @@ pub fn router_forget(ctx: State<Ctx>) {
     engine::router_ssh::router_forget(&ctx.paths);
 }
 
+// The routers for Settings, and the key of the one in use (RouterCard)
+#[tauri::command]
+pub async fn routers_get(app: AppHandle) -> Value {
+    tauri::async_runtime::spawn_blocking(move || {
+        let ctx = tauri::Manager::state::<Ctx>(&app);
+        let p = &ctx.paths;
+        let mut list = engine::routers::list(p);
+        if list.is_empty() {
+            let s = Settings::read(p).unwrap_or_default();
+            let key = if s.router_key.is_empty() { p.router_key.clone() } else { s.router_key.into() };
+            list.push(engine::routers::Router {
+                id: String::new(),
+                name: tr("Router", &[]),
+                host: s.router_host,
+                in_use: true,
+                key: engine::routers::key_info(&key),
+            });
+        }
+        let rows: Vec<Value> = list
+            .iter()
+            .map(|r| {
+                let key = r.key.as_ref().map(|k| format!("{} {}", k.kind, k.bits));
+                json!({"id": r.id, "name": r.name, "host": r.host, "in_use": r.in_use, "key": key,
+                    "weak": r.key.as_ref().is_some_and(engine::routers::KeyInfo::weak)})
+            })
+            .collect();
+        json!(rows)
+    })
+    .await
+    .unwrap_or(Value::Null)
+}
+
+// Add, rename or remove a router; never while a check runs, which reads the router's settings and files
+#[tauri::command]
+pub async fn routers_edit(app: AppHandle, what: String, id: String, name: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let ctx = tauri::Manager::state::<Ctx>(&app);
+        let turn = engine::process::try_work()
+            .ok_or_else(|| tr("Reality Hop is busy; try again when the current action is done.", &[]))?;
+        let r = match what.as_str() {
+            "add" => {
+                let mut w = ctx.win.lock().unwrap_or_else(|e| e.into_inner());
+                w.wz.ok.retain(|k| !["ssh", "box", "devices"].contains(&k.as_str())); // the last router's steps
+                w.wz.rows.clear();
+                drop(w);
+                engine::routers::add(&ctx.paths)
+            }
+            "rename" => engine::routers::rename(&ctx.paths, &id, &name),
+            "remove" => engine::routers::remove(&ctx.paths, &id),
+            _ => Err("unknown action".into()),
+        };
+        drop(turn);
+        jobs::changed(&app);
+        r
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 // Make a redacted report; its file name and text. Nothing is sent (ReportDialog.make)
 #[tauri::command]
 pub async fn report_make(app: AppHandle) -> Result<Value, String> {
@@ -253,6 +313,11 @@ pub fn report_issue(ctx: State<Ctx>, name: String) -> Result<(), String> {
 pub async fn devices_get(app: AppHandle) -> Value {
     tauri::async_runtime::spawn_blocking(move || {
         let ctx = tauri::Manager::state::<Ctx>(&app);
+        if let Some(_turn) = engine::process::try_work()
+            && let Some(name) = engine::routers::follow(&ctx.paths)
+        {
+            crate::window_state::Worker { paths: &ctx.paths, win: &ctx.win }.router_changed(&name);
+        }
         let s = Settings::read(&ctx.paths).unwrap_or_default();
         let mut ssh = engine::router_ssh::RouterSsh { paths: &ctx.paths };
         let (rows, err) = match engine::router::router_clients(&mut ssh) {

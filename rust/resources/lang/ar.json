@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box غير مثبّت.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. لا يوجد لدى Reality Hop إصدار لهذا الراوتر.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "يسأل GitHub عن إصدار أحدث من Reality Hop وعن sing-box أحدث لهذا الحاسوب والراوتر. يُثبَّت sing-box الأحدث لهذا الحاسوب فورًا؛ أما الراوتر فيسأل أولًا.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "يتوفر sing-box {ver} للراوتر؛ افتح Reality Hop لتثبيته."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "يتوفر sing-box {ver} للراوتر؛ افتح Reality Hop لتثبيته.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} هو راوتر هذه الشبكة؛ يستخدمه Reality Hop الآن.",
+ "This is not a private key that ssh can read.": "هذا ليس مفتاحًا خاصًا يستطيع ssh قراءته.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "هذا المفتاح ضعيف جدًا ({kind}، {bits} بت). استخدم Ed25519، أو RSA بطول 3072 بت على الأقل.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop مشغول؛ حاول مجددًا عند انتهاء الإجراء الحالي.",
+ "YOUR ROUTERS": "راوتراتك",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "لكل راوتر مفتاح SSH خاص به. يجرّبها Reality Hop ويستخدم الراوتر الموجود على هذه الشبكة. وتواصل الراوترات الأخرى تشغيل أنفاقها وتصلح نفسها.",
+ "no key yet": "لا مفتاح بعد",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: مفتاح ضعيف. اضغط «تغيير الراوتر» واستخدم المفتاح الذي ينشئه Reality Hop.",
+ "In use": "قيد الاستخدام",
+ "Use": "استخدام",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "إزالة {name} من القائمة؟ يُحذف مفتاحه من هذا الحاسوب. يواصل الراوتر تشغيل نفقه؛ ولإيقافه افعل ذلك قبل الإزالة.",
+ "Add a router": "إضافة راوتر",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "صِل هذا الحاسوب أولًا بالراوتر الجديد.\n\nبعدها تُفتح خطوات الراوتر في الإعداد. تُغلق هذه النافذة؛ ويستمر نفق الحاسوب وراوتراتك الأخرى في العمل."
 }

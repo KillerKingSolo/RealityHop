@@ -485,6 +485,8 @@ fn main() -> std::process::ExitCode {
             dialogs::quit,
             dialogs::report_make,
             dialogs::router_forget,
+            dialogs::routers_get,
+            dialogs::routers_edit,
             dialogs::report_issue,
             dialogs::devices_get,
             dialogs::lan_ip,

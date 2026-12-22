@@ -24,9 +24,9 @@ pub fn entry(d: &str, e: &str, ver: &str) -> Vec<(&'static str, String)> {
 
 static SID: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"S-1-[\d-]+").unwrap());
 
-// This Windows user's SID from `whoami /user /fo csv /nh`
+// This Windows user's SID from `whoami /user /fo csv /nh`: the last one, since the user's name comes first
 pub fn user_sid(whoami: &str) -> Option<String> {
-    SID.find(whoami).map(|m| m.as_str().to_string())
+    SID.find_iter(whoami).last().map(|m| m.as_str().to_string())
 }
 
 /// The newest release, as the update check needs it.
@@ -36,12 +36,18 @@ pub struct Latest {
     pub asset: Value,
     /// The SHA-256 printed in the release notes, or "".
     pub sha: String,
+    /// Where its build attestation is; empty when the release has none.
+    pub proof: String,
     pub notes: String,
 }
 
-// The text before the first "\n---" line
+// The text before the first "\n---" line, without the line of links to the other languages above it
 fn above_rule(body: &str) -> &str {
-    body.split("\n---").next().unwrap_or_default()
+    let text = body.split("\n---").next().unwrap_or_default();
+    match text.split_once('\n') {
+        Some((first, rest)) if first.contains("/docs/lang/changelog/") => rest.trim_start(),
+        _ => text,
+    }
 }
 
 // GitHub's releases/latest answer as the update: None when it has no file named asset
@@ -49,9 +55,11 @@ pub fn latest(release: &Value, asset: &str) -> Option<Latest> {
     let a = release["assets"].as_array()?.iter().rev().find(|a| a["name"] == asset)?.clone();
     let body = release["body"].as_str().unwrap_or_default();
     let re = Regex::new(&format!(r"SHA-256 of {}[^0-9a-fA-F]*([0-9a-fA-F]{{64}})", regex::escape(asset))).unwrap();
+    let proof = release["assets"].as_array()?.iter().find(|a| a["name"] == crate::attestation::APP_BUNDLE);
     Some(Latest {
         ver: release["tag_name"].as_str().unwrap_or_default().trim_start_matches('v').into(),
         asset: a,
+        proof: proof.and_then(|p| p["browser_download_url"].as_str()).unwrap_or_default().into(),
         sha: re.captures(body).map(|m| m[1].to_string()).unwrap_or_default(),
         notes: above_rule(body).chars().take(1500).collect(),
     })

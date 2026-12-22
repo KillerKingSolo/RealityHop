@@ -505,7 +505,7 @@ pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String>
     }
     let was = core_running(paths);
     core_stop(paths);
-    let copied = std::fs::create_dir_all(&paths.pc_dir).and_then(|_| std::fs::copy(&new, &paths.core));
+    let copied = std::fs::create_dir_all(&paths.pc_dir).and_then(|_| put_core(&new, &paths.core));
     if copied.is_ok() {
         say(&format!("sing-box {ver} ({channel}) installed as {}", core_name(paths)));
     }
@@ -515,6 +515,25 @@ pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String>
     copied.map_err(|e| e.to_string())?;
     event(paths, "restart", &format!("rh-core updated to {ver}"));
     Ok(Some(ver))
+}
+
+// Put a new rh-core in place; when the copy fails (a full disk, antivirus) the old one goes back
+pub fn put_core(new: &Path, core: &Path) -> std::io::Result<()> {
+    let mut old = core.as_os_str().to_owned();
+    old.push(".old");
+    let old = PathBuf::from(old);
+    let _ = std::fs::remove_file(&old);
+    let had = core.exists();
+    if had {
+        std::fs::rename(core, &old)?;
+    }
+    let r = std::fs::copy(new, core).map(|_| ());
+    if r.is_err() && had {
+        let _ = std::fs::remove_file(core);
+        std::fs::rename(&old, core)?;
+    }
+    let _ = std::fs::remove_file(&old);
+    r
 }
 
 // Save the download in d and take out the one sing-box program it holds, nothing else; its path. The system's tar

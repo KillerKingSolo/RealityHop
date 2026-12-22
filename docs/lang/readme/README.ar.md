@@ -4,14 +4,14 @@
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/KillerKingSolo/RealityHop/total?style=flat&label=Downloads&color=brightgreen"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/KillerKingSolo/RealityHop?style=flat&label=Version&color=blue"></a>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
+  <a href="../../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
   <br>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0067C0?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8+PC9zdmc+"></a>
   <a href="#التثبيت"><img alt="macOS 15 Sequoia, 26 Tahoe and 27 Golden Gate" src="https://img.shields.io/badge/macOS-15%20Sequoia%20%7C%2026%20Tahoe%20%7C%2027%20Golden%20Gate-8E8E93?style=flat&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
+  <a href="../../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
   <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> ·
   <a href="README.fa.md">فارسی</a> · <b>العربية</b> ·
   <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a>
@@ -33,13 +33,13 @@ cloudflare.com. صُنع للشبكات التي تحظر VPN:
 يأخذ عُقدًا عامة مجانية من [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) و[rtwo2/FastNodes](https://github.com/rtwo2/FastNodes)، ويختبرها بنفسه، ويستخدم الأسرع
 منها التي تعمل، ويستبدل المعطلة تلقائيًا.
 
-**الجديد:** [CHANGELOG.md](../../CHANGELOG.md) (الأحدث أولًا) · **التنزيل:** [أحدث إصدار](https://github.com/KillerKingSolo/RealityHop/releases/latest)
+**الجديد:** [CHANGELOG.md](../changelog/CHANGELOG.ar.md) (الأحدث أولًا) · **التنزيل:** [أحدث إصدار](https://github.com/KillerKingSolo/RealityHop/releases/latest)
 
-![معالج الإعداد](../images/ar/setup-welcome.png)
+![معالج الإعداد](../../images/ar/setup-welcome.png)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/flow-dark.png">
-  <img alt="حاسوبك: يتصل تطبيق VPN بـ Reality Hop عبر SOCKS5 على المنفذ 2080. يمر نفق OpenVPN الخاص به (TCP 443) داخل نفق VLESS + REALITY عبر شبكتك، حيث لا يرى فحص الحزم العميق (DPI) على شبكات Wi-Fi في المدرسة والعمل والفندق والسكن الجامعي إلا HTTPS إلى cloudflare.com. تمرّر عقدة REALITY، التي تظهر كأنها cloudflare.com، نفق VPN إلى خادم VPN والإنترنت. اختياريًا، يمر هاتف يشغّل تطبيق VPN خاصًا به عبر راوتر GL.iNet في نفق VLESS + REALITY خاص به إلى العقدة نفسها." src="../images/flow-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/flow-dark.png">
+  <img alt="حاسوبك: يتصل تطبيق VPN بـ Reality Hop عبر SOCKS5 على المنفذ 2080. يمر نفق OpenVPN الخاص به (TCP 443) داخل نفق VLESS + REALITY عبر شبكتك، حيث لا يرى فحص الحزم العميق (DPI) على شبكات Wi-Fi في المدرسة والعمل والفندق والسكن الجامعي إلا HTTPS إلى cloudflare.com. تمرّر عقدة REALITY، التي تظهر كأنها cloudflare.com، نفق VPN إلى خادم VPN والإنترنت. اختياريًا، يمر هاتف يشغّل تطبيق VPN خاصًا به عبر راوتر GL.iNet في نفق VLESS + REALITY خاص به إلى العقدة نفسها." src="../../images/flow-light.png">
 </picture>
 
 لا ترى الشبكة الوسيطة إلا اتصالًا مشفّرًا عاديًا إلى موقع كبير. ويبقى تشفير VPN الخاص بك في داخله طوال الطريق.
@@ -47,10 +47,10 @@ cloudflare.com. صُنع للشبكات التي تحظر VPN:
 ## لقطات الشاشة
 
 <table>
-<tr><td colspan="2"><img src="../images/ar/main-window.png" alt="النافذة الرئيسية" width="100%"><br><b>النافذة الرئيسية:</b> كل عقدة تُختبر عبر النفق العامل، وآخر 24 ساعة، ونفق الراوتر.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/ar/candidates.png" alt="المرشحون" width="100%"><br><b>المرشحون:</b> عقد من القائمة العامة، يُقاس زمن استجابتها وتُختبر على حاسوبك؛ ضع أيًّا منها في خانة.</td><td width="50%" valign="top"><img src="../images/ar/devices.png" alt="أجهزة الراوتر" width="100%"><br><b>أجهزة الراوتر:</b> اختر الأجهزة التي تستخدم نفق الراوتر، وكيف تُبقي عنوانها ثابتًا.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/ar/node-details.png" alt="تفاصيل العقدة" width="100%"><br><b>تفاصيل العقدة:</b> أين توجد العقدة، وكيف تنجح في الاختبارات، وزمن استجابتها خلال 24 ساعة.</td><td width="50%" valign="top"><img src="../images/ar/report.png" alt="الإبلاغ عن مشكلة" width="100%"><br><b>الإبلاغ عن مشكلة:</b> السجلات بعد إخفاء كل ما هو شخصي، جاهزة لـ issue على GitHub.</td></tr>
-<tr><td colspan="2" align="center"><img src="../images/ar/settings.png" alt="الإعدادات" width="50%"><br><b>الإعدادات:</b> الفحوص، ميزات الراوتر، التحديثات، قناة sing-box، الاختصارات.</td></tr>
+<tr><td colspan="2"><img src="../../images/ar/main-window.png" alt="النافذة الرئيسية" width="100%"><br><b>النافذة الرئيسية:</b> كل عقدة تُختبر عبر النفق العامل، وآخر 24 ساعة، ونفق الراوتر.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/ar/candidates.png" alt="المرشحون" width="100%"><br><b>المرشحون:</b> عقد من القائمة العامة، يُقاس زمن استجابتها وتُختبر على حاسوبك؛ ضع أيًّا منها في خانة.</td><td width="50%" valign="top"><img src="../../images/ar/devices.png" alt="أجهزة الراوتر" width="100%"><br><b>أجهزة الراوتر:</b> اختر الأجهزة التي تستخدم نفق الراوتر، وكيف تُبقي عنوانها ثابتًا.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/ar/node-details.png" alt="تفاصيل العقدة" width="100%"><br><b>تفاصيل العقدة:</b> أين توجد العقدة، وكيف تنجح في الاختبارات، وزمن استجابتها خلال 24 ساعة.</td><td width="50%" valign="top"><img src="../../images/ar/report.png" alt="الإبلاغ عن مشكلة" width="100%"><br><b>الإبلاغ عن مشكلة:</b> السجلات بعد إخفاء كل ما هو شخصي، جاهزة لـ issue على GitHub.</td></tr>
+<tr><td colspan="2" align="center"><img src="../../images/ar/settings.png" alt="الإعدادات" width="50%"><br><b>الإعدادات:</b> الفحوص، ميزات الراوتر، التحديثات، قناة sing-box، الاختصارات.</td></tr>
 </table>
 
 ## الميزات
@@ -72,9 +72,12 @@ cloudflare.com. صُنع للشبكات التي تحظر VPN:
   النفق، فتمر كل حركة بياناتك عبر النفق.
 - **يعرض إصدار sing-box المستخدَم** (مستقر أو تجريبي) تحت الاسم في النافذة.
 - **إيقاف / تشغيل لأوقات السفر.** زر واحد يوقف كل شيء، بما في ذلك التشغيل عند الإقلاع، حتى تضغط تشغيل.
+- **عدة راوترات.** لكل راوتر مفتاح SSH خاص به. يتعرف Reality Hop على راوتر الشبكة التي أنت عليها ويستخدم إعداداته.
+  أضف راوترًا من الإعدادات ← راوتراتك.
 - **9 لغات.** الإنجليزية والإسبانية والصينية المبسطة والروسية والأوكرانية والفارسية والعربية والتركية والفيتنامية.
   اختر واحدة عند أول تشغيل؛ وغيّرها من الإعدادات. يبقى سجل النشاط وتقارير المشاكل بالإنجليزية.
-- **تحديثات تلقائية.** يحدّث Reality Hop نفسه من إصدارات هذا المستودع (مع التحقق من SHA-256).
+- **تحديثات تلقائية.** يحدّث Reality Hop نفسه من إصدارات هذا المستودع (مع التحقق من
+  توقيع البناء من GitHub ومن SHA-256).
 - **يبقى sing-box محدّثًا من تلقاء نفسه**، يوميًا، على القناة التي تختارها: **مستقر** (الافتراضي) أو **إصدارات
   تجريبية (بيتا، ألفا)**. ولا ينتظر إصدارًا جديدًا من Reality Hop.
 - **شاهد ما يعمل خلف الكواليس.** فعّل *إظهار الملفات الداخلية* لتحصل على أزرار لمجلدات `PC` و`Router` و`logs`:
@@ -90,13 +93,13 @@ cloudflare.com. صُنع للشبكات التي تحظر VPN:
 1. نزّل **`RealityHop.exe`** من [أحدث إصدار](https://github.com/KillerKingSolo/RealityHop/releases/latest).
 2. شغّله. قد يحذّر Windows SmartScreen لأن ملف exe غير موقّع: انقر **More info → Run anyway** (مزيد من المعلومات →
    تشغيل على أي حال). بعض برامج مكافحة الفيروسات تَسِم التطبيقات غير الموقّعة خطأً؛ الشيفرة المصدرية كلها هنا،
-   ويمكنك [بناؤه بنفسك](../building.md) (بالإنجليزية).
+   ويمكنك [بناؤه بنفسك](../../building.md) (بالإنجليزية).
 3. اتبع معالج الإعداد:
    - **تثبيت** ينسخ Reality Hop إلى `C:\Program Files\RealityHop` (طلب UAC واحد)، وينزّل sing-box، ويجد أولى
      العقد، ويشغّل النفق. يستغرق ذلك نحو دقيقة.
    - **راوتر؟** يسألك هل تريد إعداد راوتر GL.iNet أيضًا. إن أجبت بنعم، يرشدك المعالج خطوة بخطوة
-     ([التفاصيل](../router-setup.md)، بالإنجليزية). وإن أجبت بلا، يعرض Reality Hop جزء الحاسوب فقط.
-   - **تطبيق VPN** يبيّن كيف توجّه VPN الخاص بك إلى النفق ([التفاصيل](../vpn-setup.md)، بالإنجليزية).
+     ([التفاصيل](../../router-setup.md)، بالإنجليزية). وإن أجبت بلا، يعرض Reality Hop جزء الحاسوب فقط.
+   - **تطبيق VPN** يبيّن كيف توجّه VPN الخاص بك إلى النفق ([التفاصيل](../../vpn-setup.md)، بالإنجليزية).
    - **إنهاء** يضبط التشغيل في الخلفية عند تسجيل الدخول، والتشغيل عند الإقلاع، والتحديثات التلقائية.
 
 المتطلبات: ويندوز 10 أو 11 (64 بت) مع Microsoft Edge WebView2 (جزء من ويندوز 11 وويندوز 10 الحالي)، وتطبيق VPN
@@ -117,12 +120,12 @@ cloudflare.com. صُنع للشبكات التي تحظر VPN:
       سر جهاز Mac.
 
    تفعل ذلك مرة واحدة فقط. تُفتح التحديثات دون أن تسأل مجددًا. النقر بزر الماوس الأيمن → **فتح** لم يعد يعمل في
-   macOS 15 وأحدث. الشيفرة المصدرية كلها هنا، ويمكنك [بناؤه بنفسك](../building.md).
-   [مزيد من المساعدة](../troubleshooting.md#mac-reality-hop-cannot-be-opened) (بالإنجليزية).
+   macOS 15 وأحدث. الشيفرة المصدرية كلها هنا، ويمكنك [بناؤه بنفسك](../../building.md).
+   [مزيد من المساعدة](../../troubleshooting.md#mac-reality-hop-cannot-be-opened) (بالإنجليزية).
 4. اتبع معالج الإعداد نفسه. لا حاجة إلى كلمة سر المسؤول: يبقى كل شيء في `~/Library/Application Support/RealityHop`،
    ولا يقرؤه إلا مستخدمك، ويظهر المراقب في الخلفية في شريط القوائم.
 5. PIA على Mac: لا شيء لضبطه في Split Tunnel. يضيف Reality Hop نفسه (Bypass VPN) ويحتفظ هناك بعناوين عقده، فيمكن
-   أن يبقى kill switch في PIA مفعّلًا. شغّل تطبيق DNS واحدًا في كل مرة ([التفاصيل](../vpn-setup.md)).
+   أن يبقى kill switch في PIA مفعّلًا. شغّل تطبيق DNS واحدًا في كل مرة ([التفاصيل](../../vpn-setup.md)).
 
 المتطلبات: macOS 15 أو أحدث، Apple silicon أو Intel، وتطبيق VPN يمكنه استخدام وكيل SOCKS5. احصل على PIA لـ Mac من
 [موقعه](https://www.privateinternetaccess.com/download/mac-vpn)، لا من Mac App Store: نسخة App Store لا تحتوي على
@@ -142,13 +145,13 @@ Settings → Protocols: Protocol **OpenVPN**، Transport **TCP**، Remote Port *
 بوضع **Bypass VPN**. لا يعرض معالج الإعداد الخطوة اليدوية إلا إذا رفض سطر أوامر PIA: في Settings → Split Tunnel أضف
 `C:\Program Files\RealityHop\PC\rh-core.exe` واضبطه على **Bypass VPN**.
 
-![PIA Multi-Hop مع وكيل SOCKS5](../images/pia-multihop-socks5.png)
+![PIA Multi-Hop مع وكيل SOCKS5](../../images/pia-multihop-socks5.png)
 
-![PIA Split Tunnel مع rh-core.exe على Bypass VPN](../images/pia-split-tunnel.png)
+![PIA Split Tunnel مع rh-core.exe على Bypass VPN](../../images/pia-split-tunnel.png)
 
 **تطبيقات VPN أخرى:** أي تطبيق فيه إعداد وكيل SOCKS5 يعمل بالطريقة نفسها، باستخدام OpenVPN عبر TCP على المنفذ 443.
 في ملف إعداد OpenVPN استخدم `proto tcp` ومنفذ الخادم `443` وأضف `socks-proxy 127.0.0.1 2080`. انظر
-[docs/vpn-setup.md](../vpn-setup.md) (بالإنجليزية).
+[docs/vpn-setup.md](../../vpn-setup.md) (بالإنجليزية).
 
 ## عناصر التحكم
 
@@ -181,7 +184,7 @@ Settings → Protocols: Protocol **OpenVPN**، Transport **TCP**، Remote Port *
   يستخدمه الراوتر (18 ميغابايت بدلًا من 27 ميغابايت لحزمة GL.iNet 1.9.7). تتبع قناة الحاسوب ما لم تعطِ الإعدادات
   الراوتر قناة خاصة به. يسأل Reality Hop قبل تحديث الراوتر، ويحتفظ بالنسخة القديمة في ذاكرة RAM للراوتر، ويعيدها إن
   لم تبدأ النسخة الجديدة. تظل صفحة Plug-ins في الراوتر تعرض حزمة GL.iNet 1.9.7؛ ويعرض الشريط الجانبي الإصدار الذي
-  يعمل فعلًا. كيف تُبنى وتُفحص: [`router-core/`](../../router-core/README.md) (بالإنجليزية).
+  يعمل فعلًا. كيف تُبنى وتُفحص: [`router-core/`](../../../router-core/README.md) (بالإنجليزية).
 - **البروتوكول:** VLESS مع REALITY وXTLS-Vision، من [XTLS](https://github.com/XTLS).
 
 ## الخصوصية والأمان
@@ -202,7 +205,7 @@ Settings → Protocols: Protocol **OpenVPN**، Transport **TCP**، Remote Port *
 - تأكد أنه مسموح لك باستخدام VPN على الشبكة التي تستخدمها وفي البلد الذي أنت فيه. بعض الدول تقيّد VPN أو تحظره؛ ولا
   يغيّر Reality Hop القانون حيث أنت.
 
-لمشاكل الأمان انظر [SECURITY.md](../../SECURITY.md). ولأي شيء آخر، استخدم **الإبلاغ عن مشكلة** في النافذة وأرفق
+لمشاكل الأمان انظر [SECURITY.md](../../../SECURITY.md). ولأي شيء آخر، استخدم **الإبلاغ عن مشكلة** في النافذة وأرفق
 التقرير المجهول بـ issue. لا ترفق أبدًا `pc-config.json` أو `router-config.json` أو `vault.json`.
 
 ## سجل النجوم
@@ -222,11 +225,11 @@ Settings → Protocols: Protocol **OpenVPN**، Transport **TCP**، Remote Port *
 
 الأدلة بالإنجليزية:
 
-- [كيف يعمل](../how-it-works.md)
-- [إعداد راوتر GL.iNet](../router-setup.md)
-- [إعداد تطبيق VPN](../vpn-setup.md)
-- [حل المشاكل](../troubleshooting.md)
-- [البناء من الشيفرة المصدرية والإصدار](../building.md)
+- [كيف يعمل](../../how-it-works.md)
+- [إعداد راوتر GL.iNet](../../router-setup.md)
+- [إعداد تطبيق VPN](../../vpn-setup.md)
+- [حل المشاكل](../../troubleshooting.md)
+- [البناء من الشيفرة المصدرية والإصدار](../../building.md)
 
 ## التشغيل من الشيفرة المصدرية
 
@@ -238,14 +241,14 @@ cd rust
 cargo run -p realityhop-app
 ```
 
-التفاصيل وبناء نسخة Mac وخطوات الإصدار: [docs/building.md](../building.md).
+التفاصيل وبناء نسخة Mac وخطوات الإصدار: [docs/building.md](../../building.md).
 
 ## الترخيص
 
-[CC BY-NC-ND 4.0](../../LICENSE) (المشاع الإبداعي، نسب المصنف - غير تجاري - منع الاشتقاق 4.0). باختصار:
+[CC BY-NC-ND 4.0](../../../LICENSE) (المشاع الإبداعي، نسب المصنف - غير تجاري - منع الاشتقاق 4.0). باختصار:
 
 - **شاركه دون تغيير ومع نسبته لأصحابه:** Reality Hop من KillerKingSolo، وsing-box من SagerNet، وv2ray-config من morpheusadam، وFastNodes من rtwo2،
-  مع روابطها (انظر [LICENSE](../../LICENSE)).
+  مع روابطها (انظر [LICENSE](../../../LICENSE)).
 - **لا نسخ معدّلة:** لا يجوز لك مشاركة نسخة محرَّرة.
 - **لا استخدام تجاري:** لا يجوز لك بيعه أو استخدامه لتحقيق الربح.
 

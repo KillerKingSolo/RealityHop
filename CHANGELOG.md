@@ -1,8 +1,29 @@
 # Changelog
 
+<p align="center">
+  <b>English</b> · <a href="docs/lang/changelog/CHANGELOG.es.md">Español</a> · <a href="docs/lang/changelog/CHANGELOG.zh.md">简体中文</a> ·
+  <a href="docs/lang/changelog/CHANGELOG.ru.md">Русский</a> · <a href="docs/lang/changelog/CHANGELOG.uk.md">Українська</a> · <a href="docs/lang/changelog/CHANGELOG.fa.md">فارسی</a> ·
+  <a href="docs/lang/changelog/CHANGELOG.ar.md">العربية</a> · <a href="docs/lang/changelog/CHANGELOG.tr.md">Türkçe</a> · <a href="docs/lang/changelog/CHANGELOG.vi.md">Tiếng Việt</a>
+</p>
+
 Each release explains what changed and why it matters to you. Installed copies update themselves (Settings → Install
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
+
+## 2.3.0 (2026-12-22)
+
+**Why update:** updates install only when GitHub's signature proves this repository built them, you can use several routers, and the changelog is in all 9 languages.
+
+- New: several routers. Each one has its own SSH key, name, device list and config. Reality Hop finds the router of the network you are on by its hardware address and by which key opens it, and switches by itself. Add one in Settings → Your routers.
+- Security: every update and every router build now needs a GitHub build attestation from this repository's own workflow, for that exact version. A missing or wrong one is refused. Copies up to 2.2.1 update once more with the old check.
+- Security: your own router key file must be Ed25519, ECDSA, or RSA with at least 3072 bits. Reality Hop's own key was Ed25519 already.
+- Security: the admin step of the installer no longer follows links to other folders, loads only Windows' own PowerShell modules, and reads the user and the Windows folder from Windows itself.
+- Fixed: when a copy failed during an install or an update (a full disk, antivirus), the program or sing-box could be missing. The old one now goes back.
+- Fixed: the setup no longer installs into a folder with other files in it. An uninstall would have deleted them too.
+- Fixed: Add key to router uses the key Reality Hop makes again after you used your own key file.
+- Changed: the changelog is translated into all 9 languages. The release notes start with links to them.
+- Changed: node lists and API answers over 64 MB are refused.
+- Updated: action-gh-release 3.1.0, fancy-regex 0.22.0, libc 0.2.192 and other crates in Cargo.lock.
 
 ## 2.2.1 (2026-12-13)
 
@@ -573,7 +594,7 @@ new license.
     cannot be reached.
   - **Fix: quick swap, untested**: puts the fastest-answering node into the configs only, without a test or a restart.
 
-  These replace "Replace selected Â· configs only / tested".
+  These replace "Replace selected · configs only / tested".
 - **Window size:** the window opens tall enough for the whole sidebar, so the Settings button is no longer cut off
   (never taller than the screen).
 - **Last 24 hours:** Rescue is purple now, so it no longer looks like PIA dropped (red). The legend is capitalised.
@@ -598,13 +619,13 @@ public node list can no longer stop every scan, and several crashes and wrong in
   network** switch (setup and Router → Devices), every device on the router's main Wi-Fi and LAN, this PC included. Guest
   and IoT networks stay as they are. In this mode the node tests run on the router, because this PC's own traffic may go
   through the tunnel, and the main network's IPv6 is refused so nothing goes around the tunnel.
-- **sing-box version in the window:** under the name, for example `sing-box 1.13.2 Â· stable` or
-  `sing-box 1.15.0-alpha.13 Â· test build`.
+- **sing-box version in the window:** under the name, for example `sing-box 1.13.2 · stable` or
+  `sing-box 1.15.0-alpha.13 · test build`.
 - **Router security fix:** sing-box on the router listened for the diverted traffic on every address, so any device on
   your network could connect to the router's port 7895 and make sing-box dial itself. The router's firewall rule now
   drops every packet sent to that port directly (diverted traffic keeps its real port). Press **Push to router** once
   after updating to install it.
- Nodes (globe), PC tunnel (computer), Router (router) and Help (question mark) use Windows' own
+- **Sidebar icons:** Nodes (globe), PC tunnel (computer), Router (router) and Help (question mark) use Windows' own
   icon font instead of a diamond, square, triangle and dot.
 - **Scroll bars:** the slider turns fully red under the pointer, without the grey grip lines in the middle.
 - **Router → Devices and the setup:** the address reservation steps were wrong. It is GL.iNet web panel → **CLIENTS**,

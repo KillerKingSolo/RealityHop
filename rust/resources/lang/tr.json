@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box kurulu değil.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop'un bu router için bir sürümü yok.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "GitHub'a Reality Hop'un ve bu PC ile router için sing-box'ın daha yeni bir sürümü olup olmadığını sorar. Bu PC için yeni sing-box hemen kurulur; router için önce sorulur.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "Router için sing-box {ver} mevcut; kurmak için Reality Hop'u açın."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Router için sing-box {ver} mevcut; kurmak için Reality Hop'u açın.",
+ "{name} is the router here; Reality Hop uses it now.": "Bu ağdaki router {name}; Reality Hop artık onu kullanıyor.",
+ "This is not a private key that ssh can read.": "Bu, ssh'nin okuyabileceği bir özel anahtar değil.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "Bu anahtar çok zayıf ({kind}, {bits} bit). Ed25519 veya en az 3072 bit RSA kullanın.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop meşgul; geçerli işlem bitince yeniden deneyin.",
+ "YOUR ROUTERS": "ROUTER'LARINIZ",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "Her router'ın kendi SSH anahtarı var. Reality Hop bunları dener ve bu ağdaki router'ı kullanır. Diğer router'lar tünellerini çalıştırmayı sürdürür ve kendilerini onarır.",
+ "no key yet": "henüz anahtar yok",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: zayıf anahtar. \"Router'ı değiştir\" düğmesine basın ve Reality Hop'un oluşturduğu anahtarı kullanın.",
+ "In use": "Kullanımda",
+ "Use": "Kullan",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "{name} listeden kaldırılsın mı? Bu bilgisayardaki anahtarı silinir. Router tünelini çalıştırmayı sürdürür; durdurmak istiyorsanız bunu kaldırmadan önce yapın.",
+ "Add a router": "Router ekle",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "Önce bu bilgisayarı yeni router'a bağlayın.\n\nArdından kurulumun router adımları açılır. Bu pencere kapanır; PC tüneli ve diğer router'larınız çalışmaya devam eder."
 }

@@ -964,6 +964,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
         crate::startup_tasks::lnk_migrate(&crate::startup_tasks::startup_lnk());
     }
     let turn = crate::process::work();
+    crate::routers::adding_done(paths); // a setup that was cut off
     crate::setup_steps::api_lockdown(paths);
     crate::pia_split_tunnel::pia_bypass(paths, &[], true); // at login, before the tunnel starts
     let started = crate::pc_tunnel::core_fast_start(paths); // first, so PIA finds the proxy when it connects
@@ -1030,8 +1031,15 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
             )
         });
         let r = (|| -> Result<bool, String> {
+            // with several routers: the one that is here, before anything reads the router's settings
+            let follow = || {
+                if let Some(name) = crate::routers::follow(paths) {
+                    hooks.notify(&tr("{name} is the router here; Reality Hop uses it now.", &[("name", name)]));
+                }
+            };
             if t - last_app >= APP_EVERY {
                 last_app = t;
+                follow();
                 // this PC's sing-box with each Reality Hop update check; the router's and the app's through the hooks
                 if crate::pc_tunnel::core_update_due(paths) {
                     let _ = settings::set_this_pc(
@@ -1063,6 +1071,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 ));
                 tray_recheck(paths, &mut ssh, &mut st);
             } else if watch.take("rescue") {
+                follow();
                 let out = rescue(paths, &mut ssh, SLOTS)?;
                 say(&out);
                 hooks.notify(&out);
@@ -1071,6 +1080,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 tray_recheck(paths, &mut ssh, &mut st);
             } else if watch.take("check") {
                 last_full = t;
+                follow();
                 let out = watch_cycle(paths, &mut ssh, &mut st)?;
                 fixed(out, &mut st, &mut ssh);
             } else if let Some((bad, why)) = watch
@@ -1082,6 +1092,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 .filter(|_| pia_calm_for(t) >= CALM && bad_since.is_none())
             {
                 watch.forgive(&bad);
+                follow();
                 let out = break_fix(paths, &mut ssh, &bad, &why)?;
                 if let Some(o) = &out {
                     say(o);
@@ -1092,6 +1103,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 let state = watch.lock().pia.state.clone();
                 say(&format!("PIA still \"{state}\" after a minute; checking the nodes now"));
                 (last_fix, last_full) = (t, t);
+                follow();
                 let out = watch_cycle(paths, &mut ssh, &mut st)?;
                 if !fixed(out, &mut st, &mut ssh) && core_mode(paths) {
                     say("every node checks fine; restarting the PC tunnel");
@@ -1114,6 +1126,7 @@ pub fn watch_loop(paths: &Paths, watch: &Arc<Watch>, hooks: &impl WatchHooks, cm
                 last_full = t; // the window does the checks while it is open
             } else if t - last_full > every {
                 last_full = t;
+                follow();
                 let out = watch_cycle(paths, &mut ssh, &mut st)?;
                 fixed(out, &mut st, &mut ssh);
             } else if core_mode(paths) {

@@ -273,7 +273,26 @@ fn run(app: &AppHandle, ctx: &Ctx, job: &Job) -> Result<(), String> {
             watch.stop();
         }
     };
+    if job.name == "check" {
+        engine::routers::adding_done(&ctx.paths); // the window is back: the setup is over, finished or not
+    }
+    // with several routers: the one that is here, before the action reads the router's settings
+    if !job.name.starts_with("wz_")
+        && job.name != "router_use"
+        && let Some(name) = engine::routers::follow(&ctx.paths)
+    {
+        wk.router_changed(&name);
+        // these were asked for with the other router on screen
+        if ["push_router", "devices_push", "router_core_install", "pin"].contains(&job.name.as_str()) {
+            return wk.first_check();
+        }
+    }
     match job.name.as_str() {
+        "router_use" => {
+            engine::routers::choose(&ctx.paths, arg("id").as_str().unwrap_or(""))?;
+            wk.router_changed(&engine::routers::name(&ctx.paths).unwrap_or_default());
+            wk.first_check()
+        }
         "check" => wk.first_check(),
         "check_local" => {
             wk.check_local("both");

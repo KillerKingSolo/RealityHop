@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box не встановлено.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Для цього роутера Reality Hop не має збірки.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Питає GitHub про нову версію Reality Hop і новий sing-box для цього ПК та роутера. Новий sing-box для цього ПК встановлюється одразу; для роутера спершу питає.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "Для роутера доступний sing-box {ver}; відкрийте Reality Hop, щоб встановити його."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Для роутера доступний sing-box {ver}; відкрийте Reality Hop, щоб встановити його.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} це роутер цієї мережі; Reality Hop тепер використовує його.",
+ "This is not a private key that ssh can read.": "Це не закритий ключ, який може прочитати ssh.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "Цей ключ надто слабкий ({kind}, {bits} біт). Використовуйте Ed25519 або RSA щонайменше 3072 біти.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop зайнятий; спробуйте ще раз, коли завершиться поточна дія.",
+ "YOUR ROUTERS": "ВАШІ РОУТЕРИ",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "У кожного роутера свій ключ SSH. Reality Hop пробує їх і використовує роутер, який є в цій мережі. Інші роутери й далі тримають свої тунелі та ремонтують себе самі.",
+ "no key yet": "ключа ще немає",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: слабкий ключ. Натисніть «Змінити роутер» і використовуйте ключ, який створює Reality Hop.",
+ "In use": "Використовується",
+ "Use": "Використати",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "Прибрати {name} зі списку? Його ключ на цьому ПК буде видалено. Роутер і далі триматиме тунель; якщо треба його зупинити, зробіть це до видалення.",
+ "Add a router": "Додати роутер",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "Спершу підключіть цей ПК до нового роутера.\n\nДалі відкриються кроки налаштування роутера. Це вікно закриється; тунель ПК та інші ваші роутери працюватимуть далі."
 }

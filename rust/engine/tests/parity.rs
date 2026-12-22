@@ -577,7 +577,12 @@ fn logon_task() {
 
 #[test]
 fn lock_ps() {
-    check("lock_ps", |a| json!(windows_tasks::lock_ps(s(a, 0))));
+    // fix: no reset of the files as administrator, since icacls /T follows a link the user can plant in the folder
+    let fix: Fix = |_, py, _| {
+        let tail = "; icacls (Join-Path $d '*') /reset /T /C /Q | Out-Null";
+        py.as_str()?.strip_suffix(tail).map(|w| json!(w))
+    };
+    check_fixed("lock_ps", |a| json!(windows_tasks::lock_ps(s(a, 0))), fix);
 }
 
 #[test]

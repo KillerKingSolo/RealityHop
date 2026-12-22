@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box не установлен.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Для этого роутера у Reality Hop нет сборки.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Спрашивает GitHub о новой версии Reality Hop и новом sing-box для этого ПК и роутера. Новый sing-box для этого ПК устанавливается сразу; для роутера сначала спрашивается.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "Для роутера доступен sing-box {ver}; откройте Reality Hop, чтобы установить его."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Для роутера доступен sing-box {ver}; откройте Reality Hop, чтобы установить его.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} это роутер этой сети; Reality Hop теперь использует его.",
+ "This is not a private key that ssh can read.": "Это не закрытый ключ, который может прочитать ssh.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "Этот ключ слишком слабый ({kind}, {bits} бит). Используйте Ed25519 или RSA не менее 3072 бит.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop занят; попробуйте снова, когда закончится текущее действие.",
+ "YOUR ROUTERS": "ВАШИ РОУТЕРЫ",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "У каждого роутера свой ключ SSH. Reality Hop пробует их и использует роутер, который находится в этой сети. Остальные роутеры продолжают держать свои туннели и чинят себя сами.",
+ "no key yet": "ключа пока нет",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: слабый ключ. Нажмите «Сменить роутер» и используйте ключ, который создаёт Reality Hop.",
+ "In use": "Используется",
+ "Use": "Использовать",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "Убрать {name} из списка? Его ключ на этом ПК будет удалён. Роутер продолжит держать туннель; если нужно его остановить, сделайте это до удаления.",
+ "Add a router": "Добавить роутер",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "Сначала подключите этот ПК к новому роутеру.\n\nЗатем откроются шаги настройки роутера. Это окно закроется; туннель ПК и другие ваши роутеры продолжат работать."
 }

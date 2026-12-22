@@ -30,6 +30,12 @@ fn rcore_text(st: &Value) -> Option<String> {
     Some(format!("{}: {}{pkg}", tr("Router", &[]), ltr(ver)))
 }
 
+// The sidebar's line about the router in use; empty while its sing-box is not known
+pub fn rcore_of(paths: &engine::paths::Paths) -> String {
+    let st = engine::settings::this_pc(paths).get("router_core").cloned().unwrap_or_default();
+    rcore_text(&st).unwrap_or_default()
+}
+
 fn set_rcore(ctx: &Ctx) {
     let st = engine::settings::this_pc(&ctx.paths).get("router_core").cloned().unwrap_or_default();
     if let Some(t) = rcore_text(&st) {

@@ -18,6 +18,8 @@ const DNS_DOWN_FOR: Duration = Duration::from_secs(600);
 const FEED_KEEP: Duration = Duration::from_secs(900);
 /// The largest download taken (a Reality Hop release is about 50 MB).
 const MAX_BYTES: u64 = 512 * 1024 * 1024;
+/// The largest node list or API answer taken (the lists are about 18 MB). They are kept in memory.
+const MAX_TEXT_BYTES: u64 = 64 * 1024 * 1024;
 /// GitHub's API: 60 asks an hour per address without a login, shared by everyone behind the same VPN exit.
 const API: &str = "https://api.github.com/";
 /// An API answer this fresh (seconds) is used without asking GitHub again: without a login GitHub counts every ask,
@@ -67,6 +69,11 @@ fn lookup_failed(e: &std::io::Error) -> bool {
         || e.to_string().contains("failed to lookup address information")
 }
 
+// The most bytes taken from a URL: only release files are large
+fn max_bytes(url: &str) -> u64 {
+    if url.contains("/releases/download/") { MAX_BYTES } else { MAX_TEXT_BYTES }
+}
+
 // One try: connect and wait for the answer at most wait, the whole reply at most total; through proxy when given.
 // The total limit matters: a filter that lets a few bytes through now and then could keep a download going for hours.
 fn fetch(
@@ -98,7 +105,7 @@ fn fetch(
     let r = req.call().map_err(map)?;
     let status = r.status().as_u16();
     let etag = r.headers().get("etag").and_then(|v| v.to_str().ok()).map(str::to_string);
-    let body = r.into_body().with_config().limit(MAX_BYTES).read_to_vec().map_err(map)?;
+    let body = r.into_body().with_config().limit(max_bytes(url)).read_to_vec().map_err(map)?;
     Ok(Got { status, etag, body })
 }
 

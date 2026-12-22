@@ -52,11 +52,31 @@ pub fn logon_task_ps(cmd: &[&str], data: &str, domain: &str, user: &str) -> Stri
     )
 }
 
+/// The exit code of link_guard_ps: the folder is a link.
+pub const LINKED: u32 = 3;
+/// The exit code of swap_ps: the new program could not be copied, the old one is back.
+pub const NOT_COPIED: u32 = 4;
+
+// PowerShell (needs admin, $d = the folder): stop when the folder is a link, so what follows cannot land elsewhere
+pub fn link_guard_ps() -> String {
+    format!("if ((Get-Item -LiteralPath $d -Force).LinkType) {{ exit {LINKED} }}; ")
+}
+
+// PowerShell (needs admin, $e = the installed exe): rename a copy that is there out of the way and put src in its
+// place; the old one goes back when the copy fails
+pub fn swap_ps(src: &str) -> String {
+    format!(
+        "$o = $null; if (Test-Path -LiteralPath $e) {{ $o = 'RealityHop.old-' + [DateTimeOffset]::Now.ToUnixTimeSeconds() + '.exe'; Rename-Item -LiteralPath $e -NewName $o -ErrorAction Stop }}; try {{ Copy-Item -LiteralPath {} -Destination $e -Force -ErrorAction Stop }} catch {{ if ($o) {{ Remove-Item -LiteralPath $e -Force -ErrorAction SilentlyContinue; Rename-Item -LiteralPath (Join-Path (Split-Path -LiteralPath $e) $o) -NewName (Split-Path -Leaf $e) }}; exit {NOT_COPIED} }}",
+        psq(src)
+    )
+}
+
 // PowerShell (needs admin, $d = the folder): only this Windows user, SYSTEM and administrators may open it. It holds
-// the router SSH key, the node keys and the control API secret.
+// the router SSH key, the node keys and the control API secret. Only the folder itself: icacls /T follows a link
+// inside it, and as administrator that would reset the rights of a system folder (rights_reset does the files)
 pub fn lock_ps(sid: &str) -> String {
     format!(
-        "icacls $d /grant:r '*{sid}:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' /Q | Out-Null; icacls $d /inheritance:r /Q | Out-Null; icacls (Join-Path $d '*') /reset /T /C /Q | Out-Null"
+        "icacls $d /grant:r '*{sid}:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' /Q | Out-Null; icacls $d /inheritance:r /Q | Out-Null"
     )
 }
 
@@ -99,6 +119,10 @@ pub fn list2cmdline(args: &[&str]) -> String {
     }
     out
 }
+
+/// The first statement of every elevated script: only Windows' own modules load. PowerShell looks in the user's
+/// Documents folder first, where any program of this user can put a module with a Windows module's name.
+pub const SYSTEM_MODULES: &str = "$env:PSModulePath = $PSHOME + '\\Modules'; ";
 
 // The parameters for powershell.exe when a snippet runs as administrator (one UAC prompt)
 pub fn elevated_params(ps: &str) -> String {

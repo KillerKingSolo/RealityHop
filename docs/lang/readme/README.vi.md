@@ -4,14 +4,14 @@
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/KillerKingSolo/RealityHop/total?style=flat&label=Downloads&color=brightgreen"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/KillerKingSolo/RealityHop?style=flat&label=Version&color=blue"></a>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
+  <a href="../../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
   <br>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0067C0?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8+PC9zdmc+"></a>
   <a href="#cài-đặt"><img alt="macOS 15 Sequoia, 26 Tahoe and 27 Golden Gate" src="https://img.shields.io/badge/macOS-15%20Sequoia%20%7C%2026%20Tahoe%20%7C%2027%20Golden%20Gate-8E8E93?style=flat&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
+  <a href="../../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
   <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> ·
   <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a> ·
   <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b>
@@ -31,13 +31,13 @@ chẳng hạn cloudflare.com. Nó được làm cho các mạng chặn VPN:
 Nó lấy các nút công cộng miễn phí từ [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) và [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes), tự kiểm tra chúng, dùng các
 nút hoạt động nhanh nhất và tự thay các nút hỏng.
 
-**Có gì mới:** [CHANGELOG.md](../../CHANGELOG.md) (phiên bản mới nhất trước) · **Tải về:** [bản phát hành mới nhất](https://github.com/KillerKingSolo/RealityHop/releases/latest)
+**Có gì mới:** [CHANGELOG.md](../changelog/CHANGELOG.vi.md) (phiên bản mới nhất trước) · **Tải về:** [bản phát hành mới nhất](https://github.com/KillerKingSolo/RealityHop/releases/latest)
 
-![Trình hướng dẫn cài đặt](../images/vi/setup-welcome.png)
+![Trình hướng dẫn cài đặt](../../images/vi/setup-welcome.png)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/flow-dark.png">
-  <img alt="PC của bạn: ứng dụng VPN kết nối tới Reality Hop qua SOCKS5 cổng 2080. Đường hầm OpenVPN (TCP 443) của nó chạy bên trong đường hầm VLESS + REALITY qua mạng của bạn, nơi DPI trên Wi-Fi trường học, nơi làm việc, khách sạn và ký túc xá chỉ thấy HTTPS tới cloudflare.com. Nút REALITY, xuất hiện như cloudflare.com, chuyển đường hầm VPN tới máy chủ VPN và internet. Tùy chọn: một điện thoại chạy ứng dụng VPN riêng đi qua router GL.iNet trong đường hầm VLESS + REALITY riêng tới cùng nút đó." src="../images/flow-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/flow-dark.png">
+  <img alt="PC của bạn: ứng dụng VPN kết nối tới Reality Hop qua SOCKS5 cổng 2080. Đường hầm OpenVPN (TCP 443) của nó chạy bên trong đường hầm VLESS + REALITY qua mạng của bạn, nơi DPI trên Wi-Fi trường học, nơi làm việc, khách sạn và ký túc xá chỉ thấy HTTPS tới cloudflare.com. Nút REALITY, xuất hiện như cloudflare.com, chuyển đường hầm VPN tới máy chủ VPN và internet. Tùy chọn: một điện thoại chạy ứng dụng VPN riêng đi qua router GL.iNet trong đường hầm VLESS + REALITY riêng tới cùng nút đó." src="../../images/flow-light.png">
 </picture>
 
 Mạng ở giữa chỉ thấy một kết nối mã hóa bình thường tới một trang web lớn. Mã hóa riêng của VPN vẫn nằm bên trong
@@ -46,10 +46,10 @@ suốt đường đi.
 ## Ảnh chụp màn hình
 
 <table>
-<tr><td colspan="2"><img src="../images/vi/main-window.png" alt="Cửa sổ chính" width="100%"><br><b>Cửa sổ chính:</b> mọi nút được kiểm tra qua đường hầm đang chạy, 24 giờ qua, đường hầm router.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/vi/candidates.png" alt="Ứng viên" width="100%"><br><b>Ứng viên:</b> các nút từ danh sách công cộng, được ping và kiểm tra trên PC của bạn; đặt bất kỳ nút nào vào một ô.</td><td width="50%" valign="top"><img src="../images/vi/devices.png" alt="Thiết bị của router" width="100%"><br><b>Thiết bị của router:</b> chọn thiết bị nào dùng đường hầm router, và cách giữ cố định địa chỉ của chúng.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/vi/node-details.png" alt="Chi tiết nút" width="100%"><br><b>Chi tiết nút:</b> nút ở đâu, kết quả kiểm tra ra sao, ping trong 24 giờ.</td><td width="50%" valign="top"><img src="../images/vi/report.png" alt="Báo cáo sự cố" width="100%"><br><b>Báo cáo sự cố:</b> nhật ký đã che mọi thông tin cá nhân, sẵn sàng cho một issue trên GitHub.</td></tr>
-<tr><td colspan="2" align="center"><img src="../images/vi/settings.png" alt="Cài đặt" width="50%"><br><b>Cài đặt:</b> kiểm tra, tính năng router, cập nhật, kênh sing-box, lối tắt.</td></tr>
+<tr><td colspan="2"><img src="../../images/vi/main-window.png" alt="Cửa sổ chính" width="100%"><br><b>Cửa sổ chính:</b> mọi nút được kiểm tra qua đường hầm đang chạy, 24 giờ qua, đường hầm router.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/vi/candidates.png" alt="Ứng viên" width="100%"><br><b>Ứng viên:</b> các nút từ danh sách công cộng, được ping và kiểm tra trên PC của bạn; đặt bất kỳ nút nào vào một ô.</td><td width="50%" valign="top"><img src="../../images/vi/devices.png" alt="Thiết bị của router" width="100%"><br><b>Thiết bị của router:</b> chọn thiết bị nào dùng đường hầm router, và cách giữ cố định địa chỉ của chúng.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/vi/node-details.png" alt="Chi tiết nút" width="100%"><br><b>Chi tiết nút:</b> nút ở đâu, kết quả kiểm tra ra sao, ping trong 24 giờ.</td><td width="50%" valign="top"><img src="../../images/vi/report.png" alt="Báo cáo sự cố" width="100%"><br><b>Báo cáo sự cố:</b> nhật ký đã che mọi thông tin cá nhân, sẵn sàng cho một issue trên GitHub.</td></tr>
+<tr><td colspan="2" align="center"><img src="../../images/vi/settings.png" alt="Cài đặt" width="50%"><br><b>Cài đặt:</b> kiểm tra, tính năng router, cập nhật, kênh sing-box, lối tắt.</td></tr>
 </table>
 
 ## Tính năng
@@ -72,9 +72,12 @@ suốt đường đi.
   qua đường hầm, để toàn bộ lưu lượng của bạn đi qua đường hầm.
 - **Hiển thị bản sing-box** đang dùng (ổn định hoặc thử nghiệm) bên dưới tên trong cửa sổ.
 - **Dừng / Bắt đầu khi bạn đi xa.** Một nút tắt mọi thứ, kể cả khởi động cùng máy, cho tới khi bạn nhấn Bắt đầu.
+- **Nhiều router.** Mỗi router có khóa SSH riêng. Reality Hop nhận ra router của mạng bạn đang dùng và dùng cài đặt của
+  nó. Thêm router trong Cài đặt → Các router của bạn.
 - **9 ngôn ngữ.** Tiếng Anh, Tây Ban Nha, Trung giản thể, Nga, Ukraina, Ba Tư, Ả Rập, Thổ Nhĩ Kỳ và Việt. Chọn một
   ngôn ngữ ở lần chạy đầu; đổi trong Cài đặt. Nhật ký hoạt động và báo cáo sự cố vẫn bằng tiếng Anh.
-- **Tự động cập nhật.** Reality Hop tự cập nhật từ mục Releases của kho này (có kiểm tra SHA-256).
+- **Tự động cập nhật.** Reality Hop tự cập nhật từ mục Releases của kho này (có kiểm tra
+  chữ ký bản dựng của GitHub và SHA-256).
 - **sing-box tự cập nhật**, hằng ngày, theo kênh bạn chọn: **Ổn định** (mặc định) hoặc **Bản thử nghiệm (beta,
   alpha)**. Không cần chờ bản phát hành Reality Hop.
 - **Xem những gì chạy phía sau.** Bật *Hiện tệp nội bộ* để có các nút cho thư mục `PC`, `Router` và `logs`: các cấu
@@ -90,13 +93,13 @@ suốt đường đi.
 1. Tải **`RealityHop.exe`** từ [bản phát hành mới nhất](https://github.com/KillerKingSolo/RealityHop/releases/latest).
 2. Chạy nó. Windows SmartScreen có thể cảnh báo vì file exe chưa được ký mã: nhấn **More info → Run anyway** (Thông
    tin thêm → Vẫn chạy). Một số phần mềm diệt virus đánh dấu nhầm các ứng dụng chưa ký; toàn bộ mã nguồn ở đây, và bạn
-   có thể [tự build](../building.md) (tiếng Anh).
+   có thể [tự build](../../building.md) (tiếng Anh).
 3. Làm theo trình hướng dẫn cài đặt:
    - **Cài đặt** sao chép Reality Hop vào `C:\Program Files\RealityHop` (một lần hỏi UAC), tải sing-box, tìm các nút
      đầu tiên và khởi động đường hầm. Mất khoảng một phút.
    - **Router?** hỏi bạn có muốn cài đặt cả router GL.iNet không. Nếu trả lời có, trình hướng dẫn dẫn bạn từng bước
-     ([chi tiết](../router-setup.md), tiếng Anh). Nếu trả lời không, Reality Hop chỉ hiện phần PC.
-   - **Ứng dụng VPN** chỉ cách trỏ VPN của bạn vào đường hầm ([chi tiết](../vpn-setup.md), tiếng Anh).
+     ([chi tiết](../../router-setup.md), tiếng Anh). Nếu trả lời không, Reality Hop chỉ hiện phần PC.
+   - **Ứng dụng VPN** chỉ cách trỏ VPN của bạn vào đường hầm ([chi tiết](../../vpn-setup.md), tiếng Anh).
    - **Hoàn tất** bật khởi động nền khi đăng nhập, khởi động cùng máy và tự động cập nhật.
 
 Yêu cầu: Windows 10 hoặc 11 (64-bit) có Microsoft Edge WebView2 (có sẵn trong Windows 11 và Windows 10 hiện tại), và
@@ -117,12 +120,12 @@ một ứng dụng VPN dùng được proxy SOCKS5.
       khẩu Mac của bạn.
 
    Bạn chỉ làm việc này một lần. Các bản cập nhật mở mà không hỏi lại. Nhấp chuột phải → **Mở** không còn tác dụng
-   trên macOS 15 trở lên. Toàn bộ mã nguồn ở đây, và bạn có thể [tự build](../building.md).
-   [Thêm trợ giúp](../troubleshooting.md#mac-reality-hop-cannot-be-opened) (tiếng Anh).
+   trên macOS 15 trở lên. Toàn bộ mã nguồn ở đây, và bạn có thể [tự build](../../building.md).
+   [Thêm trợ giúp](../../troubleshooting.md#mac-reality-hop-cannot-be-opened) (tiếng Anh).
 4. Làm theo cùng trình hướng dẫn cài đặt. Không cần mật khẩu quản trị: mọi thứ nằm trong `~/Library/Application
    Support/RealityHop`, chỉ người dùng của bạn đọc được, và trình theo dõi nền hiện trên thanh menu.
 5. PIA trên Mac: không cần đặt gì trong Split Tunnel. Reality Hop tự thêm chính nó (Bypass VPN) và giữ địa chỉ các nút
-   ở đó, nên kill switch của PIA có thể vẫn bật. Mỗi lúc chỉ chạy một ứng dụng DNS ([chi tiết](../vpn-setup.md)).
+   ở đó, nên kill switch của PIA có thể vẫn bật. Mỗi lúc chỉ chạy một ứng dụng DNS ([chi tiết](../../vpn-setup.md)).
 
 Yêu cầu: macOS 15 trở lên, Apple silicon hoặc Intel, và một ứng dụng VPN dùng được proxy SOCKS5. Tải PIA cho Mac từ
 [trang web của nó](https://www.privateinternetaccess.com/download/mac-vpn), không phải Mac App Store: bản App Store
@@ -141,13 +144,13 @@ lưu. Split Tunnel không cần bạn làm gì: Reality Hop tự thêm `rh-core.
 **Bypass VPN**. Chỉ khi dòng lệnh của PIA từ chối, trình hướng dẫn mới hiện bước làm thủ công: trong Settings → Split
 Tunnel, thêm `C:\Program Files\RealityHop\PC\rh-core.exe` và đặt thành **Bypass VPN**.
 
-![PIA Multi-Hop với proxy SOCKS5](../images/pia-multihop-socks5.png)
+![PIA Multi-Hop với proxy SOCKS5](../../images/pia-multihop-socks5.png)
 
-![PIA Split Tunnel với rh-core.exe đặt thành Bypass VPN](../images/pia-split-tunnel.png)
+![PIA Split Tunnel với rh-core.exe đặt thành Bypass VPN](../../images/pia-split-tunnel.png)
 
 **Ứng dụng VPN khác:** mọi ứng dụng có cài đặt proxy SOCKS5 đều dùng được theo cách tương tự, với OpenVPN qua TCP
 cổng 443. Trong file cấu hình OpenVPN, dùng `proto tcp`, cổng `443` của máy chủ và thêm `socks-proxy 127.0.0.1 2080`.
-Xem [docs/vpn-setup.md](../vpn-setup.md) (tiếng Anh).
+Xem [docs/vpn-setup.md](../../vpn-setup.md) (tiếng Anh).
 
 ## Điều khiển
 
@@ -181,7 +184,7 @@ cài → Reality Hop, và Cài đặt → Gỡ cài đặt ngay trong Reality Ho
   thứ router không dùng (18 MB thay vì 27 MB của gói 1.9.7 của GL.iNet). Nó theo kênh của PC, trừ khi Cài đặt cho
   router một kênh riêng. Reality Hop hỏi trước khi cập nhật router, giữ bản cũ trong RAM của router và đặt lại nếu bản
   mới không khởi động. Trang Plug-ins của router vẫn hiện gói 1.9.7 của GL.iNet; thanh bên hiện phiên bản thực sự đang
-  chạy. Cách build và kiểm tra: [`router-core/`](../../router-core/README.md) (tiếng Anh).
+  chạy. Cách build và kiểm tra: [`router-core/`](../../../router-core/README.md) (tiếng Anh).
 - **Giao thức:** VLESS với REALITY và XTLS-Vision, từ [XTLS](https://github.com/XTLS).
 
 ## Quyền riêng tư và bảo mật
@@ -203,7 +206,7 @@ cài → Reality Hop, và Cài đặt → Gỡ cài đặt ngay trong Reality Ho
 - Hãy chắc rằng bạn được phép dùng VPN trên mạng bạn đang dùng và ở quốc gia bạn đang ở. Một số quốc gia hạn chế hoặc
   cấm VPN; Reality Hop không thay đổi luật nơi bạn ở.
 
-Với vấn đề bảo mật, xem [SECURITY.md](../../SECURITY.md). Với mọi việc khác, dùng **Báo cáo sự cố** trong cửa sổ và
+Với vấn đề bảo mật, xem [SECURITY.md](../../../SECURITY.md). Với mọi việc khác, dùng **Báo cáo sự cố** trong cửa sổ và
 đính kèm báo cáo ẩn danh vào một issue. Không bao giờ đính kèm `pc-config.json`, `router-config.json` hay
 `vault.json`.
 
@@ -224,11 +227,11 @@ thấy mọi người đang dùng nó, giúp người khác tìm thấy nó, và
 
 Các hướng dẫn bằng tiếng Anh:
 
-- [Cách hoạt động](../how-it-works.md)
-- [Cài đặt router GL.iNet](../router-setup.md)
-- [Thiết lập ứng dụng VPN](../vpn-setup.md)
-- [Khắc phục sự cố](../troubleshooting.md)
-- [Build từ mã nguồn và phát hành](../building.md)
+- [Cách hoạt động](../../how-it-works.md)
+- [Cài đặt router GL.iNet](../../router-setup.md)
+- [Thiết lập ứng dụng VPN](../../vpn-setup.md)
+- [Khắc phục sự cố](../../troubleshooting.md)
+- [Build từ mã nguồn và phát hành](../../building.md)
 
 ## Chạy từ mã nguồn
 
@@ -240,14 +243,14 @@ cd rust
 cargo run -p realityhop-app
 ```
 
-Chi tiết, bản build cho Mac và các bước phát hành: [docs/building.md](../building.md).
+Chi tiết, bản build cho Mac và các bước phát hành: [docs/building.md](../../building.md).
 
 ## Giấy phép
 
-[CC BY-NC-ND 4.0](../../LICENSE) (Creative Commons Ghi công-Phi thương mại-Không phái sinh 4.0). Tóm lại:
+[CC BY-NC-ND 4.0](../../../LICENSE) (Creative Commons Ghi công-Phi thương mại-Không phái sinh 4.0). Tóm lại:
 
 - **Chia sẻ nguyên vẹn, có ghi công:** Reality Hop của KillerKingSolo, sing-box của SagerNet, v2ray-config của morpheusadam và FastNodes của rtwo2,
-  kèm liên kết của chúng (xem [LICENSE](../../LICENSE)).
+  kèm liên kết của chúng (xem [LICENSE](../../../LICENSE)).
 - **Không có bản sửa đổi:** bạn không được chia sẻ một bản đã chỉnh sửa.
 - **Không dùng cho mục đích thương mại:** bạn không được bán hay dùng nó để kiếm lợi nhuận.
 

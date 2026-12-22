@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box no está instalado.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop no tiene una versión para este router.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Pregunta a GitHub si hay una versión más nueva de Reality Hop y de sing-box para este PC y el router. El sing-box nuevo de este PC se instala enseguida; el del router pregunta antes.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} está disponible para el router; abre Reality Hop para instalarlo."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} está disponible para el router; abre Reality Hop para instalarlo.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} es el router de esta red; Reality Hop lo usa ahora.",
+ "This is not a private key that ssh can read.": "Esto no es una clave privada que ssh pueda leer.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "Esta clave es demasiado débil ({kind}, {bits} bits). Usa Ed25519, o RSA de al menos 3072 bits.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop está ocupado; inténtalo de nuevo cuando termine la acción actual.",
+ "YOUR ROUTERS": "TUS ROUTERS",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "Cada router tiene su propia clave SSH. Reality Hop las prueba y usa el router que está en esta red. Los demás routers mantienen sus túneles y se reparan solos.",
+ "no key yet": "todavía sin clave",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: clave débil. Pulsa «Cambiar router» y usa la clave que crea Reality Hop.",
+ "In use": "En uso",
+ "Use": "Usar",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "¿Quitar {name} de la lista? Su clave se borra de este PC. El router mantiene su túnel en marcha; si quieres pararlo, hazlo antes de quitarlo.",
+ "Add a router": "Añadir un router",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "Conecta primero este PC al router nuevo.\n\nDespués se abren los pasos del router de la configuración. Esta ventana se cierra; el túnel del PC y tus otros routers siguen funcionando."
 }

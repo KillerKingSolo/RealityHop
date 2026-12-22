@@ -4,14 +4,14 @@
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/KillerKingSolo/RealityHop/total?style=flat&label=Downloads&color=brightgreen"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/KillerKingSolo/RealityHop?style=flat&label=Version&color=blue"></a>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
+  <a href="../../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
   <br>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0067C0?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8+PC9zdmc+"></a>
   <a href="#встановлення"><img alt="macOS 15 Sequoia, 26 Tahoe and 27 Golden Gate" src="https://img.shields.io/badge/macOS-15%20Sequoia%20%7C%2026%20Tahoe%20%7C%2027%20Golden%20Gate-8E8E93?style=flat&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
+  <a href="../../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">简体中文</a> ·
   <a href="README.ru.md">Русский</a> · <b>Українська</b> ·
   <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a> ·
   <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a>
@@ -31,13 +31,13 @@
 Він бере безкоштовні публічні вузли з [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) і [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes), сам їх перевіряє,
 використовує найшвидші робочі й сам замінює неробочі.
 
-**Що нового:** [CHANGELOG.md](../../CHANGELOG.md) (спершу нові версії) · **Завантажити:** [останній реліз](https://github.com/KillerKingSolo/RealityHop/releases/latest)
+**Що нового:** [CHANGELOG.md](../changelog/CHANGELOG.uk.md) (спершу нові версії) · **Завантажити:** [останній реліз](https://github.com/KillerKingSolo/RealityHop/releases/latest)
 
-![Майстер налаштування](../images/uk/setup-welcome.png)
+![Майстер налаштування](../../images/uk/setup-welcome.png)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/flow-dark.png">
-  <img alt="Ваш ПК: VPN-застосунок підключається до Reality Hop через SOCKS5 на порту 2080. Його тунель OpenVPN (TCP 443) іде всередині тунелю VLESS + REALITY через вашу мережу, де DPI у Wi-Fi школи, роботи, готелю та гуртожитку бачить лише HTTPS до cloudflare.com. Вузол REALITY, який виглядає як cloudflare.com, передає VPN-тунель на VPN-сервер і в інтернет. Додатково телефон зі своїм VPN-застосунком іде через роутер GL.iNet у власному тунелі VLESS + REALITY до того самого вузла." src="../images/flow-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/flow-dark.png">
+  <img alt="Ваш ПК: VPN-застосунок підключається до Reality Hop через SOCKS5 на порту 2080. Його тунель OpenVPN (TCP 443) іде всередині тунелю VLESS + REALITY через вашу мережу, де DPI у Wi-Fi школи, роботи, готелю та гуртожитку бачить лише HTTPS до cloudflare.com. Вузол REALITY, який виглядає як cloudflare.com, передає VPN-тунель на VPN-сервер і в інтернет. Додатково телефон зі своїм VPN-застосунком іде через роутер GL.iNet у власному тунелі VLESS + REALITY до того самого вузла." src="../../images/flow-light.png">
 </picture>
 
 Мережа між вами та вузлом бачить лише звичайне зашифроване з'єднання з великим сайтом. Власне шифрування вашого VPN
@@ -46,10 +46,10 @@
 ## Знімки екрана
 
 <table>
-<tr><td colspan="2"><img src="../images/uk/main-window.png" alt="Головне вікно" width="100%"><br><b>Головне вікно:</b> кожен вузол перевірено через робочий тунель, останні 24 години, тунель роутера.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/uk/candidates.png" alt="Кандидати" width="100%"><br><b>Кандидати:</b> вузли з публічного списку, пінг і перевірка на вашому ПК; поставте будь-який у слот.</td><td width="50%" valign="top"><img src="../images/uk/devices.png" alt="Пристрої роутера" width="100%"><br><b>Пристрої роутера:</b> оберіть, які пристрої використовують тунель роутера, і як закріпити їхню адресу.</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/uk/node-details.png" alt="Відомості про вузол" width="100%"><br><b>Відомості про вузол:</b> де розташований вузол, як він проходить перевірки, його пінг за 24 години.</td><td width="50%" valign="top"><img src="../images/uk/report.png" alt="Повідомити про проблему" width="100%"><br><b>Повідомити про проблему:</b> логи, з яких прибрано все особисте, готові для issue на GitHub.</td></tr>
-<tr><td colspan="2" align="center"><img src="../images/uk/settings.png" alt="Налаштування" width="50%"><br><b>Налаштування:</b> перевірки, функції роутера, оновлення, канал sing-box, ярлики.</td></tr>
+<tr><td colspan="2"><img src="../../images/uk/main-window.png" alt="Головне вікно" width="100%"><br><b>Головне вікно:</b> кожен вузол перевірено через робочий тунель, останні 24 години, тунель роутера.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/uk/candidates.png" alt="Кандидати" width="100%"><br><b>Кандидати:</b> вузли з публічного списку, пінг і перевірка на вашому ПК; поставте будь-який у слот.</td><td width="50%" valign="top"><img src="../../images/uk/devices.png" alt="Пристрої роутера" width="100%"><br><b>Пристрої роутера:</b> оберіть, які пристрої використовують тунель роутера, і як закріпити їхню адресу.</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/uk/node-details.png" alt="Відомості про вузол" width="100%"><br><b>Відомості про вузол:</b> де розташований вузол, як він проходить перевірки, його пінг за 24 години.</td><td width="50%" valign="top"><img src="../../images/uk/report.png" alt="Повідомити про проблему" width="100%"><br><b>Повідомити про проблему:</b> логи, з яких прибрано все особисте, готові для issue на GitHub.</td></tr>
+<tr><td colspan="2" align="center"><img src="../../images/uk/settings.png" alt="Налаштування" width="50%"><br><b>Налаштування:</b> перевірки, функції роутера, оновлення, канал sing-box, ярлики.</td></tr>
 </table>
 
 ## Можливості
@@ -73,10 +73,13 @@
 - **Показує збірку sing-box** (стабільну чи тестову) під назвою у вікні.
 - **Стоп / Старт для подорожей.** Одна кнопка вимикає все, включно із запуском під час завантаження, доки ви не
   натиснете Старт.
+- **Кілька роутерів.** У кожного роутера свій ключ SSH. Reality Hop упізнає роутер мережі, у якій ви перебуваєте, і
+  використовує його налаштування. Додати роутер: Налаштування → Ваші роутери.
 - **9 мов.** Англійська, іспанська, спрощена китайська, російська, українська, перська, арабська, турецька та
   в'єтнамська. Оберіть під час першого запуску; змініть у налаштуваннях. Журнал дій і звіти про проблеми лишаються
   англійською.
-- **Автоматичні оновлення.** Reality Hop оновлюється сам з релізів цього репозиторію (з перевіркою SHA-256).
+- **Автоматичні оновлення.** Reality Hop оновлюється сам з релізів цього репозиторію (з перевіркою
+  підпису збірки GitHub і SHA-256).
 - **sing-box оновлюється сам**, щодня, на обраному каналі: **Стабільна** (за замовчуванням) або **Тестові збірки
   (бета, альфа)**. Він не чекає на реліз Reality Hop.
 - **Видно, що працює за лаштунками.** Увімкніть *Показати службові файли*, щоб отримати кнопки для папок `PC`,
@@ -94,14 +97,14 @@
 1. Завантажте **`RealityHop.exe`** з [останнього релізу](https://github.com/KillerKingSolo/RealityHop/releases/latest).
 2. Запустіть його. Windows SmartScreen може попередити, бо exe не підписаний: натисніть **More info → Run anyway**
    (Докладніше → Усе одно запустити). Деякі антивіруси помилково позначають непідписані застосунки; увесь вихідний
-   код тут, і ви можете [зібрати його самі](../building.md) (англійською).
+   код тут, і ви можете [зібрати його самі](../../building.md) (англійською).
 3. Пройдіть майстер налаштування:
    - **Встановити** копіює Reality Hop у `C:\Program Files\RealityHop` (один запит UAC), завантажує sing-box,
      знаходить перші вузли й запускає тунель. Це займає близько хвилини.
    - **Роутер?** питає, чи налаштувати також роутер GL.iNet. Якщо відповісти «так», майстер проведе вас крок за
-     кроком ([докладніше](../router-setup.md), англійською). Якщо відповісти «ні», Reality Hop показує лише частину
+     кроком ([докладніше](../../router-setup.md), англійською). Якщо відповісти «ні», Reality Hop показує лише частину
      для ПК.
-   - **VPN-застосунок** показує, як спрямувати VPN у тунель ([докладніше](../vpn-setup.md), англійською).
+   - **VPN-застосунок** показує, як спрямувати VPN у тунель ([докладніше](../../vpn-setup.md), англійською).
    - **Готово** вмикає фоновий запуск під час входу в систему, запуск під час завантаження та автоматичні оновлення.
 
 Вимоги: Windows 10 або 11 (64-біт) з Microsoft Edge WebView2 (входить до Windows 11 і актуальної Windows 10) та
@@ -123,13 +126,13 @@ VPN-застосунок, який уміє працювати через SOCKS5
       введіть пароль від Mac.
 
    Це потрібно зробити лише один раз. Оновлення відкриваються без запитань. Правий клік → **Відкрити** більше не
-   працює в macOS 15 і новіших. Увесь вихідний код тут, і ви можете [зібрати його самі](../building.md).
-   [Докладніше](../troubleshooting.md#mac-reality-hop-cannot-be-opened) (англійською).
+   працює в macOS 15 і новіших. Увесь вихідний код тут, і ви можете [зібрати його самі](../../building.md).
+   [Докладніше](../../troubleshooting.md#mac-reality-hop-cannot-be-opened) (англійською).
 4. Пройдіть той самий майстер. Пароль адміністратора не потрібен: усе зберігається в `~/Library/Application
    Support/RealityHop`, доступне для читання лише вашому користувачеві, а фоновий спостерігач видно в рядку меню.
 5. PIA на Mac: у Split Tunnel нічого налаштовувати не треба. Reality Hop сам додає себе (Bypass VPN) і тримає там
    адреси своїх вузлів, тож kill switch у PIA може лишатися ввімкненим. Використовуйте один DNS-застосунок водночас
-   ([докладніше](../vpn-setup.md)).
+   ([докладніше](../../vpn-setup.md)).
 
 Вимоги: macOS 15 або новіша, Apple silicon або Intel, та VPN-застосунок, який уміє працювати через SOCKS5-проксі.
 Завантажуйте PIA для Mac з [його сайту](https://www.privateinternetaccess.com/download/mac-vpn), а не з Mac App Store:
@@ -149,13 +152,13 @@ Settings → Protocols: Protocol **OpenVPN**, Transport **TCP**, Remote Port **4
 `rh-test.exe` як **Bypass VPN**. Лише якщо командний рядок PIA відмовить, майстер покаже ручний крок: у Settings →
 Split Tunnel додайте `C:\Program Files\RealityHop\PC\rh-core.exe` і оберіть **Bypass VPN**.
 
-![PIA Multi-Hop із SOCKS5-проксі](../images/pia-multihop-socks5.png)
+![PIA Multi-Hop із SOCKS5-проксі](../../images/pia-multihop-socks5.png)
 
-![PIA Split Tunnel з rh-core.exe у режимі Bypass VPN](../images/pia-split-tunnel.png)
+![PIA Split Tunnel з rh-core.exe у режимі Bypass VPN](../../images/pia-split-tunnel.png)
 
 **Інші VPN-застосунки:** будь-який застосунок з налаштуванням SOCKS5-проксі працює так само, через OpenVPN по TCP на
 порту 443. У конфігу OpenVPN вкажіть `proto tcp`, порт сервера `443` і додайте `socks-proxy 127.0.0.1 2080`. Див.
-[docs/vpn-setup.md](../vpn-setup.md) (англійською).
+[docs/vpn-setup.md](../../vpn-setup.md) (англійською).
 
 ## Керування
 
@@ -190,7 +193,7 @@ Split Tunnel додайте `C:\Program Files\RealityHop\PC\rh-core.exe` і об
   налаштуваннях роутеру не задано власний. Reality Hop питає перед оновленням роутера, тримає стару збірку в
   оперативній пам'яті роутера й повертає її, якщо нова не запуститься. Сторінка Plug-ins роутера й далі показує пакет
   GL.iNet 1.9.7; бічна панель показує версію, яка справді працює. Як вона збирається й перевіряється:
-  [`router-core/`](../../router-core/README.md) (англійською).
+  [`router-core/`](../../../router-core/README.md) (англійською).
 - **Протокол:** VLESS з REALITY та XTLS-Vision від [XTLS](https://github.com/XTLS).
 
 ## Приватність і безпека
@@ -212,7 +215,7 @@ Split Tunnel додайте `C:\Program Files\RealityHop\PC\rh-core.exe` і об
 - Переконайтеся, що вам дозволено користуватися VPN у вашій мережі й у вашій країні. Деякі країни обмежують або
   забороняють VPN; Reality Hop не змінює закон там, де ви перебуваєте.
 
-Про проблеми безпеки див. [SECURITY.md](../../SECURITY.md). Для всього іншого використовуйте **Повідомити про
+Про проблеми безпеки див. [SECURITY.md](../../../SECURITY.md). Для всього іншого використовуйте **Повідомити про
 проблему** у вікні й прикріпіть анонімний звіт до issue. Ніколи не прикріплюйте `pc-config.json`,
 `router-config.json` чи `vault.json`.
 
@@ -233,11 +236,11 @@ Split Tunnel додайте `C:\Program Files\RealityHop\PC\rh-core.exe` і об
 
 Посібники англійською:
 
-- [Як це працює](../how-it-works.md)
-- [Налаштування роутера GL.iNet](../router-setup.md)
-- [Налаштування VPN-застосунку](../vpn-setup.md)
-- [Розв'язання проблем](../troubleshooting.md)
-- [Збирання з вихідного коду та випуск релізів](../building.md)
+- [Як це працює](../../how-it-works.md)
+- [Налаштування роутера GL.iNet](../../router-setup.md)
+- [Налаштування VPN-застосунку](../../vpn-setup.md)
+- [Розв'язання проблем](../../troubleshooting.md)
+- [Збирання з вихідного коду та випуск релізів](../../building.md)
 
 ## Запуск із вихідного коду
 
@@ -249,15 +252,15 @@ cd rust
 cargo run -p realityhop-app
 ```
 
-Подробиці, збирання для Mac і кроки випуску: [docs/building.md](../building.md).
+Подробиці, збирання для Mac і кроки випуску: [docs/building.md](../../building.md).
 
 ## Ліцензія
 
-[CC BY-NC-ND 4.0](../../LICENSE) (Creative Commons «Зазначення авторства — Некомерційна — Без похідних» 4.0).
+[CC BY-NC-ND 4.0](../../../LICENSE) (Creative Commons «Зазначення авторства — Некомерційна — Без похідних» 4.0).
 Коротко:
 
 - **Поширюйте без змін і із зазначенням авторів:** Reality Hop від KillerKingSolo, sing-box від SagerNet, v2ray-config від morpheusadam і FastNodes
-  від rtwo2, з посиланнями на них (див. [LICENSE](../../LICENSE)).
+  від rtwo2, з посиланнями на них (див. [LICENSE](../../../LICENSE)).
 - **Без змінених версій:** не можна поширювати відредаговану копію.
 - **Без комерційного використання:** не можна продавати його чи використовувати задля прибутку.
 

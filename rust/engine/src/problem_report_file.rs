@@ -41,7 +41,8 @@ fn section(title: &str, lines: Vec<String>) -> Vec<String> {
 fn scrubber(paths: &Paths) -> Scrubber {
     let mut secrets = Vec::new();
     let mut nodes: HashSet<String> = HashSet::new();
-    for cfg in [&paths.pc_cfg, &paths.router_cfg] {
+    let kept = crate::routers::kept_cfgs(paths);
+    for cfg in [&paths.pc_cfg, &paths.router_cfg].into_iter().chain(&kept) {
         if let Ok(c) = crate::data_files::read_json(cfg) {
             secrets.push(crate::router::secret(&c));
         }
@@ -212,6 +213,10 @@ pub fn summary(paths: &Paths, ssh: &mut impl Ssh) -> Vec<(String, String)> {
         } else {
             format!(", {} device(s) chosen", crate::router::devices(&s.devices).len())
         };
+        let n = crate::routers::list(paths).len();
+        if n > 1 {
+            router += &format!(", {n} routers");
+        }
     }
     let mut rows = vec![
         ("Reality Hop".to_string(), format!("{} (installed)", crate::VERSION)),

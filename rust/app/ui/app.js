@@ -131,11 +131,11 @@ async function buildSide(m) {
   built = key;
   const nav = $('groups');
   nav.replaceChildren();
-  const group = async (title, icon) => {
+  const group = async (title, icon, name) => {
     const g = el('div', 'group');
     const i = el('span', 'gi');
     if (MAC) i.innerHTML = ICONS[icon][1]; else i.textContent = ICONS[icon][0];   // fixed strings above
-    g.append(i, el('span', 'gt', await T(title)));
+    g.append(i, el('span', 'gt', await T(title) + (name ? '  ·  ' + name : '')));
     nav.append(g);
   };
   const item = async (english, fn) => {
@@ -159,7 +159,7 @@ async function buildSide(m) {
     await item('Run setup again', rerunSetup);
   }
   if (m.router) {
-    await group('Router', 'router');
+    await group('Router', 'router', m.router_name);
     await item('Test on router', () => act('test_router'));
     await item('Devices', openDevices);
     await item('Push to router', pushRouter);

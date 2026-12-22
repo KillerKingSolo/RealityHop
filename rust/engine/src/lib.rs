@@ -3,6 +3,7 @@
 
 pub mod activity_log;
 pub mod app_install;
+pub mod attestation;
 pub mod clash_api;
 pub mod data_files;
 pub mod downloads;
@@ -32,6 +33,7 @@ pub mod python_json;
 pub mod router;
 pub mod router_actions;
 pub mod router_ssh;
+pub mod routers;
 pub mod settings;
 pub mod setup_steps;
 pub mod singbox_config;

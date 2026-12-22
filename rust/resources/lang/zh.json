@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}：未安装 sing-box。",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}：sing-box {ver}。Reality Hop 没有适用于此路由器的版本。",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "向 GitHub 查询是否有更新的 Reality Hop，以及此电脑和路由器是否有更新的 sing-box。此电脑的新 sing-box 会立即安装；路由器的会先询问。",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "路由器可用 sing-box {ver}；打开 Reality Hop 进行安装。"
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "路由器可用 sing-box {ver}；打开 Reality Hop 进行安装。",
+ "{name} is the router here; Reality Hop uses it now.": "{name} 是当前网络的路由器；Reality Hop 现在使用它。",
+ "This is not a private key that ssh can read.": "这不是 ssh 能读取的私钥。",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "此密钥太弱（{kind}，{bits} 位）。请使用 Ed25519，或至少 3072 位的 RSA。",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop 正忙；请等当前操作完成后再试。",
+ "YOUR ROUTERS": "你的路由器",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "每台路由器都有自己的 SSH 密钥。Reality Hop 会逐一尝试，并使用当前网络中的那台路由器。其他路由器继续运行各自的隧道并自行修复。",
+ "no key yet": "尚无密钥",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}：弱密钥。请点击“更换路由器”，并使用 Reality Hop 生成的密钥。",
+ "In use": "使用中",
+ "Use": "使用",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "从列表中移除 {name}？它在此电脑上的密钥会被删除。该路由器会继续运行隧道；如需停止，请在移除之前操作。",
+ "Add a router": "添加路由器",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "请先将此电脑连接到新路由器。\n\n接下来会打开设置向导的路由器步骤。此窗口会关闭；电脑隧道和其他路由器继续运行。"
 }

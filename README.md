@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="docs/lang/README.es.md">Español</a> · <a href="docs/lang/README.zh.md">简体中文</a> ·
-  <a href="docs/lang/README.ru.md">Русский</a> · <a href="docs/lang/README.uk.md">Українська</a> ·
-  <a href="docs/lang/README.fa.md">فارسی</a> · <a href="docs/lang/README.ar.md">العربية</a> ·
-  <a href="docs/lang/README.tr.md">Türkçe</a> · <a href="docs/lang/README.vi.md">Tiếng Việt</a>
+  <b>English</b> · <a href="docs/lang/readme/README.es.md">Español</a> · <a href="docs/lang/readme/README.zh.md">简体中文</a> ·
+  <a href="docs/lang/readme/README.ru.md">Русский</a> · <a href="docs/lang/readme/README.uk.md">Українська</a> ·
+  <a href="docs/lang/readme/README.fa.md">فارسی</a> · <a href="docs/lang/readme/README.ar.md">العربية</a> ·
+  <a href="docs/lang/readme/README.tr.md">Türkçe</a> · <a href="docs/lang/readme/README.vi.md">Tiếng Việt</a>
 </p>
 
 **Get your VPN through networks that block VPNs.** Reality Hop wraps your VPN connection in a VLESS + REALITY tunnel
@@ -70,9 +70,13 @@ inside it the whole way.
 - **Shows the sing-box build** in use (stable or test build) under the name in the window.
 - **Stop / Start for when you travel.** One button turns everything off, including the start at boot, until you press
   Start.
+- **Several routers.** Each router has its own SSH key. Reality Hop recognizes the router of the network you are on and
+  uses its settings. Add routers in Settings → Your routers.
 - **9 languages.** English, Spanish, Simplified Chinese, Russian, Ukrainian, Persian, Arabic, Turkish, and Vietnamese.
   Pick one at the first start; change it in Settings. The activity log and problem reports stay in English.
-- **Automatic updates.** Reality Hop updates itself from this repo's Releases (SHA-256 checked).
+- **Automatic updates.** Reality Hop updates itself from this repo's Releases. It installs only files with a
+  GitHub [build attestation](docs/building.md#build-attestations) from this repo's release workflow, and checks the
+  SHA-256.
 - **sing-box keeps itself current on its own**, daily, on the channel you choose: **stable** (default) or **test
   builds** (beta, alpha). This does not wait for a Reality Hop release.
 - **See what runs behind the scenes.** Turn on *Show backend files* to get buttons for the `PC`, `Router`, and `logs`

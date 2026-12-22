@@ -156,6 +156,7 @@ fn save_host(p: &Paths, h: &str) -> Result<String, String> {
 #[tauri::command]
 pub fn wz_add_key(ctx: State<Ctx>, host: String) -> Result<String, String> {
     let host = save_host(&ctx.paths, &host)?;
+    save(&ctx.paths, json!({"router_key": ""}))?; // Reality Hop's own key from here on
     engine::router_ssh::router_forget(&ctx.paths); // this is the router now, also when it is a new one
     engine::router_actions::add_key_console(&ctx.paths, &host)?;
     Ok(tr("Type the router password in the black window, then click Test connection.", &[]))
@@ -167,6 +168,13 @@ pub fn wz_own_key(ctx: State<Ctx>, path: String) -> Result<String, String> {
     let f = std::path::PathBuf::from(path.trim().trim_matches('"'));
     if !f.is_absolute() || !f.is_file() {
         return Err(tr("Something failed: {e}", &[("e", "no such file".into())]));
+    }
+    let key = engine::routers::key_info(&f).ok_or_else(|| tr("This is not a private key that ssh can read.", &[]))?;
+    if key.weak() {
+        return Err(tr(
+            "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.",
+            &[("kind", key.kind), ("bits", key.bits.to_string())],
+        ));
     }
     save(&ctx.paths, json!({"router_key": f.display().to_string()}))?;
     let name = f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -277,6 +285,7 @@ impl Worker<'_> {
             return Err("the router did not answer over SSH; add the key first, and check the address".into());
         }
         let i = engine::router::router_info(&mut ssh).map_err(|e| e.to_string())?;
+        engine::routers::connected(self.paths, &i.model)?;
         let bx = i.singbox.unwrap_or_else(|| tr("Not installed", &[]));
         self.done_ok(
             "ssh",

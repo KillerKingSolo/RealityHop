@@ -10,7 +10,7 @@ cp /etc/sing-box/config.json /tmp/rh-config.old
 /etc/init.d/sing-box stop; sleep 1; rm -f $B
 if cp $N $B 2>/dev/null && chmod +x $B; then
   cp /tmp/sb-new.json /etc/sing-box/config.json; /etc/init.d/sing-box start; sleep 8
-  if pgrep -f '/etc/sing-box/config[.]json' >/dev/null && curl -s -m 5 -H 'Authorization: Bearer @API@' http://127.0.0.1:9090/version | grep -q version; then
+  if pgrep -f '/etc/sing-box/config[.]json' >/dev/null && curl -s -m 5 -H @AUTH@ http://127.0.0.1:9090/version | grep -q version; then
     echo '@CH@ @VER@ @SHA@' > @MARK@; opkg flag hold sing-box >/dev/null 2>&1
     rm -f $O /tmp/rh-config.old $N /tmp/sb-new.json; rmdir /tmp/heal.lock
     echo 'ROUTER BUILD: installed'; echo "pushed-md5 $(md5sum /etc/sing-box/config.json | cut -c1-32)"; exit 0

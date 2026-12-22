@@ -4,14 +4,14 @@
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/KillerKingSolo/RealityHop/total?style=flat&label=Downloads&color=brightgreen"></a>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/KillerKingSolo/RealityHop?style=flat&label=Version&color=blue"></a>
-  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
+  <a href="../../../LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-orange?style=flat"></a>
   <br>
   <a href="https://github.com/KillerKingSolo/RealityHop/releases/latest"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0067C0?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8+PC9zdmc+"></a>
   <a href="#安装"><img alt="macOS 15 Sequoia, 26 Tahoe and 27 Golden Gate" src="https://img.shields.io/badge/macOS-15%20Sequoia%20%7C%2026%20Tahoe%20%7C%2027%20Golden%20Gate-8E8E93?style=flat&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <b>简体中文</b> ·
+  <a href="../../../README.md">English</a> · <a href="README.es.md">Español</a> · <b>简体中文</b> ·
   <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> ·
   <a href="README.fa.md">فارسی</a> · <a href="README.ar.md">العربية</a> ·
   <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a>
@@ -30,13 +30,13 @@
 
 它从 [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) 和 [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) 获取免费的公共节点，自己测试，使用最快的可用节点，并自动替换失效的节点。
 
-**更新内容：**[CHANGELOG.md](../../CHANGELOG.md)（最新版本在前）· **下载：**[最新版本](https://github.com/KillerKingSolo/RealityHop/releases/latest)
+**更新内容：**[CHANGELOG.md](../changelog/CHANGELOG.zh.md)（最新版本在前）· **下载：**[最新版本](https://github.com/KillerKingSolo/RealityHop/releases/latest)
 
-![设置向导](../images/zh/setup-welcome.png)
+![设置向导](../../images/zh/setup-welcome.png)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../images/flow-dark.png">
-  <img alt="你的电脑：VPN 应用通过 SOCKS5 端口 2080 连接 Reality Hop。它的 OpenVPN 隧道（TCP 443）在 VLESS + REALITY 隧道内穿过你的网络，学校、公司、酒店和宿舍 Wi-Fi 上的 DPI 只能看到访问 cloudflare.com 的 HTTPS。显示为 cloudflare.com 的 REALITY 节点把 VPN 隧道转给 VPN 服务器和互联网。可选：运行自己 VPN 应用的手机经 GL.iNet 路由器，在它自己的 VLESS + REALITY 隧道中到达同一个节点。" src="../images/flow-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/flow-dark.png">
+  <img alt="你的电脑：VPN 应用通过 SOCKS5 端口 2080 连接 Reality Hop。它的 OpenVPN 隧道（TCP 443）在 VLESS + REALITY 隧道内穿过你的网络，学校、公司、酒店和宿舍 Wi-Fi 上的 DPI 只能看到访问 cloudflare.com 的 HTTPS。显示为 cloudflare.com 的 REALITY 节点把 VPN 隧道转给 VPN 服务器和互联网。可选：运行自己 VPN 应用的手机经 GL.iNet 路由器，在它自己的 VLESS + REALITY 隧道中到达同一个节点。" src="../../images/flow-light.png">
 </picture>
 
 中间的网络只能看到一条访问大型网站的普通加密连接。你的 VPN 自身的加密全程都在里面。
@@ -44,10 +44,10 @@
 ## 截图
 
 <table>
-<tr><td colspan="2"><img src="../images/zh/main-window.png" alt="主窗口" width="100%"><br><b>主窗口：</b>经运行中的隧道测试的每个节点、最近 24 小时的情况、路由器隧道。</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/zh/candidates.png" alt="候选节点" width="100%"><br><b>候选节点：</b>公共列表中的节点，在你的电脑上 ping 并测试；可放入任意槽位。</td><td width="50%" valign="top"><img src="../images/zh/devices.png" alt="路由器设备" width="100%"><br><b>路由器设备：</b>选择哪些设备使用路由器隧道，以及如何固定它们的地址。</td></tr>
-<tr><td width="50%" valign="top"><img src="../images/zh/node-details.png" alt="节点详情" width="100%"><br><b>节点详情：</b>节点在哪里、测试结果如何、24 小时内的 ping。</td><td width="50%" valign="top"><img src="../images/zh/report.png" alt="报告问题" width="100%"><br><b>报告问题：</b>已隐去所有个人信息的日志，可直接用于 GitHub issue。</td></tr>
-<tr><td colspan="2" align="center"><img src="../images/zh/settings.png" alt="设置" width="50%"><br><b>设置：</b>检查、路由器功能、更新、sing-box 渠道、快捷方式。</td></tr>
+<tr><td colspan="2"><img src="../../images/zh/main-window.png" alt="主窗口" width="100%"><br><b>主窗口：</b>经运行中的隧道测试的每个节点、最近 24 小时的情况、路由器隧道。</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/zh/candidates.png" alt="候选节点" width="100%"><br><b>候选节点：</b>公共列表中的节点，在你的电脑上 ping 并测试；可放入任意槽位。</td><td width="50%" valign="top"><img src="../../images/zh/devices.png" alt="路由器设备" width="100%"><br><b>路由器设备：</b>选择哪些设备使用路由器隧道，以及如何固定它们的地址。</td></tr>
+<tr><td width="50%" valign="top"><img src="../../images/zh/node-details.png" alt="节点详情" width="100%"><br><b>节点详情：</b>节点在哪里、测试结果如何、24 小时内的 ping。</td><td width="50%" valign="top"><img src="../../images/zh/report.png" alt="报告问题" width="100%"><br><b>报告问题：</b>已隐去所有个人信息的日志，可直接用于 GitHub issue。</td></tr>
+<tr><td colspan="2" align="center"><img src="../../images/zh/settings.png" alt="设置" width="50%"><br><b>设置：</b>检查、路由器功能、更新、sing-box 渠道、快捷方式。</td></tr>
 </table>
 
 ## 功能
@@ -62,8 +62,9 @@
 - **仅路由器。** 电脑上不运行隧道：路由器为你选择的设备（或其主网络上的所有设备）建立隧道，让你的全部流量都经过隧道。
 - **显示正在使用的 sing-box 版本**（稳定版或测试版），位于窗口中名称下方。
 - **出行时的停止 / 启动。** 一个按钮关闭一切，包括开机启动，直到你按下启动。
+- **多台路由器。** 每台路由器都有自己的 SSH 密钥。Reality Hop 会识别你当前所在网络的路由器，并使用它的设置。在设置 → 你的路由器中添加。
 - **9 种语言。** 英语、西班牙语、简体中文、俄语、乌克兰语、波斯语、阿拉伯语、土耳其语和越南语。首次启动时选择；可在设置中更改。活动日志和问题报告保持英文。
-- **自动更新。** Reality Hop 从本仓库的 Releases 自动更新（校验 SHA-256）。
+- **自动更新。** Reality Hop 从本仓库的 Releases 自动更新（校验 GitHub 构建签名和 SHA-256）。
 - **sing-box 自行保持最新**，每天一次，使用你选择的渠道：**稳定版**（默认）或 **测试版（beta、alpha）**。不必等待 Reality Hop 发布新版本。
 - **查看后台运行的内容。** 打开 *显示后台文件*，即可获得 `PC`、`Router` 和 `logs` 文件夹的按钮：正在使用的 sing-box 配置、路由器脚本和三个日志。
 - **匿名问题报告。** *报告问题* 把三个日志打包，地址、名称、密钥和机密都替换为标记。你先阅读，再把它附加到 GitHub issue。不会自动发送任何内容。
@@ -72,11 +73,11 @@
 ## 安装
 
 1. 从 [最新版本](https://github.com/KillerKingSolo/RealityHop/releases/latest) 下载 **`RealityHop.exe`**。
-2. 运行它。由于 exe 没有代码签名，Windows SmartScreen 可能会警告：点击 **More info → Run anyway**（更多信息 → 仍要运行）。部分杀毒软件会误报未签名的应用；源代码全部在这里，你可以 [自行构建](../building.md)（英文）。
+2. 运行它。由于 exe 没有代码签名，Windows SmartScreen 可能会警告：点击 **More info → Run anyway**（更多信息 → 仍要运行）。部分杀毒软件会误报未签名的应用；源代码全部在这里，你可以 [自行构建](../../building.md)（英文）。
 3. 按照设置向导操作：
    - **安装** 把 Reality Hop 复制到 `C:\Program Files\RealityHop`（一次 UAC 提示），下载 sing-box，找到首批节点并启动隧道。大约需要一分钟。
-   - **路由器？** 询问你是否还要设置 GL.iNet 路由器。如果回答是，向导会一步步引导你（[详情](../router-setup.md)，英文）。如果回答否，Reality Hop 只显示电脑部分。
-   - **VPN 应用** 说明如何把你的 VPN 指向隧道（[详情](../vpn-setup.md)，英文）。
+   - **路由器？** 询问你是否还要设置 GL.iNet 路由器。如果回答是，向导会一步步引导你（[详情](../../router-setup.md)，英文）。如果回答否，Reality Hop 只显示电脑部分。
+   - **VPN 应用** 说明如何把你的 VPN 指向隧道（[详情](../../vpn-setup.md)，英文）。
    - **完成** 设置登录时后台启动、开机启动和自动更新。
 
 要求：Windows 10 或 11（64 位），带 Microsoft Edge WebView2（Windows 11 和当前 Windows 10 自带），以及一个可以使用 SOCKS5 代理的 VPN 应用。
@@ -90,9 +91,9 @@
    2. 打开 **System Settings → Privacy & Security**（系统设置 → 隐私与安全性），向下滚动到 **Security**（安全性）。
    3. 在“Reality Hop” was blocked 旁边点击 **Open Anyway**（仍要打开），再次点击 **Open Anyway**，并输入你的 Mac 密码。
 
-   只需做一次。更新后会直接打开，不再询问。在 macOS 15 及更新版本上，右键 → **打开** 已不再有效。源代码全部在这里，你可以 [自行构建](../building.md)。[更多帮助](../troubleshooting.md#mac-reality-hop-cannot-be-opened)（英文）。
+   只需做一次。更新后会直接打开，不再询问。在 macOS 15 及更新版本上，右键 → **打开** 已不再有效。源代码全部在这里，你可以 [自行构建](../../building.md)。[更多帮助](../../troubleshooting.md#mac-reality-hop-cannot-be-opened)（英文）。
 4. 按照同样的设置向导操作。不需要管理员密码：所有内容都在 `~/Library/Application Support/RealityHop`，只有你的用户可以读取，后台守护程序显示在菜单栏中。
-5. Mac 上的 PIA：Split Tunnel 中无需任何设置。Reality Hop 会自动添加自己（Bypass VPN），并在其中保存节点地址，因此 PIA 的 kill switch 可以保持开启。同一时间只运行一个 DNS 应用（[详情](../vpn-setup.md)）。
+5. Mac 上的 PIA：Split Tunnel 中无需任何设置。Reality Hop 会自动添加自己（Bypass VPN），并在其中保存节点地址，因此 PIA 的 kill switch 可以保持开启。同一时间只运行一个 DNS 应用（[详情](../../vpn-setup.md)）。
 
 要求：macOS 15 或更新版本，Apple 芯片或 Intel，以及一个可以使用 SOCKS5 代理的 VPN 应用。请从 [PIA 官网](https://www.privateinternetaccess.com/download/mac-vpn) 获取 Mac 版 PIA，而不是 Mac App Store：App Store 版本没有 Multi-Hop 和 Split Tunnel，因此无法通过 Reality Hop 连接。
 
@@ -105,11 +106,11 @@ Reality Hop 监听 **SOCKS5 `127.0.0.1`，端口 `2080`**，没有用户名和�
 **Private Internet Access (PIA)：**
 Settings → Protocols：Protocol **OpenVPN**，Transport **TCP**，Remote Port **443**。然后 Settings → Multi-Hop：勾选 **Multi-hop and Obfuscation**，选择 **SOCKS5 Proxy**，点击 **EDIT**，输入主机 `127.0.0.1` 和端口 `2080`，然后保存。Split Tunnel 不需要你做任何事：Reality Hop 会自动把 `rh-core.exe` 及其测试副本 `rh-test.exe` 添加为 **Bypass VPN**。只有当 PIA 的命令行拒绝时，设置向导才会显示手动步骤：在 Settings → Split Tunnel 中添加 `C:\Program Files\RealityHop\PC\rh-core.exe` 并设为 **Bypass VPN**。
 
-![使用 SOCKS5 代理的 PIA Multi-Hop](../images/pia-multihop-socks5.png)
+![使用 SOCKS5 代理的 PIA Multi-Hop](../../images/pia-multihop-socks5.png)
 
-![PIA Split Tunnel 中 rh-core.exe 设为 Bypass VPN](../images/pia-split-tunnel.png)
+![PIA Split Tunnel 中 rh-core.exe 设为 Bypass VPN](../../images/pia-split-tunnel.png)
 
-**其他 VPN 应用：** 任何带有 SOCKS5 代理设置的应用都可以同样使用，搭配 OpenVPN over TCP（端口 443）。在 OpenVPN 配置文件中，使用 `proto tcp`、服务器端口 `443`，并添加 `socks-proxy 127.0.0.1 2080`。参见 [docs/vpn-setup.md](../vpn-setup.md)（英文）。
+**其他 VPN 应用：** 任何带有 SOCKS5 代理设置的应用都可以同样使用，搭配 OpenVPN over TCP（端口 443）。在 OpenVPN 配置文件中，使用 `proto tcp`、服务器端口 `443`，并添加 `socks-proxy 127.0.0.1 2080`。参见 [docs/vpn-setup.md](../../vpn-setup.md)（英文）。
 
 ## 控制
 
@@ -131,7 +132,7 @@ Settings → Protocols：Protocol **OpenVPN**，Transport **TCP**，Remote Port 
 
 - **节点列表：** [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config) 的文件 [`subs/bundles/reality.txt`](https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt)；[rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) 的文件 [`sub/verified_tls.txt`](https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified_tls.txt)。Reality Hop 只保留端口 443 上、使用知名伪装站点的 VLESS + REALITY + XTLS-Vision 节点。然后自己测试；不信任列表自带的验证。
 - **隧道引擎：** [SagerNet/sing-box](https://github.com/SagerNet/sing-box)，从其官方 GitHub 发布下载。稳定版是最新的正式版；测试版是所有版本中最新的，包括 alpha 和 beta。会校验 SHA-256，新版本必须接受配置后才会替换旧版本。在你的电脑上，它以 `rh-core.exe` 运行。
-- **路由器引擎：** Reality Hop 为 arm64 路由器自建的 sing-box，从官方源代码构建，去掉了路由器用不到的部分（18 MB，GL.iNet 的 1.9.7 软件包为 27 MB）。除非在设置中为路由器指定单独的渠道，否则它跟随电脑的渠道。Reality Hop 在更新路由器前会先询问，把旧版本保留在路由器的内存中，如果新版本无法启动就恢复旧版本。路由器的 Plug-ins 页面仍显示 GL.iNet 的 1.9.7 软件包；侧边栏显示实际运行的版本。构建和检查方式：[`router-core/`](../../router-core/README.md)（英文）。
+- **路由器引擎：** Reality Hop 为 arm64 路由器自建的 sing-box，从官方源代码构建，去掉了路由器用不到的部分（18 MB，GL.iNet 的 1.9.7 软件包为 27 MB）。除非在设置中为路由器指定单独的渠道，否则它跟随电脑的渠道。Reality Hop 在更新路由器前会先询问，把旧版本保留在路由器的内存中，如果新版本无法启动就恢复旧版本。路由器的 Plug-ins 页面仍显示 GL.iNet 的 1.9.7 软件包；侧边栏显示实际运行的版本。构建和检查方式：[`router-core/`](../../../router-core/README.md)（英文）。
 - **协议：** 带 REALITY 和 XTLS-Vision 的 VLESS，来自 [XTLS](https://github.com/XTLS)。
 
 ## 隐私与安全
@@ -148,7 +149,7 @@ Settings → Protocols：Protocol **OpenVPN**，Transport **TCP**，Remote Port 
 - **它保存的内容：** 配置、节点保险库、日志和设置都在其安装文件夹中（`PC`、`Router`、`logs`、`anonymous-logs` 文件夹），只有你的 Windows 用户可以打开。路由器密钥是在你的电脑上生成的 SSH 密钥。你的路由器密码输入在 Windows 自带的 `ssh` 中，Reality Hop 从不查看或保存。
 - 请确认你可以在所在的网络和所在的国家使用 VPN。有些国家限制或禁止 VPN；Reality Hop 不会改变你所在地的法律。
 
-安全问题请参见 [SECURITY.md](../../SECURITY.md)。其他问题请在窗口中使用 **报告问题**，并把匿名报告附加到 issue。切勿附加 `pc-config.json`、`router-config.json` 或 `vault.json`。
+安全问题请参见 [SECURITY.md](../../../SECURITY.md)。其他问题请在窗口中使用 **报告问题**，并把匿名报告附加到 issue。切勿附加 `pc-config.json`、`router-config.json` 或 `vault.json`。
 
 ## Star 历史
 
@@ -166,11 +167,11 @@ Settings → Protocols：Protocol **OpenVPN**，Transport **TCP**，Remote Port 
 
 这些指南为英文：
 
-- [工作原理](../how-it-works.md)
-- [GL.iNet 路由器设置](../router-setup.md)
-- [VPN 应用设置](../vpn-setup.md)
-- [故障排除](../troubleshooting.md)
-- [从源代码构建和发布](../building.md)
+- [工作原理](../../how-it-works.md)
+- [GL.iNet 路由器设置](../../router-setup.md)
+- [VPN 应用设置](../../vpn-setup.md)
+- [故障排除](../../troubleshooting.md)
+- [从源代码构建和发布](../../building.md)
 
 ## 从源代码运行
 
@@ -181,13 +182,13 @@ cd rust
 cargo run -p realityhop-app
 ```
 
-详细信息、Mac 构建和发布步骤：[docs/building.md](../building.md)。
+详细信息、Mac 构建和发布步骤：[docs/building.md](../../building.md)。
 
 ## 许可证
 
-[CC BY-NC-ND 4.0](../../LICENSE)（知识共享 署名-非商业性使用-禁止演绎 4.0）。简而言之：
+[CC BY-NC-ND 4.0](../../../LICENSE)（知识共享 署名-非商业性使用-禁止演绎 4.0）。简而言之：
 
-- **原样分享并注明出处：** KillerKingSolo 的 Reality Hop、SagerNet 的 sing-box、morpheusadam 的 v2ray-config 和 rtwo2 的 FastNodes，并附上它们的链接（见 [LICENSE](../../LICENSE)）。
+- **原样分享并注明出处：** KillerKingSolo 的 Reality Hop、SagerNet 的 sing-box、morpheusadam 的 v2ray-config 和 rtwo2 的 FastNodes，并附上它们的链接（见 [LICENSE](../../../LICENSE)）。
 - **不得修改：** 你不能分享修改过的副本。
 - **不得商用：** 你不能出售它或将其用于盈利。
 

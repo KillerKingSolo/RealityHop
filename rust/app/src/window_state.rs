@@ -562,6 +562,21 @@ impl Worker<'_> {
         }
     }
 
+    // Another router is in use: nothing the window knew about the router is about this one
+    pub fn router_changed(&self, name: &str) {
+        self.forget_router();
+        let rcore = crate::updates::rcore_of(self.paths);
+        let mut w = self.w();
+        w.router_stale = false;
+        w.router_away = None;
+        w.rc_offer = None;
+        w.rcore_text = rcore;
+        w.lists.insert("phone".into(), nm::nodes_in(&self.paths.router_cfg).unwrap_or_default());
+        drop(w);
+        say("router: another router is in use now; its results start empty");
+        self.status(tr("{name} is the router here; Reality Hop uses it now.", &[("name", name.into())]), "ok");
+    }
+
     // Configs changed, nothing deployed (after_files)
     fn after_files(&self, sentence: &str) {
         self.forget_router();
@@ -1052,7 +1067,8 @@ pub fn snapshot(paths: &Paths, w: &Win) -> Value {
         .cloned()
         .collect();
     json!({
-        "mode": {"router": mode.router, "ronly": mode.ronly, "mac": !cfg!(windows), "backend": s.backend_files != 0},
+        "mode": {"router": mode.router, "ronly": mode.ronly, "mac": !cfg!(windows), "backend": s.backend_files != 0,
+            "router_name": if mode.router { engine::routers::name(paths) } else { None }},
         "version": engine::version_label(), "release": engine::VERSION,
         "core_mode": engine::pc_tunnel::core_mode(paths),
         "core": w.core_text, "rcore": w.rcore_text, "router_away": w.router_away,

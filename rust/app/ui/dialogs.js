@@ -214,7 +214,7 @@ async function openSettings() {
   };
   foot.append(defaults, cancel, save);
   const margin = el('div', 'note', await T('The switching margin takes effect on the next tunnel restart or router push.'));
-  panel([el('div', 'title', await T('Settings')), c1, margin, langRow, await ownCard(), c2, foot]);
+  panel([el('div', 'title', await T('Settings')), c1, margin, langRow, await ownCard(), ...(s.router ? [await routersCard()] : []), c2, foot]);
 }
 
 // Your own servers: always in use and never replaced. Added from vless:// links or from fields (OwnServers)
@@ -268,6 +268,52 @@ async function ownCard() {
   };
   const row = el('div', 'btnrow'); row.append(add, mode);
   card.append(list, links, form, row, msg);
+  await show();
+  return card;
+}
+
+// The routers: each has a key of its own, and Reality Hop uses the one that is here (RouterCard)
+async function routersCard() {
+  const card = el('div', 'card own');
+  card.append(el('div', 'label', await T('YOUR ROUTERS')),
+    el('div', 'note', await T('Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.')));
+  const list = el('div', 'own-list'), msg = el('div', 'note');
+  const fail = e => { msg.className = 'note c-bad'; msg.textContent = String(e); };
+  const edit = (what, id, name) => invoke('routers_edit', { what, id, name: name || '' });
+  const show = async () => {
+    const rows = await invoke('routers_get') || [];
+    list.replaceChildren();
+    for (const r of rows) {
+      const row = el('div', 'btnrow');
+      if (rows.length > 1) {
+        const name = el('input'); name.type = 'text'; name.value = r.name; name.maxLength = 40; name.style.width = '160px';
+        name.onchange = async () => { try { await edit('rename', r.id, name.value); } catch (e) { fail(e); } show(); };
+        row.append(name);
+      } else row.append(el('span', '', r.name));
+      row.append(el('span', '', r.host), el('span', r.weak ? 'c-bad' : 'muted', !r.key ? await T('no key yet') :
+        r.weak ? await T('{key}: weak key. Press Change router and use the key Reality Hop makes.', { key: r.key }) : r.key), el('span', 'grow'));
+      if (r.in_use) row.append(el('span', 'c-ok', await T('In use')));
+      else {
+        const use = el('button', 'outline', await T('Use'));
+        use.onclick = () => { panel(null); act('router_use', { id: r.id }); };
+        const del = el('button', 'outline', await T('Remove'));
+        del.onclick = async () => {
+          if (!await yesNo('Remove', await T('Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.', { name: r.name }))) return;
+          try { await edit('remove', r.id); } catch (e) { fail(e); }
+          show();
+        };
+        row.append(use, del);
+      }
+      list.append(row);
+    }
+  };
+  const add = el('button', 'outline', await T('Add a router'));
+  add.onclick = async () => {
+    if (!await yesNo('Add a router', await T('Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.'))) return;
+    try { await edit('add', ''); location.href = 'setup.html#add'; } catch (e) { fail(e); }
+  };
+  const row = el('div', 'btnrow'); row.append(add);
+  card.append(list, row, msg);
   await show();
   return card;
 }

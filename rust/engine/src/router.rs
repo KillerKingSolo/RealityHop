@@ -544,7 +544,7 @@ pub fn rc_script(m: &Manifest, router_cfg: &Value, secret: &str) -> String {
         .replace("@CFG@", &router_cfg_sh(router_cfg, "$N"))
         .replace("@SHA@", m.sha256)
         .replace("@VER@", m.singbox)
-        .replace("@API@", secret)
+        .replace("@AUTH@", &shq(&format!("Authorization: Bearer {secret}")))
         .replace("@CH@", m.channel)
         .replace("@MARK@", RC_MARK)
 }

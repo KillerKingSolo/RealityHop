@@ -25,7 +25,12 @@ Reality Hop talks to the router over SSH with a key of its own. It never needs o
 
 ![Router devices](images/devices.png)
 
-Already have a key that the router accepts? Use **Use my own key file...** instead.
+Already have a key that the router accepts? Use **Use my own key file...** instead. Weak keys are refused: DSA, and RSA
+under 3072 bits.
+
+**The key.** Reality Hop makes an Ed25519 key (256-bit curve, about 128-bit strength, like RSA 3072). It has no
+passphrase, because Reality Hop uses it in the background. The install folder protects it: only your Windows user, SYSTEM
+and administrators can open it.
 
 By hand: GL.iNet web panel → SYSTEM → Advanced Settings opens LuCI. In LuCI, go to System → Administration >
 SSH-Keys and paste the contents of `router_ed25519.pub`.
@@ -79,7 +84,22 @@ looked (another PC pushed, or the router repaired itself). If so, it takes the r
 own configs instead of pushing its older set over them. A push replaces the 6 nodes on the router; nothing is added
 twice. Set the device list once on any PC, and include every device the router should tunnel.
 
-**A new or reset router?** Settings → **Change router** forgets the old one and opens these router steps again.
+## One PC, several routers
+
+Settings → **Your routers** → **Add a router** sets up one more router, with this PC on that router's network. Each
+router keeps its own SSH key, pinned host key, device list, sing-box channel and config.
+
+Reality Hop works with one router at a time: the one that is here. Before a check or an action it looks at the router's
+address, compares the MAC address with the saved one, and signs in with that router's key. When the router in use is not
+here and another one is, it switches and tells you. This also works when two routers have the same address
+(`192.168.8.1`). A router with a different host key is never used.
+
+- Two routers here at once: the one in use stays. Press **Use** next to the other one to switch.
+- The routers that are not in use keep running their tunnels and repair themselves (`heal.sh`). They do not get new nodes
+  from this PC until they are in use again and you press **Push to router**.
+- **Remove** deletes a router's key and config from this PC. Its tunnel keeps running.
+
+**A new or reset router in place of the old one?** Settings → **Change router** forgets the old one and opens these router steps again.
 
 Before every router step, Reality Hop checks that this PC is on its own router's network, so nothing is sent to another
 network's router; away from home the router steps are skipped at once.

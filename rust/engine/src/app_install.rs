@@ -247,12 +247,54 @@ pub fn place(src: &Path, dst: &Path) -> std::io::Result<()> {
     new.push(".new");
     let new = PathBuf::from(new);
     std::fs::copy(src, &new)?; // first, so a full disk leaves the current copy in place
-    if dst.exists() {
-        let stem = text(dst);
-        let stem = stem.strip_suffix(".exe").unwrap_or(&stem);
-        std::fs::rename(dst, format!("{stem}.old-{}.exe", now()))?;
+    let stem = text(dst);
+    let old = PathBuf::from(format!("{}.old-{}.exe", stem.strip_suffix(".exe").unwrap_or(&stem), now()));
+    let had = dst.exists();
+    if had {
+        std::fs::rename(dst, &old)?;
     }
-    std::fs::rename(&new, dst)
+    let r = std::fs::rename(&new, dst);
+    if r.is_err() && had {
+        let _ = std::fs::rename(&old, dst); // put the running version back
+    }
+    r
+}
+
+// Whether a folder can become the install folder: missing, empty, or one that holds Reality Hop already. The
+// uninstall removes the whole folder, so other files in it would go too
+pub fn usable_dir(d: &Path) -> bool {
+    let Ok(list) = std::fs::read_dir(d) else { return !d.exists() };
+    let names: Vec<String> = list.flatten().map(|e| e.file_name().to_string_lossy().to_lowercase()).collect();
+    let ours = |n: &String| {
+        ["realityhop.exe", "settings.json", "this-pc.json", "vault.json"].contains(&n.as_str())
+            || (n.starts_with("realityhop.old-") && n.ends_with(".exe"))
+    };
+    let folders = ["pc", "router", "logs", "anonymous-logs"]; // what an uninstall can leave when a file is in use
+    names.iter().any(ours) || names.iter().all(|n| folders.contains(&n.as_str()))
+}
+
+// Whether a folder holds a link (junction or symbolic link) at any depth
+fn has_link(d: &Path) -> bool {
+    std::fs::read_dir(d)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .any(|e| e.file_type().is_ok_and(|t| t.is_symlink() || (t.is_dir() && has_link(&e.path()))))
+}
+
+// Everything in the locked folder takes the folder's own rights again. As this user, not as administrator, and not
+// through a link
+fn rights_reset(d: &Path) {
+    if has_link(d) {
+        return say(&format!(
+            "{} holds a link to another folder; the rights of its files stay as they are",
+            d.display()
+        ));
+    }
+    let tool = system_tool("icacls");
+    let all = d.join("*");
+    let args = [tool.as_os_str(), all.as_os_str(), "/reset".as_ref(), "/T".as_ref(), "/C".as_ref(), "/Q".as_ref()];
+    let _ = run(&args, None, Duration::from_secs(60), None);
 }
 
 // This Windows user's SID (install.user_sid)
@@ -502,19 +544,21 @@ pub fn install(
     if !d.file_name().is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(crate::APP)) {
         d = d.join(crate::APP); // a parent folder was picked: Reality Hop gets its own folder in it
     }
+    if !usable_dir(&d) {
+        return Err(format!("{} holds other files; pick another folder. Not installed", d.display()));
+    }
     let e = d.join(EXE_NAME);
     let (copy, fresh) = (!same(exe, &e), !e.exists()); // the setup run again from the installed copy: nothing to copy
     others_kill(exe);
     let mut ps = format!(
-        "$d = {}; $e = {}; New-Item -ItemType Directory -Force -Path $d | Out-Null; ",
+        "$d = {}; $e = {}; New-Item -ItemType Directory -Force -Path $d | Out-Null; {}",
         psq(&text(&d)),
-        psq(&text(&e))
+        psq(&text(&e)),
+        crate::windows_tasks::link_guard_ps()
     );
     if copy {
-        ps += &format!(
-            "if (Test-Path -LiteralPath $e) {{ Rename-Item -LiteralPath $e -NewName ('RealityHop.old-' + [DateTimeOffset]::Now.ToUnixTimeSeconds() + '.exe') }}; Copy-Item -LiteralPath {} -Destination $e -Force; ",
-            psq(&text(exe))
-        );
+        ps += &crate::windows_tasks::swap_ps(&text(exe));
+        ps += "; ";
     }
     ps += &crate::windows_tasks::lock_ps(&sid); // also lets Reality Hop update itself there later without a UAC prompt
     ps += "; ";
@@ -531,13 +575,18 @@ pub fn install(
         );
     }
     say(&format!("installing to {}; answer the UAC prompt...", d.display()));
-    if crate::windows_system::elevated(&ps) == crate::windows_system::DECLINED || !d.is_dir() {
+    let code = crate::windows_system::elevated(&ps);
+    if code == crate::windows_tasks::LINKED {
+        return Err(format!("{} is a link to another folder; not installed", d.display()));
+    }
+    if code == crate::windows_system::DECLINED || !d.is_dir() {
         return Err("not installed (the UAC prompt was declined)".into());
     }
     let size = |p: &Path| std::fs::metadata(p).map(|m| m.len()).ok();
-    if !e.exists() || (copy && size(&e) != size(exe)) {
+    if code == crate::windows_tasks::NOT_COPIED || !e.exists() || (copy && size(&e) != size(exe)) {
         return Err("not installed (the copy failed)".into());
     }
+    rights_reset(&d);
     shortcuts(paths, &e);
     register(&d, &e, crate::VERSION).map_err(|e| e.to_string())?;
     if !running_legacy(exe) {
@@ -567,7 +616,9 @@ pub fn needs_move(paths: &Paths, exe: &Path) -> bool {
 pub fn move_here(paths: &Paths, exe: &Path, stop: impl FnOnce()) -> Result<Paths, String> {
     let sid = user_sid().ok_or("could not read this Windows user")?;
     let (d, watcher) = (install_dir(), crate::startup_tasks::startup_on(paths));
-    let mut ps = format!("$d = {}; ", psq(&text(&d))) + &crate::windows_tasks::lock_ps(&sid);
+    let mut ps = format!("$d = {}; ", psq(&text(&d)))
+        + &crate::windows_tasks::link_guard_ps()
+        + &crate::windows_tasks::lock_ps(&sid);
     if crate::pc_tunnel::boot_task_exists() {
         let (domain, name) = crate::windows_system::user();
         let pc = d.join("PC");
@@ -579,8 +630,10 @@ pub fn move_here(paths: &Paths, exe: &Path, stop: impl FnOnce()) -> Result<Paths
             &name,
         );
     }
-    if crate::windows_system::elevated(&ps) == crate::windows_system::DECLINED {
-        return Err("the admin prompt was declined".into());
+    match crate::windows_system::elevated(&ps) {
+        crate::windows_system::DECLINED => return Err("the admin prompt was declined".into()),
+        crate::windows_tasks::LINKED => return Err(format!("{} is a link to another folder", d.display())),
+        _ => rights_reset(&d),
     }
     stop();
     others_kill(exe);
@@ -658,12 +711,17 @@ pub fn mark_seen(paths: &Paths, ver: &str) {
     let _ = crate::settings::set_this_pc(paths, kw);
 }
 
-// Download the release file and check its SHA-256 against the release (GitHub's asset digest, or the checksum printed
-// in the release notes); the file in the data folder
+// Download the release file; the file in the data folder. Its SHA-256 must be the one of the release (GitHub's asset
+// digest, or the checksum printed in the release notes), and its attestation must prove that this repository's release
+// workflow built it for this version
 fn download(paths: &Paths, rel: &crate::installer::Latest, name: &str) -> Result<PathBuf, String> {
     let a = &rel.asset;
     std::fs::create_dir_all(&paths.data).map_err(|e| e.to_string())?;
     let tmp = paths.data.join(name);
+    if rel.proof.is_empty() {
+        return Err("the release has no build attestation; not installed".into());
+    }
+    let proof = crate::downloads::gh_get(paths, &rel.proof, 30, &[]).map_err(|e| e.to_string())?;
     say(&format!("downloading Reality Hop {} ({} MB)...", rel.ver, a["size"].as_u64().unwrap_or(0) / 1_000_000));
     let b = crate::downloads::gh_get(paths, a["browser_download_url"].as_str().unwrap_or_default(), 180, &[])
         .map_err(|e| e.to_string())?;
@@ -674,6 +732,9 @@ fn download(paths: &Paths, rel: &crate::installer::Latest, name: &str) -> Result
     if want.is_empty() || !got.eq_ignore_ascii_case(want) {
         return Err("the download does not match the checksum published with the release; not installed".into());
     }
+    let file = a["name"].as_str().unwrap_or_default();
+    crate::attestation::verify(&proof, &crate::attestation::app_signer(&rel.ver), file, &got)
+        .map_err(|e| format!("{e}; not installed"))?;
     std::fs::write(&tmp, &b).map_err(|e| e.to_string())?;
     Ok(tmp)
 }
@@ -694,13 +755,10 @@ pub fn apply_update(paths: &Paths, rel: &crate::installer::Latest, exe: &Path) -
             return Err(e.to_string());
         }
         // a folder without the modify right: one UAC prompt instead
-        crate::windows_system::elevated(&format!(
-            "$e = {}; Rename-Item -LiteralPath $e -NewName ('RealityHop.old-' + [DateTimeOffset]::Now.ToUnixTimeSeconds() + '.exe'); Copy-Item -LiteralPath {} -Destination $e -Force",
-            psq(&text(exe)),
-            psq(&text(&tmp))
-        ));
+        let ps = format!("$e = {}; {}", psq(&text(exe)), crate::windows_tasks::swap_ps(&text(&tmp)));
+        let code = crate::windows_system::elevated(&ps);
         let size = |p: &Path| std::fs::metadata(p).map(|m| m.len()).ok();
-        if size(exe).is_none() || size(exe) != size(&tmp) {
+        if code == crate::windows_tasks::NOT_COPIED || size(exe).is_none() || size(exe) != size(&tmp) {
             let _ = std::fs::remove_file(&tmp);
             return Err("the update could not be copied (UAC declined); the current version keeps running".into());
         }
@@ -918,6 +976,9 @@ pub fn uninstall(paths: &Paths, ssh: &mut impl Ssh, keep_data: bool, router_too:
         })();
         if let Err(e) = r {
             out.push(format!("router: could not switch it off ({e}); do it later in the GL.iNet panel"));
+        }
+        for r in crate::routers::list(paths).into_iter().filter(|r| !r.in_use) {
+            out.push(format!("{} ({}): switch its tunnel off in its GL.iNet panel", r.name, r.host));
         }
     }
     crate::startup_tasks::startup(paths, false, &[], |_| watcher_kill());

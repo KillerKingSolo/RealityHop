@@ -79,7 +79,9 @@ router key, the node keys and the API secret. Updates replace the program there 
 | `feed-cache.txt` | the last good node list, used when no source can be reached |
 | `vault.json`, `nodes.txt` | known-good nodes, the last scan |
 | `settings.json`, `this-pc.json` | settings, setup state |
-| `router_ed25519` | SSH key for the router (only with router features) |
+| `router_ed25519` | SSH key for the router (only with router features); `router_ed25519-2` and so on for more routers |
+| `routers.json` | the routers, when there are several: name, address, MAC address, settings |
+| `Router\router-config-<n>.json` | the config of a router that is not in use now |
 
 With **Show backend files** on (Settings or the last setup step), the window has buttons for these folders. You can
 read and edit the configs. **Restart tunnel** applies `pc-config.json`, and **Push to router** applies

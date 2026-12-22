@@ -89,11 +89,29 @@ pub fn cancelled() -> bool {
     CANCEL.load(Ordering::SeqCst)
 }
 
+// The Windows folder, from Windows itself: the SystemRoot variable is any program's to set
+fn windows_dir() -> PathBuf {
+    #[cfg(windows)]
+    {
+        let mut buf = [0u16; 260];
+        let n = unsafe {
+            windows_sys::Win32::System::SystemInformation::GetSystemWindowsDirectoryW(
+                buf.as_mut_ptr(),
+                buf.len() as u32,
+            )
+        } as usize;
+        if n > 0 && n < buf.len() {
+            return PathBuf::from(String::from_utf16_lossy(&buf[..n]));
+        }
+    }
+    PathBuf::from(r"C:\Windows")
+}
+
 // A Windows program by its full path in System32, so a same-named file in the Downloads folder never runs
 // (engine.winexe); on macOS the first of /usr/bin, /usr/sbin, /bin, /sbin that has it
 pub fn system_tool(name: &str) -> PathBuf {
     if cfg!(windows) {
-        let root = std::env::var_os("SystemRoot").map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
+        let root = windows_dir();
         // explorer.exe is in the Windows folder, not in System32
         if name == "explorer" {
             return root.join("explorer.exe");

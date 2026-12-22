@@ -2,6 +2,7 @@
 //! installed with rollback), and this PC's SSH key on it.
 
 use crate::activity_log::say;
+use crate::attestation;
 use crate::data_files::{Newlines, read_json, write_text};
 use crate::paths::Paths;
 use crate::process::{run, system_tool};
@@ -44,15 +45,25 @@ fn gh_json(paths: &Paths, url: &str) -> Result<Value, String> {
 }
 
 // Reality Hop's router build of sing-box on a channel: (manifest, binary asset). From the repo's rolling release
-// router-core-<channel>, built by GitHub Actions from router-core/. The manifest and GitHub's digest must agree; the
-// version goes into a shell script, so it must look like one (engine.router_core_release)
+// router-core-<channel>, built by GitHub Actions from router-core/. The manifest's attestation must prove that, and the
+// manifest and GitHub's digest must agree; the version goes into a shell script, so it must look like one
+// (engine.router_core_release)
 pub fn router_core_release(paths: &Paths, channel: &str) -> Result<(Value, Value), String> {
     let rel =
         gh_json(paths, &format!("https://api.github.com/repos/{}/releases/tags/router-core-{channel}", crate::REPO))?;
     let assets: Vec<Value> = rel.get("assets").and_then(Value::as_array).cloned().unwrap_or_default();
     let named = |n: &str| assets.iter().rev().find(|a| a.get("name").and_then(Value::as_str) == Some(n)).cloned();
     let manifest = named("manifest-arm64.json").ok_or("'manifest-arm64.json'")?;
-    let m = gh_json(paths, manifest["browser_download_url"].as_str().unwrap_or_default())?;
+    let get = |a: &Value| {
+        let url = a["browser_download_url"].as_str().unwrap_or_default();
+        crate::downloads::gh_get(paths, url, 30, &[]).map_err(|e| e.to_string())
+    };
+    let raw = get(&manifest)?;
+    let proof = get(&named(attestation::ROUTER_BUNDLE).ok_or("the router build has no attestation; not offered")?)?;
+    let sha: String = Sha256::digest(&raw).iter().map(|x| format!("{x:02x}")).collect();
+    attestation::verify(&proof, &attestation::router_signer(), "manifest-arm64.json", &sha)
+        .map_err(|e| format!("{e}; not offered"))?;
+    let m: Value = serde_json::from_slice(&raw).map_err(|e| e.to_string())?;
     let text = |k: &str| m.get(k).and_then(Value::as_str).unwrap_or_default();
     let a = m.get("asset").and_then(Value::as_str).and_then(named);
     let good = a
@@ -150,19 +161,19 @@ pub fn router_core_install(paths: &Paths, ssh: &mut impl Ssh, m: &Value, a: &Val
 
 // An SSH key for the router, made with the system's own ssh-keygen; the public key line (engine.make_key)
 pub fn make_key(paths: &Paths) -> Result<String, String> {
-    if !paths.router_key.exists() {
+    let key = crate::routers::key_file(paths);
+    if !key.exists() {
         std::fs::create_dir_all(&paths.data).map_err(|e| e.to_string())?;
         let tool = system_tool("ssh-keygen");
         let args = [tool.as_os_str(), "-q".as_ref(), "-t".as_ref(), "ed25519".as_ref(), "-N".as_ref(), "".as_ref()];
-        let args =
-            [&args[..], &["-C".as_ref(), "realityhop".as_ref(), "-f".as_ref(), paths.router_key.as_os_str()]].concat();
+        let args = [&args[..], &["-C".as_ref(), "realityhop".as_ref(), "-f".as_ref(), key.as_os_str()]].concat();
         let r = run(&args, None, Duration::from_secs(30), None).map_err(|e| e.to_string())?;
         if r.code != Some(0) {
             let why = crate::python_compat::strip(if r.stderr.is_empty() { &r.stdout } else { &r.stderr }).to_string();
             return Err(format!("ssh-keygen failed: {}", why.chars().take(200).collect::<String>()));
         }
     }
-    let mut pubkey = paths.router_key.as_os_str().to_owned();
+    let mut pubkey = key.into_os_string();
     pubkey.push(".pub");
     let text = std::fs::read_to_string(&pubkey).map_err(|e| e.to_string())?;
     Ok(crate::python_compat::strip(&text).to_string())
@@ -183,9 +194,13 @@ pub fn key_command(ssh: &str, host: &str, remote: &str) -> String {
 pub fn add_key_console(paths: &Paths, host: &str) -> Result<(), String> {
     let public = make_key(paths)?;
     let ssh = system_tool("ssh").to_string_lossy().into_owned();
+    // each router pins its host key in a file of its own
+    let known = crate::routers::known_hosts(paths);
+    let known = known.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let named = |t: String| t.replace("UserKnownHostsFile=known_hosts ", &format!("UserKnownHostsFile={known} "));
     if cfg!(windows) {
         let bat = paths.data.join("add-router-key.cmd");
-        let text = crate::windows_tasks::add_key_cmd(&ssh, host, &public);
+        let text = named(crate::windows_tasks::add_key_cmd(&ssh, host, &public));
         // as Python's text mode writes it: each \r\n becomes \r\r\n, which cmd reads the same
         write_text(&bat, &text, Newlines::Platform).map_err(|e| e.to_string())?;
         let mut c = std::process::Command::new(system_tool("cmd"));
@@ -199,7 +214,7 @@ pub fn add_key_console(paths: &Paths, host: &str) -> Result<(), String> {
     } else {
         let f = paths.data.join("add-router-key.command");
         let remote = crate::windows_tasks::add_key_remote(&public);
-        std::fs::write(&f, key_command(&ssh, host, &remote)).map_err(|e| e.to_string())?;
+        std::fs::write(&f, named(key_command(&ssh, host, &remote))).map_err(|e| e.to_string())?;
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
@@ -219,7 +234,7 @@ pub fn router_key_remove(paths: &Paths, ssh: &mut impl Ssh) -> Result<String, St
     if !Settings::read(paths).map_err(|e| e.to_string())?.router_key.is_empty() {
         return Ok("router: your own key file was used, so it stays on the router".into());
     }
-    let mut pubkey = paths.router_key.as_os_str().to_owned();
+    let mut pubkey = crate::routers::key_file(paths).into_os_string();
     pubkey.push(".pub");
     let public = std::fs::read_to_string(&pubkey).map_err(|e| e.to_string())?;
     if public.split_whitespace().nth(1).is_none() {

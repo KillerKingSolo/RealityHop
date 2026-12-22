@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: sing-box نصب نیست.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop نسخه‌ای برای این روتر ندارد.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "از GitHub می‌پرسد که آیا نسخهٔ جدیدتری از Reality Hop و sing-box برای این رایانه و روتر هست. sing-box جدید این رایانه فوراً نصب می‌شود؛ برای روتر اول می‌پرسد.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} برای روتر در دسترس است؛ برای نصب، Reality Hop را باز کنید."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "sing-box {ver} برای روتر در دسترس است؛ برای نصب، Reality Hop را باز کنید.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} روتر این شبکه است؛ Reality Hop اکنون از آن استفاده می‌کند.",
+ "This is not a private key that ssh can read.": "این کلید خصوصی‌ای نیست که ssh بتواند بخواند.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "این کلید بیش از حد ضعیف است ({kind}، {bits} بیت). از Ed25519 یا RSA با دست‌کم 3072 بیت استفاده کنید.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop مشغول است؛ پس از پایان کار کنونی دوباره امتحان کنید.",
+ "YOUR ROUTERS": "روترهای شما",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "هر روتر کلید SSH خودش را دارد. Reality Hop آن‌ها را امتحان می‌کند و از روتری که در این شبکه است استفاده می‌کند. روترهای دیگر تونل‌هایشان را نگه می‌دارند و خودشان را تعمیر می‌کنند.",
+ "no key yet": "هنوز کلیدی نیست",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: کلید ضعیف. «تغییر روتر» را بزنید و از کلیدی که Reality Hop می‌سازد استفاده کنید.",
+ "In use": "در حال استفاده",
+ "Use": "استفاده",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "{name} از فهرست برداشته شود؟ کلید آن روی این رایانه حذف می‌شود. روتر تونلش را همچنان اجرا می‌کند؛ اگر می‌خواهید متوقف شود، پیش از برداشتن این کار را بکنید.",
+ "Add a router": "افزودن روتر",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "اول این رایانه را به روتر جدید وصل کنید.\n\nسپس گام‌های روتر در راه‌اندازی باز می‌شود. این پنجره بسته می‌شود؛ تونل رایانه و روترهای دیگر شما به کار ادامه می‌دهند."
 }

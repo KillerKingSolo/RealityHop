@@ -4,10 +4,12 @@
 use crate::paths::Paths;
 use crate::process;
 use crate::router::{Error, Ssh};
+use crate::routers;
 use crate::settings::{self, Settings};
 use serde_json::{Map, Value};
 use std::ffi::OsString;
 use std::net::{TcpStream, ToSocketAddrs};
+use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
@@ -33,19 +35,23 @@ fn saved_mac(paths: &Paths) -> String {
     settings::this_pc(paths).get("router_mac").and_then(Value::as_str).unwrap_or_default().to_string()
 }
 
-// ssh with the key, the pinned host key and root@host (engine.ssh_base). The known_hosts path is quoted: unquoted,
-// ssh takes C:\Program Files\... as two files, saves no host key and never notices a different router.
+// ssh to the router in use, with its key and its pinned host key (engine.ssh_base)
 pub fn ssh_base(paths: &Paths, s: &Settings) -> Vec<OsString> {
-    let key =
-        if s.router_key.is_empty() { paths.router_key.clone().into_os_string() } else { s.router_key.clone().into() };
+    let key = if s.router_key.is_empty() { routers::key_file(paths) } else { s.router_key.clone().into() };
+    ssh_args(&key, &routers::known_hosts(paths), &s.router_host, "accept-new")
+}
+
+// ssh with a key, a file of pinned host keys and root@host. The known_hosts path is quoted: unquoted, ssh takes
+// C:\Program Files\... as two files, saves no host key and never notices a different router
+pub fn ssh_args(key: &Path, known_hosts: &Path, host: &str, strict: &str) -> Vec<OsString> {
     let mut known = OsString::from("UserKnownHostsFile=\"");
-    known.push(&paths.known_hosts);
+    known.push(known_hosts);
     known.push("\"");
-    let mut v: Vec<OsString> = vec![process::system_tool("ssh").into(), "-i".into(), key];
-    for o in ["BatchMode=yes", "ConnectTimeout=10", "IdentitiesOnly=yes", "StrictHostKeyChecking=accept-new"] {
+    let mut v: Vec<OsString> = vec![process::system_tool("ssh").into(), "-i".into(), key.into()];
+    for o in ["BatchMode=yes", "ConnectTimeout=10", "IdentitiesOnly=yes", &format!("StrictHostKeyChecking={strict}")] {
         v.extend(["-o".into(), o.into()]);
     }
-    v.extend(["-o".into(), known, format!("root@{}", s.router_host).into()]);
+    v.extend(["-o".into(), known, format!("root@{host}").into()]);
     v
 }
 
@@ -87,6 +93,17 @@ pub fn router_here(paths: &Paths) -> Result<(), String> {
     answer
 }
 
+// The router in use answers with its saved MAC address
+pub fn surely_here(paths: &Paths) -> bool {
+    let saved = saved_mac(paths);
+    router_here(paths).is_ok() && !saved.is_empty() && here().as_ref().is_some_and(|h| h.mac == saved)
+}
+
+// Another router is in use: the kept router_here answer is not about it
+pub fn look_again() {
+    *here() = None;
+}
+
 // Setting up a router (again): forget the old router's MAC address and SSH host key, so a new router is accepted
 // (engine.router_forget)
 pub fn router_forget(paths: &Paths) {
@@ -98,7 +115,7 @@ pub fn router_forget(paths: &Paths) {
             "-R".into(),
             s.router_host.into(),
             "-f".into(),
-            paths.known_hosts.clone().into(),
+            routers::known_hosts(paths).into(),
         ];
         let _ = process::run(&cmd, None, Duration::from_secs(20), None); // fails when there is no known_hosts yet
     }

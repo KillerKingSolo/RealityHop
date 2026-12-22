@@ -450,3 +450,96 @@ fn own_servers_are_saved_capped_and_always_first_in_the_set() {
     assert_eq!(load(&p).len(), 1);
     let _ = std::fs::remove_dir_all(&d);
 }
+
+// A folder of its own in the temp folder
+fn temp(name: &str) -> std::path::PathBuf {
+    let d = std::env::temp_dir().join(format!("rh-fixes-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+#[test]
+fn the_install_folder_must_be_empty_or_reality_hops() {
+    use engine::app_install::usable_dir;
+    let d = temp("usable");
+    assert!(usable_dir(&d) && usable_dir(&d.join("new")));
+    std::fs::write(d.join("photo.jpg"), "x").unwrap();
+    assert!(!usable_dir(&d), "the uninstall would delete the person's own files");
+    std::fs::write(d.join("settings.json"), "{}").unwrap();
+    assert!(usable_dir(&d), "an uninstall that kept the data left this");
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn a_failed_swap_puts_the_old_program_back() {
+    let d = temp("swap");
+    let core = d.join("rh-core.exe");
+    std::fs::write(&core, "old").unwrap();
+    assert!(engine::pc_tunnel::put_core(&d.join("missing.exe"), &core).is_err());
+    assert_eq!(std::fs::read_to_string(&core).unwrap(), "old");
+    std::fs::write(d.join("new.exe"), "new").unwrap();
+    engine::pc_tunnel::put_core(&d.join("new.exe"), &core).unwrap();
+    assert_eq!(std::fs::read_to_string(&core).unwrap(), "new");
+    assert!(!d.join("rh-core.exe.old").exists());
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn a_router_secret_cannot_run_as_shell_code() {
+    let m = engine::router::Manifest { channel: "stable", singbox: "1.14.4", sha256: "00" };
+    let sh = engine::router::rc_script(&m, &serde_json::json!({}), "x'; reboot; '");
+    assert!(sh.contains(r#"-H 'Authorization: Bearer x'"'"'; reboot; '"'"''"#), "{sh}");
+    assert!(!sh.contains("@AUTH@"));
+}
+
+#[test]
+fn the_sid_is_not_read_from_the_user_name() {
+    let line = "\"pc\\S-1-5-18\",\"S-1-5-21-1-2-3-1001\"\r\n";
+    assert_eq!(engine::installer::user_sid(line).as_deref(), Some("S-1-5-21-1-2-3-1001"));
+}
+
+#[test]
+#[cfg(windows)]
+fn windows_names_the_user_and_its_own_folder() {
+    let (domain, name) = engine::windows_system::user();
+    assert!(!domain.is_empty() && !name.is_empty());
+    assert!(engine::process::system_tool("icacls").is_file());
+}
+
+#[test]
+fn update_notes_leave_out_the_language_links() {
+    let langs = "**English** · [Español](https://github.com/x/y/blob/v9.0.0/docs/lang/changelog/CHANGELOG.es.md#900)";
+    let r = json!({"tag_name": "v9.0.0", "published_at": "2030-01-02T00:00:00Z", "assets": [{"name": "a.exe"}],
+        "body": format!("{langs}\r\n\r\n**Why update:** x.\r\n\r\n---\r\n\r\n**SHA-256 of a.exe:** `{}`", "a".repeat(64))});
+    let l = engine::installer::latest(&r, "a.exe").unwrap();
+    assert_eq!((l.notes.trim(), l.sha), ("**Why update:** x.", "a".repeat(64)));
+    assert_eq!(engine::installer::changes(&json!([r]), "1.0.0")[0].2, "**Why update:** x.");
+}
+
+// Every release goes into all the changelogs: same versions, dates and number of entries
+#[test]
+fn the_changelogs_match_in_every_language() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let shape = |p: std::path::PathBuf| {
+        let text = std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("{}: {e}", p.display()));
+        let mut out: Vec<(String, usize)> = vec![];
+        for line in text.lines() {
+            if let Some(h) = line.strip_prefix("## ") {
+                out.push((h.trim().into(), 0));
+            } else if let Some(v) = out.last_mut() {
+                v.1 += line.trim_start().starts_with("- ") as usize;
+            }
+        }
+        out
+    };
+    let en = shape(root.join("CHANGELOG.md"));
+    assert!(en[0].0.starts_with(engine::VERSION), "CHANGELOG.md has no section for {}", engine::VERSION);
+    for lang in ["es", "zh", "ru", "uk", "fa", "ar", "tr", "vi"] {
+        let other = shape(root.join(format!("docs/lang/changelog/CHANGELOG.{lang}.md")));
+        for (a, b) in en.iter().zip(&other) {
+            assert_eq!(a, b, "CHANGELOG.{lang}.md differs from CHANGELOG.md");
+        }
+        assert_eq!(en.len(), other.len(), "CHANGELOG.{lang}.md");
+    }
+}

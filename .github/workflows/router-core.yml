@@ -125,12 +125,81 @@ jobs:
           gh pr list --repo "$REPO" --state open --limit 100 --json number,headRefName             --jq '.[] | select(.headRefName | startswith("router-core/")) | .number' |
           while read -r n; do gh pr close "$n" --repo "$REPO" --delete-branch --comment "Published automatically now."; done
 
-  publish:
-    name: publish router core files
+  attest:   # signs the manifests, which hold the SHA-256 of the builds, as this repository's
+    name: attest the router builds
     needs: [build, record]
     if: >-
-      always() && needs.build.result == 'success' &&
-      ((github.event_name == 'push' && github.ref == 'refs/heads/main') || needs.record.result == 'success')
+      always() && needs.build.result == 'success' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || needs.record.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: router-core
+          path: rc
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: stable
+        with:
+          subject-path: rc/out/stable/manifest-arm64.json
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: preview
+        with:
+          subject-path: rc/out/preview/manifest-arm64.json
+
+      - run: |
+          mkdir -p proof/stable proof/preview
+          cp "$STABLE" proof/stable/manifest-arm64.sigstore.json
+          cp "$PREVIEW" proof/preview/manifest-arm64.sigstore.json
+        env:
+          STABLE: ${{ steps.stable.outputs.bundle-path }}
+          PREVIEW: ${{ steps.preview.outputs.bundle-path }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: attestations
+          path: proof
+
+  check-attestation:   # Reality Hop refuses what this refuses
+    name: the app accepts the attestations
+    needs: attest
+    if: always() && needs.attest.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: router-core
+          path: rc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: attestations
+          path: proof
+
+      - name: Run the app's own check
+        working-directory: rust
+        run: |
+          rustup toolchain install
+          export RH_TEST_SIGNER=router
+          for ch in stable preview; do
+            d="$GITHUB_WORKSPACE/rc/out/$ch"; m="$d/manifest-arm64.json"
+            echo "$(jq -r .sha256 "$m")  $d/$(jq -r .asset "$m")" | sha256sum -c -
+            export RH_TEST_BUNDLE="$GITHUB_WORKSPACE/proof/$ch/manifest-arm64.sigstore.json" RH_TEST_FILES="$m"
+            cargo test --locked -p realityhop-engine --test attestation a_new_release -- --nocapture
+          done
+
+  publish:
+    name: publish router core files
+    needs: [record, check-attestation]
+    if: always() && needs.check-attestation.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -139,6 +208,11 @@ jobs:
         with:
           name: router-core
           path: rc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: attestations
+          path: proof
 
       - name: Put the builds on the rolling releases
         env:
@@ -156,6 +230,6 @@ jobs:
             if ! gh release view "$t" --repo "$REPO" >/dev/null 2>&1; then
               gh release create "$t" --repo "$REPO" --target "$SHA" --prerelease --latest=false --title "Router sing-box ($ch)" --notes "$notes"
             fi
-            gh release upload "$t" --repo "$REPO" --clobber "$d/rh-router-core-linux-arm64" "$d/manifest-arm64.json"
+            gh release upload "$t" --repo "$REPO" --clobber "$d/rh-router-core-linux-arm64" "$d/manifest-arm64.json" "proof/$ch/manifest-arm64.sigstore.json"
             gh release edit "$t" --repo "$REPO" --prerelease --latest=false --notes "$notes"
           done

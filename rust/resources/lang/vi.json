@@ -571,5 +571,18 @@
  "{who}: sing-box is not installed.": "{who}: chưa cài sing-box.",
  "{who}: sing-box {ver}. Reality Hop has no build for this router.": "{who}: sing-box {ver}. Reality Hop không có bản dựng cho router này.",
  "Asks GitHub for a newer Reality Hop, and a newer sing-box for this PC and the router. A newer sing-box for this PC installs at once; the router asks first.": "Hỏi GitHub xem có Reality Hop mới hơn và sing-box mới hơn cho PC này và router không. sing-box mới cho PC này được cài ngay; router sẽ hỏi trước.",
- "sing-box {ver} is available for the router; open Reality Hop to install it.": "Đã có sing-box {ver} cho router; mở Reality Hop để cài đặt."
+ "sing-box {ver} is available for the router; open Reality Hop to install it.": "Đã có sing-box {ver} cho router; mở Reality Hop để cài đặt.",
+ "{name} is the router here; Reality Hop uses it now.": "{name} là router của mạng này; Reality Hop đang dùng nó.",
+ "This is not a private key that ssh can read.": "Đây không phải khóa riêng mà ssh đọc được.",
+ "This key is too weak ({kind}, {bits} bits). Use Ed25519, or RSA with at least 3072 bits.": "Khóa này quá yếu ({kind}, {bits} bit). Hãy dùng Ed25519, hoặc RSA ít nhất 3072 bit.",
+ "Reality Hop is busy; try again when the current action is done.": "Reality Hop đang bận; hãy thử lại khi thao tác hiện tại xong.",
+ "YOUR ROUTERS": "CÁC ROUTER CỦA BẠN",
+ "Each router has its own SSH key. Reality Hop tries them and uses the router that is on this network. The other routers keep running their tunnels and repair themselves.": "Mỗi router có khóa SSH riêng. Reality Hop thử từng khóa và dùng router đang ở trên mạng này. Các router khác vẫn chạy đường hầm của chúng và tự sửa chữa.",
+ "no key yet": "chưa có khóa",
+ "{key}: weak key. Press Change router and use the key Reality Hop makes.": "{key}: khóa yếu. Bấm \"Đổi router\" và dùng khóa do Reality Hop tạo.",
+ "In use": "Đang dùng",
+ "Use": "Dùng",
+ "Remove {name} from the list? Its key on this PC is deleted. The router keeps running its tunnel; to stop that, do it before you remove it.": "Xóa {name} khỏi danh sách? Khóa của nó trên máy tính này sẽ bị xóa. Router vẫn chạy đường hầm; nếu muốn dừng, hãy làm trước khi xóa.",
+ "Add a router": "Thêm router",
+ "Connect this PC to the new router first.\n\nThe router steps of the setup open next. This window closes; the PC tunnel and your other routers keep running.": "Trước tiên hãy kết nối máy tính này với router mới.\n\nTiếp theo, các bước router của phần cài đặt sẽ mở. Cửa sổ này đóng lại; đường hầm PC và các router khác của bạn vẫn chạy."
 }
