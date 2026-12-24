@@ -7,9 +7,9 @@
     }
   },
   "preview": {
-    "singbox": "1.15.0-beta.5",
+    "singbox": "1.15.0-beta.6",
     "sha256": {
-      "arm64": "d8c561691214be3af51c5518196c81d1f8ccc922764eb81392cd5a18bc00ab83"
+      "arm64": "afd8afa666413d49f32f1dc6dc4d42431f1988f69a9cf889d1829bf717947582"
     }
   }
 }
