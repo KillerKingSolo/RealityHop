@@ -1,7 +1,7 @@
 name: router-core
 
 # Reality Hop's router build of sing-box (router-core/), built by rh-tools router-core (rust/tools).
-# Every 6 hours: when sing-box (stable or preview) or Go has a new release, build and test it on Linux, commit the new
+# Every 12 hours: when sing-box (stable or preview) or Go has a new release, build and test it on Linux, commit the new
 # router-core/version.json to main and publish the builds. No pull request; Reality Hop still asks before it updates a
 # router.
 # On main (a merge, or any change in router-core/): build what version.json pins, fail unless every SHA-256 matches,
@@ -9,7 +9,7 @@ name: router-core
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # GitHub often starts scheduled runs hours late
+    - cron: '23 */12 * * *'   # GitHub often starts scheduled runs hours late
   workflow_dispatch:
   push:
     branches: [main]

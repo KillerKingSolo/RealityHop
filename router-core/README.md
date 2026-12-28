@@ -36,7 +36,7 @@ cargo run -p realityhop-tools -- router-core --verify
 
 ## How it gets to routers
 
-1. **Check every 6 hours:** the [router-core workflow](../.github/workflows/router-core.yml) looks for a new sing-box release (stable and preview) and a new Go.
+1. **Check every 12 hours:** the [router-core workflow](../.github/workflows/router-core.yml) looks for a new sing-box release (stable and preview) and a new Go.
 2. **Build and test:** when it finds one, it builds and tests the new version on Linux.
 3. **Publish:** when the tests pass, it commits the new `version.json` to main, attests each `manifest-arm64.json` (it holds the build's SHA-256) and publishes the build to the rolling releases `router-core-stable` and `router-core-preview`.
 4. **Offer:** Reality Hop checks once a day. When the router does not run the newest build of its channel, it asks first. It shows the version the router runs now and the new one.
