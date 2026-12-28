@@ -1,5 +1,5 @@
 for pid in $(pgrep -f 'sb-test[.]json'); do kill $pid; done; sleep 1
-mkdir -p /etc/sing-box; mv /tmp/sb-new.json /etc/sing-box/config.json
+mkdir -p /etc/sing-box; mv /tmp/sb-new.json /etc/sing-box/config.json; chmod 600 /etc/sing-box/config.json
 tr -d '\r' < /tmp/nft-devices.sh > /etc/sing-box/nft-devices.sh; chmod +x /etc/sing-box/nft-devices.sh
 uci set sing-box.main.enabled='1'; uci set sing-box.main.user='root'; uci set sing-box.main.conffile='/etc/sing-box/config.json'; uci commit sing-box
 uci -q delete firewall.sbphone; uci -q get firewall.realityhop >/dev/null || uci set firewall.realityhop=include

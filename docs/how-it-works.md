@@ -14,7 +14,7 @@ a big website.
   probes it, and lets only clients with the right key through. To the network it is a normal TLS 1.3 connection to a
   well-known site.
 - **XTLS-Vision** removes the tell-tale "TLS inside TLS" pattern of tunnelling an encrypted VPN.
-- sing-box picks the lowest-latency node of the 6 with a `urltest` group. It re-tests every 10 minutes and switches
+- sing-box picks the lowest-latency node of the 6 with a `urltest` group. It re-tests every minute and switches
   when another node is faster by the switching margin (Settings, 25 ms by default).
 - DNS for the tunnel goes to Quad9 over HTTPS, through the tunnel.
 

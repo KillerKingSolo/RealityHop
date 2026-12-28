@@ -10,6 +10,20 @@
 
 Mỗi bản phát hành giải thích điều gì đã thay đổi và vì sao nó quan trọng với bạn. Các bản đã cài tự cập nhật (Cài đặt → Tự động cài bản cập nhật Reality Hop). Để cập nhật thủ công, hãy tải `RealityHop.exe` (Windows) hoặc tệp `.dmg` cho máy Mac của bạn từ trang phát hành.
 
+## 2.2.3 (2026-12-27)
+
+**Vì sao nên cập nhật:** các thiết bị sau router không còn rò rỉ DNS, IPv6 hay lưu lượng khác ra ngoài đường hầm, cuộc gọi và trò chơi qua UDP hoạt động ở đó, và các nút rất chậm được thay.
+
+- Bảo mật: DNS của các thiết bị mà router đưa qua đường hầm giờ cũng đi qua đường hầm, tới máy chủ tên trong Cài đặt. Trước đây nhà mạng của bạn có thể đọc được. Tên trong mạng của bạn (`.lan`) vẫn do router trả lời.
+- Bảo mật: khi bạn chọn từng thiết bị, IPv6 của chúng bị từ chối để chúng dùng IPv4 trong đường hầm. Trước đây nó đi ra ngoài đường hầm.
+- Bảo mật: khi sing-box trên router ngừng chạy, các thiết bị trong đường hầm mất internet thay vì đi ra ngoài đường hầm. Việc nạp lại tường lửa cũng không còn để lọt lưu lượng.
+- Bảo mật: bản cập nhật sing-box cho đường hầm trên PC cần chứng thực bản dựng của GitHub từ chính workflow của sing-box. Nếu thiếu hoặc sai thì bị từ chối.
+- Bảo mật: các tệp cấu hình trên router, vốn chứa khóa của nút, chỉ root đọc được.
+- Đã sửa: sau khi một thiết bị trong đường hầm dùng một máy chủ UDP (cuộc gọi, trò chơi, WireGuard), router bỏ mọi gói UDP sau đó tới máy chủ ấy từ tất cả thiết bị.
+- Đã sửa: phần kiểm tra tốc độ bỏ qua các nút chậm nhất (dưới khoảng 5 Mbps) nên chúng vẫn được dùng. Giờ chúng được thay.
+- Thay đổi: sau bản cập nhật này hãy bấm Đẩy lên router một lần để router nhận các bản sửa.
+- Đã nâng cấp: Rust 1.101.0, ureq 3.6.1, action-gh-release 3.1.1 và các crate khác trong Cargo.lock.
+
 ## 2.2.2 (2026-12-22)
 
 **Vì sao nên cập nhật:** bản cập nhật chỉ được cài khi chữ ký của GitHub chứng minh kho mã này đã dựng ra nó, bạn có thể dùng nhiều router, và nhật ký thay đổi có đủ 9 ngôn ngữ.

@@ -51,7 +51,10 @@ Pick devices from the router's DHCP list, or type their addresses. Then click **
 
 - uploads `router-config.json`, which sing-box checks on the router before it is used;
 - installs `/etc/sing-box/nft-devices.sh`, a firewall include that diverts only the chosen addresses into sing-box
-  (tproxy port 7895), and registers it as `firewall.realityhop`;
+  (tproxy port 7895), and registers it as `firewall.realityhop`. The chosen devices' DNS goes through the tunnel too, to
+  the name server from Settings, except names of your own network (`.lan`). Their IPv6 is refused, so they use the
+  tunnelled IPv4. While sing-box is down, their internet is blocked instead of going around the tunnel. Ping is not
+  tunnelled;
 - enables and restarts the router's sing-box service;
 - installs the self-repair (`/etc/sing-box/heal.sh`, run by cron every 30 minutes) with a vault of known-good nodes.
 

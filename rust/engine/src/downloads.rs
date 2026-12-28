@@ -128,6 +128,11 @@ pub fn gh_get(paths: &Paths, url: &str, timeout: u64, headers: &[(&str, &str)]) 
     })
 }
 
+// A GitHub API answer that is asked for once per update: not kept, so the cache does not grow with each one
+pub fn gh_once(paths: &Paths, url: &str, timeout: u64) -> Result<Vec<u8>, GetError> {
+    gh_got(paths, url, timeout, &[]).map(|g| g.body)
+}
+
 // A GitHub API answer through the cache in file (url -> ETag, body, time). An answer under API_FRESH old is used as
 // is. Else GitHub is asked with the kept ETag: a 304 (not modified) gives the kept answer without sending it again.
 // When GitHub refuses (403 or 429: the hourly limit is used up), the kept answer is used too (engine.api_cached)

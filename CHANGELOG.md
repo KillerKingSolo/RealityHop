@@ -10,6 +10,20 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.2.3 (2026-12-27)
+
+**Why update:** devices behind the router no longer leak DNS, IPv6 or other traffic around the tunnel, calls and games over UDP work there, and very slow nodes get replaced.
+
+- Security: DNS of the devices the router tunnels goes through the tunnel too, to the name server from Settings. Before, your provider could read it. Names of your own network (`.lan`) still come from the router.
+- Security: when you tunnel single devices, their IPv6 is refused, so they use the tunnelled IPv4. Before, it went around the tunnel.
+- Security: while sing-box on the router is down, the tunnelled devices have no internet instead of going around the tunnel. A firewall reload no longer lets traffic past.
+- Security: sing-box updates for the PC tunnel need a GitHub build attestation from sing-box's own workflow. A missing or wrong one is refused.
+- Security: the config files on the router, which hold node keys, can be read by root only.
+- Fixed: after a tunnelled device used a UDP server (a call, a game, WireGuard), the router dropped later UDP to that server from every device.
+- Fixed: the speed check skipped the slowest nodes (under about 5 Mbps), so they stayed in use. They are replaced now.
+- Changed: press Push to router once after this update, so the router gets its fixes.
+- Updated: Rust 1.101.0, ureq 3.6.1, action-gh-release 3.1.1 and other crates in Cargo.lock.
+
 ## 2.2.2 (2026-12-22)
 
 **Why update:** updates install only when GitHub's signature proves this repository built them, you can use several routers, and the changelog is in all 9 languages.

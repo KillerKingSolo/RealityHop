@@ -1,5 +1,5 @@
 //! The PC tunnel: the official sing-box, saved as rh-core, running pc-config.json. Stop, start, restart, the daily
-//! update with its checksum check, and the config check (engine.core_*).
+//! update with its checksum and build proof, and the config check (engine.core_*).
 
 use crate::activity_log::{dbg, say};
 use crate::clash_api::ControlApi;
@@ -464,8 +464,9 @@ pub fn core_versions(paths: &Paths) -> Result<(Option<String>, Option<String>), 
 // stop and overwrite rh-core together
 static UPDATING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-// Keep sing-box current on the chosen channel. SHA-256 checked against GitHub's digest, then the new build must
-// accept the PC config before it replaces the old one. The new version, or None when it is current (engine.core_update)
+// Keep sing-box current on the chosen channel. Its attestation must prove that sing-box's own workflow built the file
+// with GitHub's SHA-256, the download must have that SHA-256, then the new build must accept the PC config before it
+// replaces the old one. The new version, or None when it is current (engine.core_update)
 pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String> {
     let _one = UPDATING.lock().unwrap_or_else(|e| e.into_inner()); // the second waits, then finds it current
     let rel = core_release(paths)?;
@@ -481,6 +482,11 @@ pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String>
     }
     let name = asset(&ver);
     let a = rel["assets"].as_array().into_iter().flatten().find(|a| a["name"] == name.as_str()).ok_or("no asset")?;
+    let want =
+        a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).ok_or("no checksum on GitHub; not installed")?;
+    let proofs = crate::downloads::gh_once(paths, &crate::attestation::core_proofs_url(want), 30)
+        .map_err(|e| format!("no build proof for {name} ({e}); not installed"))?;
+    crate::attestation::verify_core(&proofs, &name, want).map_err(|e| format!("{e}; not installed"))?;
     let d = crate::data_files::TempDir::new("rh-core-update").map_err(|e| e.to_string())?;
     let size = a["size"].as_u64().unwrap_or(0) / 1_000_000;
     say(&format!(
@@ -489,7 +495,7 @@ pub fn core_update(paths: &Paths, force: bool) -> Result<Option<String>, String>
     let url = a["browser_download_url"].as_str().unwrap_or_default();
     let b = crate::downloads::gh_get(paths, url, 180, &[]).map_err(|e| e.to_string())?;
     let digest: String = Sha256::digest(&b).iter().map(|x| format!("{x:02x}")).collect();
-    if a["digest"] != format!("sha256:{digest}").as_str() {
+    if digest != want {
         return Err("download does not match the checksum GitHub publishes; not installed".into());
     }
     let new = unpack(d.path(), &name, &b, &ver)?;

@@ -389,13 +389,18 @@ pub fn break_fix(paths: &Paths, ssh: &mut impl Ssh, server: &str, why: &str) -> 
     Ok((!swaps.is_empty()).then(|| format!("{} (it {why}).", replaced(&swaps))))
 }
 
+// A download test put this node under the floor, also when it was so slow that the test failed it (HARD_MIN_MBPS).
+// Without "ok" it was not judged: PIA dropped during the test
+pub fn too_slow(n: &Value, floor: i64) -> bool {
+    n["ok"].is_boolean() && n.get("mbps").and_then(Value::as_f64).is_some_and(|m| m < floor as f64)
+}
+
 // In-use nodes under the floor on two download tests in a row are swapped for spares that reach it; every 6 hours from
 // the check (up to 50 MB per node). A sentence when something changed (engine.slow_fix)
 pub fn slow_fix(paths: &Paths, ssh: &mut impl Ssh, cur: &[Value]) -> Result<Option<String>, String> {
     let min = Settings::read(paths).unwrap_or_default().min_mbps;
     let floor = || crate::node_tests::floor_now(paths, min, now());
-    let under =
-        |n: &Value| n["ok"] == true && n.get("mbps").and_then(Value::as_f64).is_some_and(|m| m < floor() as f64);
+    let under = |n: &Value| too_slow(n, floor());
     let mut t = cur.to_vec();
     node_test(paths, ssh, &mut t, true)?;
     if !t.iter().any(|n| n.get("mbps").and_then(Value::as_f64).is_some_and(|m| m > 0.0)) {
@@ -411,7 +416,7 @@ pub fn slow_fix(paths: &Paths, ssh: &mut impl Ssh, cur: &[Value]) -> Result<Opti
         slow = slow.into_iter().zip(&again).filter(|(_, n)| under(n)).map(|(i, _)| i).collect();
     }
     if slow.is_empty() {
-        say(&format!("speed check: no working node is under {} Mbps", floor()));
+        say(&format!("speed check: no node is under {} Mbps", floor()));
         return Ok(None);
     }
     let swaps = replace(paths, ssh, &slow, None, false, true, false)?;

@@ -66,6 +66,8 @@ pub fn router_cfg_new(c: &Value) -> Value {
                 let host = python_compat::urlsplit(a).ok().and_then(|u| u.hostname());
                 json!({"type": "https", "tag": s["tag"], "server": host, "detour": s["detour"]})
             }
+            // the router's own DNS: Reality Hop's router build has the system resolver, not plain DNS
+            Some("127.0.0.1") => json!({"type": "local", "tag": s["tag"]}),
             _ => s,
         })
         .collect();
@@ -92,6 +94,28 @@ pub fn router_cfg_new(c: &Value) -> Value {
     if let Some(route) = c["route"].as_object_mut() {
         route.entry("default_domain_resolver").or_insert(final_);
     }
+    c
+}
+
+// The router config as it goes to the router: its DNS inbound also listens for the DNS that the firewall include
+// diverts from the tunnelled devices, and names of the home network (.lan, names without a dot, the GL.iNet panel) are
+// asked of the router itself. A config without that inbound stays as it is
+pub fn dns_divert(c: &Value) -> Value {
+    let mut c = c.clone();
+    let ins = c["inbounds"].as_array_mut();
+    let Some(i) = ins.and_then(|a| a.iter_mut().find(|i| i["tag"] == "dns-in" && i["listen_port"] == 5354)) else {
+        return c;
+    };
+    i["listen"] = "::".into();
+    let Some(servers) = c["dns"]["servers"].as_array_mut() else { return c };
+    if servers.iter().any(|s| s["tag"] == "router") {
+        return c;
+    }
+    servers.push(json!({"tag": "router", "address": "127.0.0.1", "detour": "direct"}));
+    let home =
+        json!({"domain_suffix": [".lan", "console.gl-inet.com"], "domain_regex": ["^[^.]+$"], "server": "router"});
+    let old = c["dns"]["rules"].as_array().cloned().unwrap_or_default();
+    c["dns"]["rules"] = Value::Array([home].into_iter().chain(old).collect());
     c
 }
 

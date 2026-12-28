@@ -10,6 +10,20 @@
 
 Her sürüm neyin değiştiğini ve bunun sizin için neden önemli olduğunu açıklar. Kurulu kopyalar kendini günceller (Ayarlar → Reality Hop güncellemelerini otomatik kur). Elle güncellemek için sürüm sayfasından `RealityHop.exe` (Windows) veya Mac'iniz için `.dmg` dosyasını indirin.
 
+## 2.2.3 (2026-12-27)
+
+**Neden güncellemeli:** router'ın arkasındaki cihazların DNS, IPv6 ve diğer trafiği artık tünelin dışına sızmıyor, UDP üzerinden aramalar ve oyunlar orada çalışıyor ve çok yavaş düğümler değiştiriliyor.
+
+- Güvenlik: router'ın tünelden geçirdiği cihazların DNS'i de artık tünelden, Ayarlar'daki ad sunucusuna gidiyor. Önceden sağlayıcınız okuyabiliyordu. Kendi ağınızdaki adları (`.lan`) yine router yanıtlıyor.
+- Güvenlik: tek tek cihaz seçtiğinizde IPv6'ları reddediliyor, böylece tüneldeki IPv4'ü kullanıyorlar. Önceden tünelin dışından gidiyordu.
+- Güvenlik: router'daki sing-box çalışmazken tüneldeki cihazlar tünelin dışından çıkmak yerine internetsiz kalıyor. Güvenlik duvarının yeniden yüklenmesi de artık trafik kaçırmıyor.
+- Güvenlik: PC tünelinin sing-box güncellemeleri, sing-box'ın kendi workflow'undan bir GitHub derleme kanıtı gerektiriyor. Eksik veya yanlışsa reddediliyor.
+- Güvenlik: router'daki, düğüm anahtarlarını içeren yapılandırma dosyalarını yalnızca root okuyabiliyor.
+- Düzeltildi: tüneldeki bir cihaz bir UDP sunucusunu (arama, oyun, WireGuard) kullandıktan sonra router, tüm cihazlardan o sunucuya giden sonraki UDP'yi atıyordu.
+- Düzeltildi: hız denetimi en yavaş düğümleri (yaklaşık 5 Mbps altı) atlıyordu ve bunlar kullanımda kalıyordu. Artık değiştiriliyorlar.
+- Değişti: router'ın düzeltmeleri alması için bu güncellemeden sonra bir kez Router'a gönder düğmesine basın.
+- Güncellendi: Rust 1.101.0, ureq 3.6.1, action-gh-release 3.1.1 ve Cargo.lock içindeki diğer crate'ler.
+
 ## 2.2.2 (2026-12-22)
 
 **Neden güncellemeli:** güncellemeler yalnızca GitHub imzası onları bu deponun derlediğini kanıtladığında kurulur, birden çok router kullanabilirsiniz ve değişiklik günlüğü 9 dilin hepsinde var.

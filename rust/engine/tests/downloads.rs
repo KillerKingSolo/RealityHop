@@ -82,17 +82,35 @@ fn server() -> String {
     base
 }
 
+// gh_get from the fake server, asked again when only the connection timed out: a busy PC can hold a loopback connection
+// for over 10 s, and no test here is about connecting. The answer, and how long the last try took
+fn get(
+    p: &engine::paths::Paths,
+    url: &str,
+    timeout: u64,
+    headers: &[(&str, &str)],
+) -> (Result<Vec<u8>, GetError>, Duration) {
+    for _ in 0..20 {
+        let start = Instant::now();
+        let r = downloads::gh_get(p, url, timeout, headers);
+        if r != Err(GetError::Failed("timeout: connect".into())) {
+            return (r, start.elapsed());
+        }
+    }
+    panic!("no connection to {url} in 20 tries");
+}
+
 #[test]
 fn a_download_with_its_headers() {
     let (p, base) = (temp_data("ok"), server());
-    let b = downloads::gh_get(&p, &format!("{base}/ok"), 10, &[("Accept", "application/vnd.github+json")]);
+    let (b, _) = get(&p, &format!("{base}/ok"), 10, &[("Accept", "application/vnd.github+json")]);
     assert_eq!(b, Ok(b"application/vnd.github+json".to_vec()));
 }
 
 #[test]
 fn http_errors_and_failures() {
     let (p, base) = (temp_data("err"), server());
-    assert_eq!(downloads::gh_get(&p, &format!("{base}/missing"), 10, &[]), Err(GetError::Status(404)));
+    assert_eq!(get(&p, &format!("{base}/missing"), 10, &[]).0, Err(GetError::Status(404)));
     let e = downloads::gh_get(&p, "http://rh-no-such-host.invalid/", 10, &[]).unwrap_err();
     assert!(matches!(e, GetError::NoName(_)), "{e:?}");
     let closed = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
@@ -103,11 +121,11 @@ fn http_errors_and_failures() {
 #[test]
 fn a_trickling_download_is_stopped_at_six_times_the_timeout() {
     let (p, base) = (temp_data("slow"), server());
-    let start = Instant::now();
-    let e = downloads::gh_get(&p, &format!("{base}/slow"), 1, &[]).unwrap_err();
+    let (r, took) = get(&p, &format!("{base}/slow"), 1, &[]);
+    let e = r.unwrap_err();
     assert_eq!(e, GetError::TooSlow(6));
     assert_eq!(e.to_string(), "download too slow, stopped after 6 s");
-    assert!(start.elapsed() < Duration::from_secs(9));
+    assert!(took < Duration::from_secs(9));
 }
 
 #[test]

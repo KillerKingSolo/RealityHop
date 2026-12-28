@@ -1,5 +1,6 @@
 //! GitHub build attestations: proof that a file was built by one workflow of the Reality Hop repository, at one tag or
-//! branch. The proof is a Sigstore bundle published next to the file.
+//! branch. The proof is a Sigstore bundle published next to the file. The official sing-box builds are checked the same
+//! way, with the proofs GitHub keeps for that repository.
 //!
 //! Checked: the certificate comes from Sigstore's certificate authority, names that workflow and was given to GitHub
 //! Actions; its key signed the statement; the statement lists the file's name and SHA-256.
@@ -44,11 +45,41 @@ pub fn signer(workflow: &str, git_ref: &str) -> String {
 
 // Ok when the bundle proves that signer built a file with this name and SHA-256
 pub fn verify(bundle: &[u8], signer: &str, name: &str, sha256: &str) -> Result<(), String> {
-    check(bundle, signer, name, sha256).map_err(|e| format!("{name} is not proven to come from {}: {e}", crate::REPO))
+    let r = serde_json::from_slice(bundle).map_err(|_| "the attestation is not readable".to_string());
+    r.and_then(|b| check(&b, |s| s == signer, name, sha256))
+        .map_err(|e| format!("{name} is not proven to come from {}: {e}", crate::REPO))
 }
 
-fn check(bundle: &[u8], signer: &str, name: &str, sha256: &str) -> Result<(), String> {
-    let b: Value = serde_json::from_slice(bundle).map_err(|_| "the attestation is not readable")?;
+/// The repository of the official sing-box.
+pub const CORE_REPO: &str = "SagerNet/sing-box";
+
+// Where GitHub gives the attestations of a sing-box file
+pub fn core_proofs_url(sha256: &str) -> String {
+    format!("https://api.github.com/repos/{CORE_REPO}/attestations/sha256:{sha256}")
+}
+
+// sing-box's own build workflow on one of its branches or tags (stable and testing today); not a pull request's build
+fn core_signed(signer: &str) -> bool {
+    signer
+        .strip_prefix(&format!("https://github.com/{CORE_REPO}/.github/workflows/build.yml@refs/"))
+        .is_some_and(|r| r.starts_with("heads/") || r.starts_with("tags/"))
+}
+
+// Ok when one attestation in GitHub's answer for the file proves that sing-box's own workflow built it. GitHub adds one
+// of its own for each release, which another authority signs: it is passed over
+pub fn verify_core(answer: &[u8], name: &str, sha256: &str) -> Result<(), String> {
+    let v: Value = serde_json::from_slice(answer).unwrap_or_default();
+    let mut why = "it has no build attestation".to_string();
+    for a in v["attestations"].as_array().into_iter().flatten() {
+        match check(&a["bundle"], core_signed, name, sha256) {
+            Ok(()) => return Ok(()),
+            Err(e) => why = e,
+        }
+    }
+    Err(format!("{name} is not proven to come from {CORE_REPO}: {why}"))
+}
+
+fn check(b: &Value, signed_by: impl Fn(&str) -> bool, name: &str, sha256: &str) -> Result<(), String> {
     let vm = &b["verificationMaterial"];
     // one certificate, or a chain with the CA's own certificates after it (they are checked against ROOT like ours)
     let mut certs = match vm["x509CertificateChain"]["certificates"].as_array() {
@@ -71,7 +102,7 @@ fn check(bundle: &[u8], signer: &str, name: &str, sha256: &str) -> Result<(), St
     if fields.issuer != GITHUB_ACTIONS {
         return Err("its certificate was not given to GitHub Actions".into());
     }
-    if fields.signer != signer.as_bytes() {
+    if !std::str::from_utf8(fields.signer).is_ok_and(signed_by) {
         return Err(format!("it was made by {}", String::from_utf8_lossy(fields.signer)));
     }
     let env = &b["dsseEnvelope"];

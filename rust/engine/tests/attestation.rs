@@ -1,7 +1,7 @@
 //! The build attestation check, on a real GitHub attestation (astral-sh/ruff 0.17.8) and a forged copy of it: the same
 //! statement and names, signed with a certificate from another authority.
 
-use engine::attestation::{app_signer, router_signer, verify};
+use engine::attestation::{app_signer, router_signer, verify, verify_core};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
@@ -61,6 +61,33 @@ fn a_changed_statement_or_signature_is_refused() {
     for junk in ["", "{}", "[]", "not found"] {
         assert!(verify(junk.as_bytes(), SIGNER, NAME, SHA).is_err());
     }
+}
+
+// GitHub's real answer for the official sing-box 1.14.11 for Windows: its own release attestation, then the build's
+const CORE: &str = include_str!("attestation/sing-box.json");
+const CORE_NAME: &str = "sing-box-1.14.11-windows-amd64.zip";
+const CORE_SHA: &str = "8cccfc8e6c8f1fe5c52095f62140b86c0b507a94b94010db4281b7dec7c27405";
+
+#[test]
+fn an_official_sing_box_passes_and_anything_else_is_refused() {
+    verify_core(CORE.as_bytes(), CORE_NAME, CORE_SHA).unwrap();
+    let no = |answer: &str, name: &str, sha: &str, why: &str| {
+        let e = verify_core(answer.as_bytes(), name, sha).unwrap_err();
+        assert!(e.contains(why), "{e:?} should say {why:?}");
+    };
+    no(CORE, CORE_NAME, &"0".repeat(64), "not the one built");
+    no(CORE, "sing-box-1.14.12-windows-amd64.zip", CORE_SHA, "not the one built");
+    // only GitHub's own attestation, or none at all
+    let mut v: Value = serde_json::from_str(CORE).unwrap();
+    v["attestations"].as_array_mut().unwrap().truncate(1);
+    no(&v.to_string(), CORE_NAME, CORE_SHA, "certificate is not readable");
+    for junk in ["", "{}", "[]", r#"{"attestations":[]}"#] {
+        no(junk, CORE_NAME, CORE_SHA, "no build attestation");
+    }
+    // real proofs of another repository, and a forged one
+    let one = |b: &str| json!({"attestations": [{"bundle": serde_json::from_str::<Value>(b).unwrap()}]}).to_string();
+    no(&one(REAL), NAME, SHA, "it was made by https://github.com/astral-sh/ruff/");
+    no(&one(FORGED), NAME, SHA, "not from Sigstore");
 }
 
 // A certificate cut short or with any one byte changed never passes and never panics

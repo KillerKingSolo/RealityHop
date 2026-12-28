@@ -118,6 +118,64 @@ fn a_node_that_cuts_a_lasting_connection_fails() {
     assert_eq!(nodes[3]["ok"], true);
 }
 
+// What the firewall include must hold so that nothing of a tunnelled device goes around the tunnel. Each was seen to leak
+// or break on a simulated router (OpenWrt 25.12, sing-box 1.9.7 and 1.13.21)
+#[test]
+fn the_router_rules_leave_no_way_around_the_tunnel() {
+    use engine::router::{NFT_SH, nft_script};
+    let one = nft_script(NFT_SH, "192.168.8.10, 192.168.8.11");
+    let all = nft_script(NFT_SH, "all");
+    for (s, who) in [(&one, "ip saddr @tunneled"), (&all, "iifname \"br-lan\" meta nfproto ipv4")] {
+        assert!(!s.contains("@DEVICES@") && !s.contains("@LEARN@") && !s.contains("@DNS@") && !s.contains("@V6@"));
+        // sing-box down: blocked, right after the diversion
+        let at = s.find("tproxy ip to").unwrap();
+        assert!(s[at..].contains(&format!("{who} meta l4proto {{ tcp, udp }} counter drop")));
+        // UDP must not match the sockets sing-box answers from
+        assert!(s.contains("meta l4proto tcp socket transparent 1"));
+        assert!(s.contains("th dport 53 counter redirect to :5354"));
+        // the old rules go in the same step the new ones come
+        assert_eq!(s.matches("nft delete table").count(), 1, "only when the service is off");
+        assert!(s.contains("echo 'delete table inet singbox'; cat; } | nft -f -"));
+    }
+    assert!(one.contains("for d in 192.168.8.10 192.168.8.11; do"));
+    assert!(one.contains("ether saddr @macs meta nfproto ipv6 counter reject"));
+    assert!(all.contains("iifname \"br-lan\" oifname != \"br-lan\" meta nfproto ipv6 counter reject"));
+}
+
+// The router's DNS inbound takes the diverted DNS; home names go to the router itself, in both schemas
+#[test]
+fn the_router_config_takes_the_devices_dns() {
+    use engine::singbox_config::{dns_divert, router_cfg_new};
+    let c: serde_json::Value = serde_json::from_str(include_str!("../../resources/router-config.json")).unwrap();
+    let d = dns_divert(&c);
+    assert_eq!(d["inbounds"][1]["listen"], "::");
+    assert_eq!(d["dns"]["final"], "quad9");
+    assert_eq!(d["dns"]["servers"][1], json!({"tag": "router", "address": "127.0.0.1", "detour": "direct"}));
+    assert_eq!(d["dns"]["rules"][0]["server"], "router");
+    assert_eq!(dns_divert(&d), d, "a second time changes nothing");
+    assert_eq!(router_cfg_new(&d)["dns"]["servers"][1], json!({"type": "local", "tag": "router"}));
+    // a config without the DNS inbound stays as it is
+    let mut none = c.clone();
+    none["inbounds"].as_array_mut().unwrap().truncate(1);
+    assert_eq!(dns_divert(&none), none);
+}
+
+// The speed check counts a node the download test failed as too slow; one without a speed says nothing
+#[test]
+fn the_slowest_nodes_count_as_slow() {
+    use engine::watcher::too_slow;
+    assert!(too_slow(&json!({"ok": false, "mbps": 0}), 78));
+    assert!(too_slow(&json!({"ok": false, "mbps": 1, "why": "too slow: 1 Mbps (needs at least 5)"}), 78));
+    assert!(too_slow(&json!({"ok": true, "mbps": 40}), 78));
+    assert!(!too_slow(&json!({"ok": true, "mbps": 78}), 78));
+    assert!(!too_slow(&json!({"ok": true}), 78));
+    assert!(!too_slow(&json!({"ok": false, "why": "no answer"}), 78));
+    // PIA dropped during the test: the node is not judged
+    let mut n = vec![json!({"ok": false, "mbps": 0, "why": "too slow: 0 Mbps (needs at least 5)"})];
+    engine::node_tests::forgive_pia_drop(&mut n, 100.0, 130.0, 5.0);
+    assert!(!too_slow(&n[0], 78));
+}
+
 // A node under the hard minimum fails after a test of its own; 0 Mbps from a shared test gets one too
 #[test]
 fn a_node_under_the_hard_minimum_fails_after_its_own_test() {

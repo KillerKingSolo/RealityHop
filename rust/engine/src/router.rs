@@ -5,7 +5,7 @@ use crate::node::Node;
 use crate::powershell::shq;
 use crate::python_compat::{splitlines, strip};
 use crate::python_json::dumps;
-use crate::singbox_config::{outbound19, router_cfg_new};
+use crate::singbox_config::{dns_divert, outbound19, router_cfg_new};
 use crate::{clash_api, validate};
 use regex::Regex;
 use serde_json::{Map, Value, json};
@@ -433,6 +433,9 @@ pub fn all_devices(setting: &str) -> bool {
     strip(setting).to_lowercase() == "all"
 }
 
+// The nftables rule that hands a device's DNS to sing-box's DNS inbound
+const TO_DNS: &str = "meta l4proto { tcp, udp } th dport 53 counter redirect to :5354";
+
 // The router's firewall include (resources/router/nft-devices.sh) filled in for the chosen devices
 pub fn nft_script(template: &str, devices_setting: &str) -> String {
     let body = template.replace('\r', "");
@@ -440,11 +443,19 @@ pub fn nft_script(template: &str, devices_setting: &str) -> String {
         return body
             .replace("@ELEMENTS@", "")
             .replace("@WHO@", "iifname \"br-lan\" meta nfproto ipv4")
+            .replace("@LEARN@", "")
+            .replace("@DEVICES@", "")
+            .replace("@DNS@", &format!("iifname \"br-lan\" {TO_DNS}"))
             .replace("@V6@", "    iifname \"br-lan\" oifname != \"br-lan\" meta nfproto ipv6 counter reject");
     }
     let ips = devices(devices_setting);
     let elements = if ips.is_empty() { String::new() } else { format!("elements = {{ {} }}", ips.join(", ")) };
-    body.replace("@ELEMENTS@", &elements).replace("@WHO@", "ip saddr @tunneled").replace("@V6@", "")
+    body.replace("@ELEMENTS@", &elements)
+        .replace("@DEVICES@", &ips.join(" "))
+        .replace("@WHO@", "ip saddr @tunneled")
+        .replace("@LEARN@", "iifname \"br-lan\" ip saddr @tunneled update @macs { ether saddr }")
+        .replace("@DNS@", &format!("ip saddr @tunneled {TO_DNS}; ether saddr @macs meta nfproto ipv6 {TO_DNS}"))
+        .replace("@V6@", "")
 }
 
 /// Before 1.12 the router's sing-box reads the old config schema.
@@ -452,6 +463,7 @@ pub const OLD_SB: &str = r"sing-box version 2>/dev/null | head -1 | grep -qE 've
 
 // Shell lines that leave router-config.json in /tmp/sb-new.json, in the schema the router's sing-box reads
 pub fn router_cfg_sh(c: &Value, sb: &str) -> String {
+    let c = &dns_divert(c);
     format!(
         "cat > /tmp/sb-new.json <<'SBEOF'\n{}\nSBEOF\ncat > /tmp/sb-new12.json <<'SBEOF'\n{}\nSBEOF\nif {}; then rm -f /tmp/sb-new12.json; else mv /tmp/sb-new12.json /tmp/sb-new.json; fi\n",
         dumps(c, Some(2)),
@@ -520,7 +532,7 @@ pub fn push_heal(ssh: &mut impl Ssh, vault: &[Value], heal_sh: &str) -> Result<S
         })
         .collect();
     let script = format!(
-        "cat > /etc/sing-box/vault.json <<'VEOF'\n{}\nVEOF\ncat > /etc/sing-box/heal.sh <<'HEOF'\n{}HEOF\nchmod +x /etc/sing-box/heal.sh\nsed -i '/heal.sh/d' /etc/crontabs/root; {{ echo '*/30 * * * * /etc/sing-box/heal.sh' >> /etc/crontabs/root; echo '*/2 * * * * /etc/sing-box/heal.sh pin' >> /etc/crontabs/root; /etc/init.d/cron restart; }}\necho \"self-repair: installed, {} vault nodes on the router\"\n",
+        "cat > /etc/sing-box/vault.json <<'VEOF'\n{}\nVEOF\nchmod 600 /etc/sing-box/vault.json\ncat > /etc/sing-box/heal.sh <<'HEOF'\n{}HEOF\nchmod +x /etc/sing-box/heal.sh\nsed -i '/heal.sh/d' /etc/crontabs/root; {{ echo '*/30 * * * * /etc/sing-box/heal.sh' >> /etc/crontabs/root; echo '*/2 * * * * /etc/sing-box/heal.sh pin' >> /etc/crontabs/root; /etc/init.d/cron restart; }}\necho \"self-repair: installed, {} vault nodes on the router\"\n",
         dumps(&Value::Array(list.clone()), None),
         heal_sh.replace('\r', ""),
         list.len()

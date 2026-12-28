@@ -10,6 +10,20 @@
 
 Cada versión explica qué cambió y por qué te importa. Las copias instaladas se actualizan solas (Ajustes → Instalar actualizaciones de Reality Hop automáticamente). Para actualizar a mano, descarga `RealityHop.exe` (Windows) o el `.dmg` de tu Mac desde la versión publicada.
 
+## 2.2.3 (2026-12-27)
+
+**Por qué actualizar:** los dispositivos detrás del router ya no filtran DNS, IPv6 ni otro tráfico fuera del túnel, las llamadas y los juegos por UDP funcionan allí, y los nodos muy lentos se reemplazan.
+
+- Seguridad: el DNS de los dispositivos que el router lleva por el túnel también va por el túnel, al servidor de nombres de Ajustes. Antes tu proveedor podía leerlo. Los nombres de tu propia red (`.lan`) los sigue dando el router.
+- Seguridad: cuando eliges dispositivos sueltos, su IPv6 se rechaza y usan el IPv4 del túnel. Antes salía fuera del túnel.
+- Seguridad: mientras sing-box está caído en el router, los dispositivos del túnel se quedan sin internet en lugar de salir fuera del túnel. Una recarga del cortafuegos ya no deja pasar tráfico.
+- Seguridad: las actualizaciones de sing-box para el túnel del PC necesitan una attestation de compilación de GitHub del propio workflow de sing-box. Si falta o es incorrecta, se rechaza.
+- Seguridad: los archivos de configuración del router, que contienen claves de nodos, solo los puede leer root.
+- Corregido: después de que un dispositivo del túnel usara un servidor UDP (una llamada, un juego, WireGuard), el router descartaba el UDP posterior a ese servidor de todos los dispositivos.
+- Corregido: la prueba de velocidad se saltaba los nodos más lentos (menos de unos 5 Mbps) y seguían en uso. Ahora se reemplazan.
+- Cambiado: pulsa «Enviar al router» una vez después de esta actualización para que el router reciba sus correcciones.
+- Actualizado: Rust 1.101.0, ureq 3.6.1, action-gh-release 3.1.1 y otros crates en Cargo.lock.
+
 ## 2.2.2 (2026-12-22)
 
 **Por qué actualizar:** las actualizaciones solo se instalan cuando la firma de GitHub demuestra que las creó este repositorio, puedes usar varios routers y el registro de cambios está en los 9 idiomas.
