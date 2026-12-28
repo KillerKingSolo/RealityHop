@@ -54,6 +54,11 @@ fn ports_taken_open_and_owned() {
     let l6 = TcpListener::bind("[::1]:0").unwrap(); // the owner is found in the IPv6 table too
     assert_eq!(pp::port_owner(l6.local_addr().unwrap().port()), Some(owner_name()));
     drop(l);
+    // a program another test starts at this moment can hold the port a little longer (macOS)
+    let start = Instant::now();
+    while (pp::port_taken(port) || pp::port_open(port)) && start.elapsed() < Duration::from_secs(5) {
+        std::thread::sleep(Duration::from_millis(50));
+    }
     assert!(!pp::port_taken(port) && !pp::port_open(port));
     assert_eq!(pp::port_owner(port), None);
 }
