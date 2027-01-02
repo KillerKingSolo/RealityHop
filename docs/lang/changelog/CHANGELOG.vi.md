@@ -10,6 +10,13 @@
 
 Mỗi bản phát hành giải thích điều gì đã thay đổi và vì sao nó quan trọng với bạn. Các bản đã cài tự cập nhật (Cài đặt → Tự động cài bản cập nhật Reality Hop). Để cập nhật thủ công, hãy tải `RealityHop.exe` (Windows) hoặc tệp `.dmg` cho máy Mac của bạn từ trang phát hành.
 
+## 2.2.4 (2027-01-01)
+
+**Vì sao nên cập nhật:** router lại nhận được sing-box 1.14.13 trở lên.
+
+- Đã sửa: lõi router không build được với sing-box 1.14.13, vì bản này đổi một dòng mà bước build cần sửa. Router bị giữ ở 1.14.12.
+- Đã nâng cấp: serde_json 1.0.158 và các crate khác trong Cargo.lock.
+
 ## 2.2.3 (2026-12-27)
 
 **Vì sao nên cập nhật:** các thiết bị sau router không còn rò rỉ DNS, IPv6 hay lưu lượng khác ra ngoài đường hầm, cuộc gọi và trò chơi qua UDP hoạt động ở đó, và các nút rất chậm được thay.

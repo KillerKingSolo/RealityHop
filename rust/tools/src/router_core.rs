@@ -29,10 +29,15 @@ const CMD_KEEP: [&str; 8] = [
 ];
 const INCLUDE_KEEP: [&str; 2] = ["clashapi.go", "clashapi_stub.go"];
 // box.go: no cache file (bbolt); exact text, so a changed upstream stops the build instead of guessing
-const BOX_EDITS: [(&str, &str); 2] = [
-    ("\t\"github.com/sagernet/sing-box/experimental/cachefile\"\n", ""),
+// Each edit: the forms its text takes across sing-box versions (exactly one must match, once), and its replacement
+const BOX_EDITS: [(&[&str], &str); 2] = [
+    (&["\t\"github.com/sagernet/sing-box/experimental/cachefile\"\n"], ""),
     (
-        "\t\tcacheFile := cachefile.New(ctx, logFactory.NewLogger(\"cache-file\"), common.PtrValueOrDefault(experimentalOptions.CacheFile))\n\t\tservice.MustRegister[adapter.CacheFile](ctx, cacheFile)\n\t\tinternalServices = append(internalServices, cacheFile)\n",
+        &[
+            "\t\tcacheFile := cachefile.New(ctx, logFactory.NewLogger(\"cache-file\"), common.PtrValueOrDefault(experimentalOptions.CacheFile))\n\t\tservice.MustRegister[adapter.CacheFile](ctx, cacheFile)\n\t\tinternalServices = append(internalServices, cacheFile)\n",
+            // 1.14.13 renamed internalServices to baseServices
+            "\t\tcacheFile := cachefile.New(ctx, logFactory.NewLogger(\"cache-file\"), common.PtrValueOrDefault(experimentalOptions.CacheFile))\n\t\tservice.MustRegister[adapter.CacheFile](ctx, cacheFile)\n\t\tbaseServices = append(baseServices, cacheFile)\n",
+        ],
         "\t\treturn nil, E.New(\"cache file not in this build\")\n",
     ),
 ];
@@ -120,6 +125,13 @@ fn copy_tree(from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
+// t with the one form that occurs exactly once replaced; None when no form or more than one fits
+fn box_edit(t: &str, forms: &[&str], new: &str) -> Option<String> {
+    let hits: Vec<&&str> = forms.iter().filter(|f| t.matches(**f).count() == 1).collect();
+    let none_twice = forms.iter().all(|f| t.matches(*f).count() <= 1);
+    (hits.len() == 1 && none_twice).then(|| t.replacen(*hits[0], new, 1))
+}
+
 // The official source at tag v<ver>, cut down to the router build; the source commit
 fn prepare(ver: &str, d: &Path) -> Result<String, String> {
     run(Command::new("git")
@@ -141,13 +153,13 @@ fn prepare(ver: &str, d: &Path) -> Result<String, String> {
     copy_tree(&here()?.join("overlay"), d)?;
     let p = d.join("box.go");
     let mut t = std::fs::read_to_string(&p).map_err(|e| e.to_string())?;
-    for (old, new) in BOX_EDITS {
-        if t.matches(old).count() != 1 {
-            return Err(format!(
-                "box.go in sing-box {ver} changed; update BOX_EDITS in rust/tools/src/router_core.rs:\n{old}"
-            ));
-        }
-        t = t.replacen(old, new, 1);
+    for (forms, new) in BOX_EDITS {
+        t = box_edit(&t, forms, new).ok_or_else(|| {
+            format!(
+                "box.go in sing-box {ver} changed; update BOX_EDITS in rust/tools/src/router_core.rs:\n{}",
+                forms[0]
+            )
+        })?;
     }
     std::fs::write(&p, t).map_err(|e| e.to_string())?;
     Ok(commit)
@@ -421,8 +433,20 @@ mod tests {
 
     #[test]
     fn box_edits_are_exact_lines() {
-        for (old, _) in BOX_EDITS {
-            assert!(old.ends_with('\n') && old.starts_with('\t'));
+        for (forms, _) in BOX_EDITS {
+            for old in forms {
+                assert!(old.ends_with('\n') && old.starts_with('\t'));
+            }
         }
+    }
+
+    #[test]
+    fn a_box_edit_takes_either_form_once() {
+        let forms = ["\ta = 1\n", "\tb = 1\n"];
+        assert_eq!(box_edit("x\n\tb = 1\ny\n", &forms, "\tc\n").unwrap(), "x\n\tc\ny\n");
+        assert_eq!(box_edit("x\n\ta = 1\n", &forms, "").unwrap(), "x\n");
+        assert!(box_edit("x\n", &forms, "").is_none());
+        assert!(box_edit("\ta = 1\n\ta = 1\n", &forms, "").is_none());
+        assert!(box_edit("\ta = 1\n\tb = 1\n", &forms, "").is_none());
     }
 }

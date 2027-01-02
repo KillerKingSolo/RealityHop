@@ -10,6 +10,13 @@
 
 Her sürüm neyin değiştiğini ve bunun sizin için neden önemli olduğunu açıklar. Kurulu kopyalar kendini günceller (Ayarlar → Reality Hop güncellemelerini otomatik kur). Elle güncellemek için sürüm sayfasından `RealityHop.exe` (Windows) veya Mac'iniz için `.dmg` dosyasını indirin.
 
+## 2.2.4 (2027-01-01)
+
+**Neden güncellemeli:** router yeniden sing-box 1.14.13 ve sonrasını alıyor.
+
+- Düzeltildi: router çekirdeği sing-box 1.14.13 ile derlenmiyordu, çünkü bu sürüm derlemenin değiştirdiği bir satırı değiştirdi. Router'lar 1.14.12'de kalıyordu.
+- Güncellendi: serde_json 1.0.158 ve Cargo.lock içindeki diğer crate'ler.
+
 ## 2.2.3 (2026-12-27)
 
 **Neden güncellemeli:** router'ın arkasındaki cihazların DNS, IPv6 ve diğer trafiği artık tünelin dışına sızmıyor, UDP üzerinden aramalar ve oyunlar orada çalışıyor ve çok yavaş düğümler değiştiriliyor.

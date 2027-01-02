@@ -10,6 +10,13 @@ Each release explains what changed and why it matters to you. Installed copies u
 Reality Hop updates automatically). To update by hand, download `RealityHop.exe` (Windows) or the `.dmg` for your Mac
 from the release.
 
+## 2.2.4 (2027-01-01)
+
+**Why update:** the router gets sing-box 1.14.13 and later again.
+
+- Fixed: the router core did not build for sing-box 1.14.13, which changed a line that the build patches. Routers stayed on 1.14.12.
+- Updated: serde_json 1.0.158 and the other crates in Cargo.lock.
+
 ## 2.2.3 (2026-12-27)
 
 **Why update:** devices behind the router no longer leak DNS, IPv6 or other traffic around the tunnel, calls and games over UDP work there, and very slow nodes get replaced.

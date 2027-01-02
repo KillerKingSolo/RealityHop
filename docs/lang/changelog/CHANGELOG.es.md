@@ -10,6 +10,13 @@
 
 Cada versión explica qué cambió y por qué te importa. Las copias instaladas se actualizan solas (Ajustes → Instalar actualizaciones de Reality Hop automáticamente). Para actualizar a mano, descarga `RealityHop.exe` (Windows) o el `.dmg` de tu Mac desde la versión publicada.
 
+## 2.2.4 (2027-01-01)
+
+**Por qué actualizar:** el router vuelve a recibir sing-box 1.14.13 y posteriores.
+
+- Corregido: el núcleo del router no se compilaba con sing-box 1.14.13, que cambió una línea que la compilación modifica. Los routers se quedaban en 1.14.12.
+- Actualizado: serde_json 1.0.158 y los demás crates de Cargo.lock.
+
 ## 2.2.3 (2026-12-27)
 
 **Por qué actualizar:** los dispositivos detrás del router ya no filtran DNS, IPv6 ni otro tráfico fuera del túnel, las llamadas y los juegos por UDP funcionan allí, y los nodos muy lentos se reemplazan.
