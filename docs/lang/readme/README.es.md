@@ -1,4 +1,6 @@
-# Reality Hop (Español)
+<p align="center"><img src="../../images/logo.svg" alt="Reality Hop logo" width="110"></p>
+
+<h1 align="center">Reality Hop (Español)</h1>
 
 <p align="center">
   <a href="https://github.com/KillerKingSolo/RealityHop/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>

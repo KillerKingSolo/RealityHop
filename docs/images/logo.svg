@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>Reality Hop</title>
+<circle cx="128" cy="128" r="122" fill="#121216"/>
+<g fill="none" stroke="#5fd38d" stroke-width="34">
+<path d="M136.45 31.37A97 97 0 0 1 207.46 72.36"/>
+<path d="M215.91 87.01A97 97 0 0 1 215.91 168.99"/>
+<path d="M207.46 183.64A97 97 0 0 1 136.45 224.63"/>
+<path d="M119.55 224.63A97 97 0 0 1 48.54 183.64"/>
+<path d="M40.09 168.99A97 97 0 0 1 40.09 87.01"/>
+<path d="M48.54 72.36A97 97 0 0 1 119.55 31.37"/>
+</g>
+<circle cx="128" cy="128" r="44" fill="#5fd38d"/>
+</svg>

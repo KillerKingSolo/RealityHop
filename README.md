@@ -1,4 +1,6 @@
-# Reality Hop
+<p align="center"><img src="docs/images/logo.svg" alt="Reality Hop logo" width="110"></p>
+
+<h1 align="center">Reality Hop</h1>
 
 <p align="center">
   <a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KillerKingSolo/RealityHop?style=flat&label=Stars&color=F5C518&logo=github"></a>
